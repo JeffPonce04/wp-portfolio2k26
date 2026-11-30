@@ -1,4 +1,7 @@
-<!-- ============================================================
+<!-- Lightweight reading progress indicator -->
+    <div class="qt-reading-progress" aria-hidden="true"><span id="qtReadingProgressBar"></span></div>
+
+    <!-- ============================================================
          PREMIUM INTRO LOADER
          ============================================================ -->
     <div id="intro-loader">
@@ -8,7 +11,7 @@
                  class="intro-brand-logo">
             <div class="intro-line"></div>
             <h1 class="intro-title">
-                <span class="intro-word">W</span><span class="intro-word">E</span><span class="intro-word">L</span><span class="intro-word">C</span><span class="intro-word">O</span><span class="intro-word">M</span><span class="intro-word">E</span>
+                <span class="intro-word" style="--i:0">W</span><span class="intro-word" style="--i:1">E</span><span class="intro-word" style="--i:2">L</span><span class="intro-word" style="--i:3">C</span><span class="intro-word" style="--i:4">O</span><span class="intro-word" style="--i:5">M</span><span class="intro-word" style="--i:6">E</span>
             </h1>
             <p class="intro-sub">Loading experience<span class="intro-dots"><span>.</span><span>.</span><span>.</span></span></p>
             <div class="intro-progress"><div class="intro-progress-bar"></div></div>
@@ -38,7 +41,9 @@
             <li><a href="#about">About</a></li>
                
                 <li><a href="#education">Education</a></li>
+            <li><a href="#tech-stack">Technology</a></li>
             <li><a href="#projects">Projects</a></li>
+            <li><a href="#process">Process</a></li>
             <li><a href="#services">Services</a></li>
             <li><a href="#achievements">Achievements</a></li>
             <li><a href="#testimonials">Testimonials</a></li>
@@ -72,9 +77,35 @@
                 </div>
 
                 <div class="marquee-container">
-                    <div class="marquee-content">
-                        <span>Driven by creativity, powered by technology, and united by innovation. We turn ideas into meaningful digital experiences. &nbsp;&nbsp;•&nbsp;&nbsp; </span>
-                        <span>Driven by creativity, powered by technology, and united by innovation. We turn ideas into meaningful digital experiences. &nbsp;&nbsp;•&nbsp;&nbsp; </span>
+                                      <div class="marquee-content">
+                        <span>
+                            <b class="lang-item"><i class="fab fa-java"></i>Java</b>
+                            <b class="lang-item"><i class="fab fa-python"></i>Python</b>
+                            <b class="lang-item"><i class="fab fa-react"></i>React</b>
+                            <b class="lang-item"><i class="fab fa-js"></i>JavaScript</b>
+                            <b class="lang-item"><i class="fab fa-html5"></i>HTML5</b>
+                            <b class="lang-item"><i class="fab fa-css3-alt"></i>CSS3</b>
+                            <b class="lang-item"><i class="fab fa-php"></i>PHP</b>
+                            <b class="lang-item"><i class="fab fa-laravel"></i>Laravel</b>
+                            <b class="lang-item"><i class="fab fa-node-js"></i>Node.js</b>
+                            <b class="lang-item"><i class="fab fa-react"></i>React Native</b>
+                            <b class="lang-item"><i class="fas fa-database"></i>MySQL</b>
+                            <b class="lang-item"><i class="fab fa-git-alt"></i>Git</b>
+                        </span>
+                        <span aria-hidden="true">
+                            <b class="lang-item"><i class="fab fa-java"></i>Java</b>
+                            <b class="lang-item"><i class="fab fa-python"></i>Python</b>
+                            <b class="lang-item"><i class="fab fa-react"></i>React</b>
+                            <b class="lang-item"><i class="fab fa-js"></i>JavaScript</b>
+                            <b class="lang-item"><i class="fab fa-html5"></i>HTML5</b>
+                            <b class="lang-item"><i class="fab fa-css3-alt"></i>CSS3</b>
+                            <b class="lang-item"><i class="fab fa-php"></i>PHP</b>
+                            <b class="lang-item"><i class="fab fa-laravel"></i>Laravel</b>
+                            <b class="lang-item"><i class="fab fa-node-js"></i>Node.js</b>
+                            <b class="lang-item"><i class="fab fa-react"></i>React Native</b>
+                            <b class="lang-item"><i class="fas fa-database"></i>MySQL</b>
+                            <b class="lang-item"><i class="fab fa-git-alt"></i>Git</b>
+                        </span>
                     </div>
                 </div>
 
@@ -90,7 +121,7 @@
    
 
     <!-- ========== ABOUT US SECTION ========== -->
-    <section class="about-section" id="about">
+    <section class="about-section" id="about" onmousemove="updateSpotlight(event)">
         <div class="bg-orbs">
             <span></span><span></span><span></span><span></span>
         </div>
@@ -109,7 +140,7 @@
                 <!-- 1. Maria -->
                 <div class="team-card" data-aos="fade-up" data-aos-delay="0" data-aos-duration="800">
                     <div class="card-inner">
-                        <div class="card-image" data-member="maria">
+                        <div class="card-image" data-member="maria" onclick="openSkillsModal('maria')">
                             <img src="[portfolio_image file='maria.png']" alt="Maria Blanquera">
                             <div class="image-overlay"></div>
                         </div>
@@ -117,8 +148,8 @@
                             <h3 class="member-name">Maria Blanquera</h3>
                             <p class="member-role">PROJECT MANAGER</p>
                             <p class="member-desc">Leads the team, manages project tasks, and ensures that all activities are completed according to the project goals and deadlines.</p>
-                            <div class="view-skills-label" data-member="maria">
-                                <i class="fas fa-chart-line"></i> SEE MORE
+                            <div class="view-skills-label" data-member="maria" onclick="showProfile('maria')">
+                                <i class="fas fa-chart-line"></i> VIEW PROFILE
                             </div>
                             <div class="social-mini">
                                 <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -133,7 +164,7 @@
                 <!-- 2. Jefferson -->
                 <div class="team-card" data-aos="fade-up" data-aos-delay="100" data-aos-duration="800">
                     <div class="card-inner">
-                        <div class="card-image" data-member="jefferson">
+                        <div class="card-image" data-member="jefferson" onclick="openSkillsModal('jefferson')">
                             <img src="[portfolio_image file='jefferson.png']" alt="Jefferson Ponce">
                             <div class="image-overlay"></div>
                         </div>
@@ -141,8 +172,8 @@
                             <h3 class="member-name">Jefferson Ponce</h3>
                             <p class="member-role">PROGRAMMER</p>
                             <p class="member-desc">Responsible for designing, coding, and developing the software to ensure that all system features function properly.</p>
-                            <div class="view-skills-label" data-member="jefferson">
-                                <i class="fas fa-chart-line"></i> SEE MORE
+                            <div class="view-skills-label" data-member="jefferson" onclick="showProfile('jefferson')">
+                                <i class="fas fa-chart-line"></i> VIEW PROFILE
                             </div>
                             <div class="social-mini">
                                 <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -157,7 +188,7 @@
                 <!-- 3. Geoffrey -->
                 <div class="team-card" data-aos="fade-up" data-aos-delay="200" data-aos-duration="800">
                     <div class="card-inner">
-                        <div class="card-image" data-member="geo">
+                        <div class="card-image" data-member="geo" onclick="openSkillsModal('geo')">
                             <img src="[portfolio_image file='geo.png']" alt="Geoffrey Bermudez">
                             <div class="image-overlay"></div>
                         </div>
@@ -165,8 +196,8 @@
                             <h3 class="member-name">Geoffrey Bermudez</h3>
                             <p class="member-role">ANALYST</p>
                             <p class="member-desc">Gathers and evaluates information to identify user requirements and ensure that the system effectively addresses the project's objectives.</p>
-                            <div class="view-skills-label" data-member="geo">
-                                <i class="fas fa-chart-line"></i> SEE MORE
+                            <div class="view-skills-label" data-member="geo" onclick="showProfile('geo')">
+                                <i class="fas fa-chart-line"></i> VIEW PROFILE
                             </div>
                             <div class="social-mini">
                                 <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -181,7 +212,7 @@
                 <!-- 4. Adriane -->
                 <div class="team-card" data-aos="fade-up" data-aos-delay="300" data-aos-duration="800">
                     <div class="card-inner">
-                        <div class="card-image" data-member="adriane">
+                        <div class="card-image" data-member="adriane" onclick="openSkillsModal('adriane')">
                             <img src="[portfolio_image file='adriane.png']" alt="Adriane Manggay">
                             <div class="image-overlay"></div>
                         </div>
@@ -189,8 +220,8 @@
                             <h3 class="member-name">Adriane Manggay</h3>
                             <p class="member-role">TECHNICAL WRITER</p>
                             <p class="member-desc">Prepares clear and accurate technical documentation, user manuals, and guides to help users understand and operate the system.</p>
-                            <div class="view-skills-label" data-member="adriane">
-                                <i class="fas fa-chart-line"></i> SEE MORE
+                            <div class="view-skills-label" data-member="adriane" onclick="showProfile('adriane')">
+                                <i class="fas fa-chart-line"></i> VIEW PROFILE
                             </div>
                             <div class="social-mini">
                                 <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
@@ -204,15 +235,17 @@
             </div>
 
             <div class="about-footer" data-aos="fade-up" data-aos-delay="200">
-                <span class="footer-quote">"Design is intelligence made visible."</span>
-            </div>
+<span class="footer-quote">"Design is intelligence made visible."</span>
+<div style="text-align:center;">
+    <button type="button" class="profile-dl-btn" data-pdf="team"><i class="fas fa-file-pdf"></i> Download Team Profile (PDF)</button>
+</div>            </div>
         </div>
     </section>
 
     <!-- ========== DYNAMIC PROFILE PAGE (Hidden by default) ========== -->
     <div id="profile-page">
         <div class="profile-nav">
-            <a href="#" class="back-btn" data-profile-back="1"><i class="fas fa-arrow-left"></i> Back to Team</a>
+            <a href="#" class="back-btn" onclick="hideProfile(event)"><i class="fas fa-arrow-left"></i> Back to Team</a>
         </div>
 
         <div class="profile-hero">
@@ -222,7 +255,11 @@
             <div class="profile-info">
                 <h1 class="profile-name" id="prof-name">Name</h1>
                 <p class="profile-role" id="prof-role">Role</p>
-                <p class="profile-bio" id="prof-bio">Bio goes here...</p>
+               <p class="profile-bio" id="prof-bio">Bio goes here...</p>
+<div class="profile-actions">
+    <button type="button" class="profile-dl-btn" data-pdf="member"><i class="fas fa-file-arrow-down"></i> Download CV</button>
+    <button type="button" class="profile-dl-btn is-ghost" data-pdf="team"><i class="fas fa-users"></i> Team Profile (PDF)</button>
+</div>
             </div>
         </div>
 
@@ -232,11 +269,63 @@
                 <p id="prof-about-text" style="color:#ccc; line-height:1.8; font-size:1.05rem;"></p>
             </div>
 
-            <div class="profile-section">
-                <h2 class="profile-sec-title"><i class="fas fa-graduation-cap"></i> Education</h2>
-                <div class="edu-timeline" id="prof-edu-timeline"></div>
-            </div>
+      <!-- EDUCATION -->
+<div class="profile-section">
+    <h2 class="profile-sec-title">
+        <i class="fas fa-graduation-cap"></i> Education
+    </h2>
+    <div class="edu-timeline" id="prof-edu-timeline"></div>
+</div>
 
+<!-- CERTIFICATES -->
+<div class="profile-section profile-credentials-section">
+
+    <div class="profile-credentials-heading">
+        <span class="profile-credentials-kicker">
+            PROOF OF LEARNING
+        </span>
+
+        <h2 class="profile-sec-title">
+            <i class="fas fa-certificate"></i>
+            Certificates
+        </h2>
+
+        <p>
+            Professional training, workshops, seminars, and
+            certifications that reflect continuous learning.
+        </p>
+    </div>
+
+    <div class="profile-certificate-grid"
+         id="prof-certificates-container">
+    </div>
+
+</div>
+
+<!-- ACHIEVEMENTS -->
+<div class="profile-section profile-credentials-section">
+
+    <div class="profile-credentials-heading">
+        <span class="profile-credentials-kicker">
+            MILESTONES & RECOGNITION
+        </span>
+
+        <h2 class="profile-sec-title">
+            <i class="fas fa-trophy"></i>
+            Achievements & Awards
+        </h2>
+
+        <p>
+            A collection of accomplishments, recognitions,
+            and milestones throughout the journey.
+        </p>
+    </div>
+
+    <div class="profile-achievement-grid"
+         id="prof-achievements-container">
+    </div>
+
+</div>
         
 
             <div class="profile-section">
@@ -257,8 +346,38 @@
      LUXURY 3D FLIPBOOK GALLERY
      ===================================================== -->
 
-<section class="profile-section profile-book-section"
-         id="profileBookGallery">
+<section class="profile-section profile-showcase-section" id="profileShowcase">
+    <h2 class="profile-sec-title"><i class="fas fa-camera-retro"></i> Photo Showcase</h2>
+    <p class="showcase-sub">A closer look at the person behind the work. Swipe, drag, or use the arrows to explore.</p>
+
+    <div class="showcase-stage" id="showcaseStage" tabindex="0" aria-label="Photo showcase carousel">
+        <div class="showcase-aura"></div>
+        <span class="showcase-spark" style="--d:0s"></span>
+        <span class="showcase-spark" style="--d:1s"></span>
+        <span class="showcase-spark" style="--d:2s"></span>
+        <span class="showcase-spark" style="--d:3s"></span>
+        <span class="showcase-spark" style="--d:4s"></span>
+        <span class="showcase-spark" style="--d:5s"></span>
+        <div class="showcase-track" id="showcaseTrack"></div>
+        <button type="button" class="showcase-nav prev" id="showcasePrev" aria-label="Previous photo"><i class="fas fa-chevron-left"></i></button>
+        <button type="button" class="showcase-nav next" id="showcaseNext" aria-label="Next photo"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <div class="showcase-progress"><span id="showcaseProgress"></span></div>
+
+    <div class="showcase-info">
+        <div class="showcase-info-text" id="showcaseInfoText">
+            <h3 id="showcaseTitle"></h3>
+            <p id="showcaseCaption"></p>
+        </div>
+        <span class="showcase-counter" id="showcaseCounter">01 / 01</span>
+    </div>
+
+    <div class="showcase-thumbs" id="showcaseThumbs"></div>
+    <p class="showcase-hint"><i class="fas fa-hand-pointer"></i> Click the center photo to view it full screen</p>
+</section>
+
+<section class="profile-section profile-book-section"         id="profileBookGallery">
 
     <div class="profile-book-heading">
         <span class="book-eyebrow">
@@ -489,8 +608,30 @@
 
 <!-- END LUXURY FLIPBOOK -->
         </div>
-        <!-- FUTURISTIC TECHNOLOGY BACKGROUND -->
-<div class="profile-tech-bg" aria-hidden="true">
+<!-- PROFILE FOOTER -->
+<footer class="profile-footer">
+    <div class="profile-footer-inner">
+        <div class="profile-footer-brand">
+            <img src="[portfolio_image file='logo.png']" alt="Quadra Tech logo">
+            <div>
+                <strong>QUADRA TECH</strong>
+                <span id="prof-footer-name">Team Member</span>
+            </div>
+        </div>
+        <p class="profile-footer-quote">Driven by creativity, powered by technology, and united by innovation. We turn ideas into meaningful digital experiences.</p>
+        <nav class="profile-footer-links" aria-label="Profile footer navigation">
+            <a href="#" onclick="hideProfile(event)"><i class="fas fa-arrow-left"></i> Back to Team</a>
+            <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><i class="fas fa-arrow-up"></i> Back to Top</a>
+        </nav>
+    </div>
+    <div class="profile-footer-bottom">
+        <span>© 2026 Quadra Tech. All rights reserved.</span>
+        <span id="prof-footer-role">Role</span>
+    </div>
+</footer>
+<!-- END PROFILE FOOTER -->
+
+<!-- FUTURISTIC TECHNOLOGY BACKGROUND --><div class="profile-tech-bg" aria-hidden="true">
 
     <div class="tech-grid"></div>
 
@@ -629,75 +770,250 @@
         </div>
     </section>
 
-    <!-- ========== PROJECTS SECTION ========== -->
-    <section class="projects-section" id="projects">
-        <div class="section-container">
-            <div class="section-header" data-aos="fade-up">
-                <span class="section-tag">/ portfolio</span>
-                <h2 class="section-title">Featured <span>Projects</span></h2>
-                <div class="title-line"></div>
-                <p class="section-subtitle">Explore our latest works built with modern tech.</p>
+    <!-- ========== QUADRA TECH: TECHNOLOGY CONSTELLATION ========== -->
+    <section class="qt-section qt-tech-section" id="tech-stack" aria-labelledby="qtTechTitle">
+        <div class="qt-section-inner">
+            <div class="qt-section-heading" data-aos="fade-up">
+                <span class="qt-eyebrow">/ tools behind the work</span>
+                <h2 id="qtTechTitle">Technology <em>Constellation</em></h2>
+                <p>Explore the core technologies represented in the current project showcase.</p>
             </div>
-
-            <div class="projects-grid">
-                <div class="project-card" data-aos="fade-up" data-aos-delay="0" data-aos-duration="800">
-                    <div class="project-image">
-                        <img src="[portfolio_image file='project1.jpg']" alt="Java Project" style="filter: none;">
-                        <div class="project-overlay">
-                            <a href="#" class="project-link" data-project="java"><i class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <span class="project-lang"><i class="fab fa-java"></i> Java</span>
-                        <h3 class="project-title">Financial Transaction Processing System</h3>
-                        <p class="project-desc">A robust desktop application developed to manage financial transactions, inventory, suppliers, and sales with real-time data processing.
+            <div class="qt-tech-layout">
+                <div class="qt-tech-orbit" aria-label="Interactive technology categories">
+                    <div class="qt-orbit-ring qt-orbit-ring-one"></div>
+                    <div class="qt-orbit-ring qt-orbit-ring-two"></div>
+                    <div class="qt-orbit-core"><span>QT</span><small>BUILD / CREATE</small></div>
+                    <button class="qt-tech-node qt-node-java" type="button" data-qt-tech="java" aria-label="Show Java projects"><i class="fab fa-java"></i><span>Java</span></button>
+                    <button class="qt-tech-node qt-node-python" type="button" data-qt-tech="python" aria-label="Show Python projects"><i class="fab fa-python"></i><span>Python</span></button>
+                    <button class="qt-tech-node qt-node-web" type="button" data-qt-tech="web" aria-label="Show web projects"><i class="fas fa-code"></i><span>HTML / CSS / JS</span></button>
+                    <button class="qt-tech-node qt-node-react" type="button" data-qt-tech="react" aria-label="Show React projects"><i class="fab fa-react"></i><span>React</span></button>
                 </div>
-                                </div>
+                <div class="qt-tech-copy">
+                                       <span class="qt-mini-label">SELECT A NODE</span>
+                    <h3>Every tool has a <em>purpose.</em></h3>
+                    <p>Hover or tap a technology to see what it powers, then jump straight to the related project cards.</p>
 
-
-                <div class="project-card" data-aos="fade-up" data-aos-delay="100" data-aos-duration="800">
-                    <div class="project-image">
-                        <img src="[portfolio_image file='project3.jpg']" alt="Python Project" style="filter: none;">
-                        <div class="project-overlay">
-                            <a href="#" class="project-link" data-project="python"><i class="fas fa-external-link-alt"></i></a>
+                    <div class="qt-tech-detail" id="qtTechDetail" aria-live="polite">
+                        <div class="qt-tech-detail-head">
+                            <span class="qt-tech-detail-icon"><i class="fas fa-diagram-project" id="qtTechDetailIcon"></i></span>
+                            <div>
+                                <small id="qtTechDetailKicker">OVERVIEW</small>
+                                <strong id="qtTechDetailName">Our Tech Stack</strong>
+                            </div>
+                            <span class="qt-tech-detail-count" id="qtTechDetailCount">4 projects</span>
                         </div>
+                        <p class="qt-tech-detail-text" id="qtTechDetailText">Four technologies, four real projects. Pick a node to see how each one was used.</p>
+                        <ul class="qt-tech-detail-list" id="qtTechDetailList"></ul>
+                        <button type="button" class="qt-tech-detail-btn" id="qtTechDetailBtn">View all projects <i class="fas fa-arrow-right"></i></button>
                     </div>
-                    <div class="project-info">
-                        <span class="project-lang"><i class="fab fa-python"></i> Python</span>
-                        <h3 class="project-title">Student School Tuition Fee</h3>
-                        <p class="project-desc">A streamlined tuition management system designed to simplify student records, fee assessments, payment tracking, and financial transactions.</p>
-                    </div>
-                </div>
 
-                <div class="project-card" data-aos="fade-up" data-aos-delay="200" data-aos-duration="800">
-                    <div class="project-image">
-                        <img src="[portfolio_image file='html.png']" alt="Web Project" style="filter: none;">
-                        <div class="project-overlay">
-                            <a href="#" class="project-link" data-project="web"><i class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <span class="project-lang"><i class="fab fa-html5"></i> HTML/CSS/JS</span>
-                        <h3 class="project-title"> RFID Attendance Tracking System</h3>
-                        <p class="project-desc">An automated attendance monitoring system that uses RFID technology to record, track, and manage attendance efficiently and accurately.</p>
-                    </div>
-                </div>
-
-                <div class="project-card" data-aos="fade-up" data-aos-delay="300" data-aos-duration="800">
-                    <div class="project-image">
-                        <img src="[portfolio_image file='react.png']" alt="React Project" style="filter: none;">
-                        <div class="project-overlay">
-                            <a href="#" class="project-link" data-project="react"><i class="fas fa-external-link-alt"></i></a>
-                        </div>
-                    </div>
-                    <div class="project-info">
-                        <span class="project-lang"><i class="fab fa-react"></i> React JS</span>
-                        <h3 class="project-title">Catering</h3>
-                        <p class="project-desc">A comprehensive web and mobile-based platform designed to streamline catering operations, including event bookings, menu management, inventory tracking, staff scheduling, and payment processing.</p>
-                    </div>
+                    <div class="qt-tech-footnote"><i class="fas fa-circle-info"></i> The nodes link to projects currently listed in this portfolio.</div>
                 </div>
             </div>
         </div>
+    </section>
+
+    <!-- ============================================================
+     QUADRA TECH — PREMIUM FEATURED PROJECTS
+     Existing project IDs and modal triggers are preserved.
+     ============================================================ -->
+<section class="projects-section qt-projects-premium" id="projects">
+    <div class="section-container">
+
+        <div class="section-header qt-projects-header" data-aos="fade-up">
+            <span class="section-tag">/ selected works · 2026</span>
+            <h2 class="section-title">Featured <span>Projects</span></h2>
+            <div class="title-line"></div>
+            <p class="section-subtitle">A collection of ideas transformed into functional digital solutions.</p>
+        </div>
+
+        <div class="qt-project-tools" aria-label="Project explorer controls">
+            <div class="qt-filter-group" role="group" aria-label="Filter projects by technology">
+                <button type="button" class="qt-filter is-active" data-qt-filter="all" aria-pressed="true">All Projects</button>
+                <button type="button" class="qt-filter" data-qt-filter="web" aria-pressed="false">Web</button>
+                <button type="button" class="qt-filter" data-qt-filter="python" aria-pressed="false">Python</button>
+                <button type="button" class="qt-filter" data-qt-filter="java" aria-pressed="false">Java</button>
+                <button type="button" class="qt-filter" data-qt-filter="react" aria-pressed="false">React</button>
+            </div>
+            <label class="qt-project-search">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input id="qtProjectSearch" type="search" placeholder="Search projects or technologies..." autocomplete="off" aria-label="Search projects or technologies">
+                <kbd>Ctrl K</kbd>
+            </label>
+        </div>
+
+        <!-- FEATURED PROJECT SPOTLIGHT -->
+        <article class="qt-featured-project" data-qt-category="web" data-aos="fade-up" aria-label="Featured project: RFID Attendance Tracking System">
+            <div class="qt-featured-visual">
+                <div class="qt-featured-visual-top">
+                    <span><i class="fas fa-circle" aria-hidden="true"></i> PROJECT SPOTLIGHT</span>
+                    <span>01 / 04</span>
+                </div>
+                <div class="qt-featured-image">
+                    <img src="[portfolio_image file='rfid.jpg']" alt="RFID Attendance Tracking System project preview" loading="lazy">
+                    <div class="qt-image-scan" aria-hidden="true"></div>
+                    <div class="qt-image-corner qt-corner-tl" aria-hidden="true"></div>
+                    <div class="qt-image-corner qt-corner-tr" aria-hidden="true"></div>
+                    <div class="qt-image-corner qt-corner-bl" aria-hidden="true"></div>
+                    <div class="qt-image-corner qt-corner-br" aria-hidden="true"></div>
+                    <div class="qt-image-overlay">
+                        <span class="qt-image-category">WEB DEVELOPMENT</span>
+                        <h3>RFID <span>TECHNOLOGY</span></h3>
+                        <p>SMART ATTENDANCE MANAGEMENT</p>
+                    </div>
+                    <div class="qt-image-floating-icon" aria-hidden="true"><i class="fas fa-fingerprint"></i></div>
+                </div>
+                <div class="qt-featured-visual-bottom">
+                    <span><i class="fas fa-code" aria-hidden="true"></i> DIGITAL SOLUTION</span>
+                    <span>QUADRA TECH</span>
+                </div>
+            </div>
+
+            <div class="qt-featured-content">
+                <div class="qt-featured-label"><span class="qt-live-dot"></span> FEATURED PROJECT</div>
+                <span class="qt-featured-number">01 — SELECTED WORK</span>
+                <h3>RFID Attendance <em>Tracking System</em></h3>
+                <p class="qt-featured-description">An automated attendance monitoring system that uses RFID technology to record, track, and manage attendance efficiently and accurately.</p>
+
+                <div class="qt-featured-details">
+                    <div class="qt-detail-item">
+                        <span class="qt-detail-icon"><i class="fas fa-layer-group" aria-hidden="true"></i></span>
+                        <div><small>PROJECT CATEGORY</small><strong>Web Application</strong></div>
+                    </div>
+                    <div class="qt-detail-item">
+                        <span class="qt-detail-icon"><i class="fas fa-microchip" aria-hidden="true"></i></span>
+                        <div><small>CORE TECHNOLOGY</small><strong>RFID Integration</strong></div>
+                    </div>
+                    <div class="qt-detail-item">
+                        <span class="qt-detail-icon"><i class="fas fa-clipboard-check" aria-hidden="true"></i></span>
+                        <div><small>MAIN PURPOSE</small><strong>Attendance Management</strong></div>
+                    </div>
+                </div>
+
+                <div class="qt-featured-tags" aria-label="Technologies used">
+                    <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>RFID</span>
+                </div>
+
+                <div class="qt-featured-buttons">
+                    <button type="button" class="qt-featured-action project-link" data-project="web">
+                        Explore Project <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                    <a href="#qtProjectsGrid" class="qt-featured-secondary">View All Projects <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
+                </div>
+
+                <div class="qt-featured-footer">
+                    <span>DESIGNED TO SOLVE REAL PROBLEMS</span>
+                    <i class="fas fa-arrow-down" aria-hidden="true"></i>
+                </div>
+            </div>
+        </article>
+
+        <div class="qt-project-grid-heading">
+            <div><span class="qt-eyebrow">/ explore our work</span><h3>More <em>Projects</em></h3></div>
+            <span class="qt-project-count" id="qtProjectCount" aria-live="polite">Showing all projects</span>
+        </div>
+        <p class="qt-no-results" id="qtNoProjects" hidden>No projects match your search. Try another keyword or select “All Projects”.</p>
+
+        <div class="projects-grid qt-premium-grid" id="qtProjectsGrid">
+            <!-- JAVA PROJECT -->
+            <article class="project-card" data-qt-category="java" data-aos="fade-up">
+                <div class="project-image">
+                    <img src="[portfolio_image file='project1.jpg']" alt="Financial Transaction Processing System" loading="lazy">
+                    <div class="project-overlay"><a href="javascript:void(0)" class="project-link" data-project="java" aria-label="Explore Java project"><i class="fas fa-external-link-alt"></i></a></div>
+                    <span class="qt-card-index">01</span>
+                </div>
+                <div class="project-info">
+                    <span class="project-lang"><i class="fab fa-java"></i> JAVA</span>
+                    <h3 class="project-title">Financial Transaction Processing System</h3>
+                    <p class="project-desc">A robust desktop application developed to manage financial transactions, inventory, suppliers, and sales with real-time data processing.</p>
+                    <div class="qt-card-footer"><span>DESKTOP APPLICATION</span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></div>
+                </div>
+            </article>
+
+            <!-- PYTHON PROJECT -->
+            <article class="project-card" data-qt-category="python" data-aos="fade-up" data-aos-delay="100">
+                <div class="project-image">
+                    <img src="[portfolio_image file='project3.jpg']" alt="Student School Tuition Fee System" loading="lazy">
+                    <div class="project-overlay"><a href="javascript:void(0)" class="project-link" data-project="python" aria-label="Explore Python project"><i class="fas fa-external-link-alt"></i></a></div>
+                    <span class="qt-card-index">02</span>
+                </div>
+                <div class="project-info">
+                    <span class="project-lang"><i class="fab fa-python"></i> PYTHON</span>
+                    <h3 class="project-title">Student School Tuition Fee</h3>
+                    <p class="project-desc">A streamlined tuition management system designed to simplify student records, fee assessments, payment tracking, and financial transactions.</p>
+                    <div class="qt-card-footer"><span>MANAGEMENT SYSTEM</span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></div>
+                </div>
+            </article>
+
+            <!-- WEB PROJECT -->
+            <article class="project-card" data-qt-category="web" data-aos="fade-up" data-aos-delay="200">
+                <div class="project-image">
+                    <img src="[portfolio_image file='html.png']" alt="RFID Attendance Tracking System" loading="lazy">
+                    <div class="project-overlay"><a href="javascript:void(0)" class="project-link" data-project="web" aria-label="Explore RFID project"><i class="fas fa-external-link-alt"></i></a></div>
+                    <span class="qt-card-index">03</span>
+                </div>
+                <div class="project-info">
+                    <span class="project-lang"><i class="fab fa-html5"></i> HTML / CSS / JS</span>
+                    <h3 class="project-title">RFID Attendance Tracking System</h3>
+                    <p class="project-desc">An automated attendance monitoring system that uses RFID technology to record, track, and manage attendance efficiently and accurately.</p>
+                    <div class="qt-card-footer"><span>WEB APPLICATION</span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></div>
+                </div>
+            </article>
+
+            <!-- REACT PROJECT -->
+            <article class="project-card" data-qt-category="react" data-aos="fade-up" data-aos-delay="300">
+                <div class="project-image">
+                    <img src="[portfolio_image file='react.png']" alt="Catering Management Platform" loading="lazy">
+                    <div class="project-overlay"><a href="javascript:void(0)" class="project-link" data-project="react" aria-label="Explore React project"><i class="fas fa-external-link-alt"></i></a></div>
+                    <span class="qt-card-index">04</span>
+                </div>
+                <div class="project-info">
+                    <span class="project-lang"><i class="fab fa-react"></i> REACT JS</span>
+                    <h3 class="project-title">Catering</h3>
+                    <p class="project-desc">A comprehensive web and mobile-based platform designed to streamline catering operations, including event bookings, menu management, inventory tracking, staff scheduling, and payment processing.</p>
+                    <div class="qt-card-footer"><span>WEB &amp; MOBILE PLATFORM</span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></div>
+                </div>
+            </article>
+        </div>
+
+        <div class="qt-projects-bottom">
+            <span>MORE IDEAS. MORE POSSIBILITIES.</span>
+            <span>QUADRA TECH <i class="fas fa-code" aria-hidden="true"></i></span>
+        </div>
+    </div>
+</section>
+
+<!-- ========== QUADRA TECH: DEVELOPMENT PROCESS ========== -->
+    <section class="qt-section qt-process-section" id="process" aria-labelledby="qtProcessTitle">
+        <div class="qt-section-inner">
+            <div class="qt-section-heading" data-aos="fade-up">
+                <span class="qt-eyebrow">/ from idea to implementation</span>
+                <h2 id="qtProcessTitle">How Ideas Become <em>Solutions</em></h2>
+                <p>A clear, five-stage example of a thoughtful software development workflow.</p>
+            </div>
+            <div class="qt-process-track">
+                <article class="qt-process-step" data-aos="fade-up" data-aos-delay="0">
+                    <span class="qt-step-number">01</span><div class="qt-step-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h3>Discover</h3><p>Understand the problem, intended users, and goals of the project.</p>
+                </article>
+                <article class="qt-process-step" data-aos="fade-up" data-aos-delay="80">
+                    <span class="qt-step-number">02</span><div class="qt-step-icon"><i class="fas fa-compass-drafting"></i></div>
+                    <h3>Plan</h3><p>Define requirements, priorities, scope, and a practical direction.</p>
+                </article>
+                <article class="qt-process-step" data-aos="fade-up" data-aos-delay="160">
+                    <span class="qt-step-number">03</span><div class="qt-step-icon"><i class="fas fa-pen-ruler"></i></div>
+                    <h3>Design</h3><p>Shape the user experience, interface, and system structure.</p>
+                </article>
+                <article class="qt-process-step" data-aos="fade-up" data-aos-delay="240">
+                    <span class="qt-step-number">04</span><div class="qt-step-icon"><i class="fas fa-code"></i></div>
+                    <h3>Build</h3><p>Develop the features and connect the parts into a working solution.</p>
+                </article>
+                <article class="qt-process-step" data-aos="fade-up" data-aos-delay="320">
+                    <span class="qt-step-number">05</span><div class="qt-step-icon"><i class="fas fa-vial-circle-check"></i></div>
+                    <h3>Test &amp; Refine</h3><p>Check functionality, improve usability, and prepare the project for delivery.</p>
+                </article>
+            </div>
+            <p class="qt-process-note"><i class="fas fa-rotate"></i> Every project loops back through these stages until it is ready for delivery.</p>        </div>
     </section>
 
     <!-- ========== SERVICES SECTION ========== -->
@@ -834,9 +1150,116 @@
             </div>
         </div>
     </section>
+<!-- ========== CLIENT TESTIMONIALS HUB (full-screen page) ========== -->
+<div class="qt-tm-hub" id="qtTmHub" role="dialog" aria-modal="true" aria-labelledby="qtTmTitle" aria-hidden="true">
+    <div class="qt-tm-bar">
+        <button type="button" class="qt-tm-back" id="qtTmClose"><i class="fas fa-arrow-left"></i> Back to site</button>
+        <span class="qt-tm-bar-title">QUADRA TECH · TESTIMONIALS</span>
+        <label class="qt-tm-sort"><span>Sort</span>
+            <select id="qtTmSort" aria-label="Sort testimonials">
+                <option value="new">Newest</option>
+                <option value="top">Most active</option>
+            </select>
+        </label>
+    </div>
 
-    <!-- ========== BLOG SECTION ========== -->
-    <section class="blog-section" id="blog">
+    <div class="qt-tm-hero">
+        <h1 id="qtTmTitle">Client <span>Testimonials</span></h1>
+        <p>Share your experience working with us, react to what others said, and join the conversation.</p>
+        <div class="qt-tm-stats">
+            <div class="qt-tm-stat"><b id="qtStatAvg">—</b><span>Avg rating</span></div>
+            <div class="qt-tm-stat"><b id="qtStatPosts">0</b><span>Testimonials</span></div>
+            <div class="qt-tm-stat"><b id="qtStatReacts">0</b><span>Reactions</span></div>
+            <div class="qt-tm-stat"><b id="qtStatComments">0</b><span>Comments</span></div>
+        </div>
+    </div>
+
+    <div class="qt-tm-wrap">
+        <aside class="qt-tm-composer">
+            <h2>Post a testimonial</h2>
+            <p>Tell others what it was like to work with Quadra Tech.</p>
+            <form id="qtTmForm" novalidate>
+                <label for="qtTmName">Your name</label>
+                <input type="text" id="qtTmName" maxlength="40" placeholder="e.g. Juan Dela Cruz" autocomplete="name">
+
+                <label for="qtTmRole">Role / Company (optional)</label>
+                <input type="text" id="qtTmRole" maxlength="60" placeholder="e.g. Owner, Dear Bab's">
+
+                <label id="qtTmRateLabel">Rating</label>
+                <div class="qt-tm-rate" id="qtTmRate" role="radiogroup" aria-labelledby="qtTmRateLabel">
+                    <button type="button" data-v="1" role="radio" aria-checked="false" aria-label="1 star"><i class="fas fa-star"></i></button>
+                    <button type="button" data-v="2" role="radio" aria-checked="false" aria-label="2 stars"><i class="fas fa-star"></i></button>
+                    <button type="button" data-v="3" role="radio" aria-checked="false" aria-label="3 stars"><i class="fas fa-star"></i></button>
+                    <button type="button" data-v="4" role="radio" aria-checked="false" aria-label="4 stars"><i class="fas fa-star"></i></button>
+                    <button type="button" data-v="5" role="radio" aria-checked="false" aria-label="5 stars"><i class="fas fa-star"></i></button>
+                </div>
+
+                <label for="qtTmMsg">Your message</label>
+                <textarea id="qtTmMsg" maxlength="400" placeholder="Write your experience..."></textarea>
+                <span class="qt-tm-count" id="qtTmCount">0 / 400</span>
+
+                <p class="qt-tm-error" id="qtTmError" role="alert"></p>
+                <button type="submit" class="qt-tm-submit"><i class="fas fa-paper-plane"></i>&nbsp; Post testimonial</button>
+                <p class="qt-tm-note"><i class="fas fa-circle-info"></i>Posts, reactions and comments are saved in this browser only.</p>
+            </form>
+        </aside>
+
+        <main>
+            <section id="qtTmFeed" aria-label="Testimonials feed"></section>
+        </main>
+    </div>
+</div>
+<div class="qt-tm-toast" id="qtTmToast" role="status" aria-live="polite"></div>
+<!-- ========== END CLIENT TESTIMONIALS HUB ========== -->
+
+<!-- ========== ADMIN LOGIN MODAL ========== -->
+<div class="qt-admin-overlay" id="qtAdminModal" aria-hidden="true">
+    <div class="qt-admin-card" role="dialog" aria-modal="true" aria-labelledby="qtAdminTitle" id="qtAdminCard">
+        <button type="button" class="qt-admin-close" id="qtAdminClose" aria-label="Close"><i class="fas fa-times"></i></button>
+
+        <!-- LOGIN VIEW -->
+        <div id="qtAdminLoginView">
+            <div class="qt-admin-head">
+                <img src="[portfolio_image file='logo.png']" alt="Quadra Tech logo">
+                <h2 id="qtAdminTitle">Admin Access</h2>
+                <p>Sign in to manage the Quadra Tech website.</p>
+            </div>
+            <form id="qtAdminForm" novalidate autocomplete="on">
+                <div class="qt-admin-field">
+                    <label for="qtAdminUser">Username</label>
+                    <div class="qt-admin-input">
+                        <i class="fas fa-user qt-lead" aria-hidden="true"></i>
+                        <input type="text" id="qtAdminUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="60">
+                    </div>
+                </div>
+                <div class="qt-admin-field">
+                    <label for="qtAdminPass">Password</label>
+                    <div class="qt-admin-input">
+                        <i class="fas fa-lock qt-lead" aria-hidden="true"></i>
+                        <input type="password" id="qtAdminPass" name="password" autocomplete="current-password" maxlength="100">
+                        <button type="button" class="qt-admin-eye" id="qtAdminEye" aria-label="Show password"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+                <p class="qt-admin-caps" id="qtAdminCaps"><i class="fas fa-triangle-exclamation"></i> Caps Lock is on</p>
+                <p class="qt-admin-msg" id="qtAdminMsg" role="alert"></p>
+                <button type="submit" class="qt-admin-btn" id="qtAdminSubmit"><i class="fas fa-right-to-bracket"></i> <span>Sign in</span></button>
+            </form>
+            <p class="qt-admin-foot"><i class="fas fa-shield-halved"></i>Authorized personnel only</p>
+        </div>
+
+        <!-- SIGNED-IN VIEW -->
+        <div id="qtAdminWelcomeView" class="qt-admin-welcome" hidden>
+            <div class="qt-admin-avatar"><i class="fas fa-user-shield"></i></div>
+            <h3 id="qtAdminWelcomeName">Administrator</h3>
+            <p id="qtAdminSessionInfo">Signed in</p>
+            <div id="qtAdminPanelSlot"></div>
+            <button type="button" class="qt-admin-btn" id="qtAdminDashboard"><i class="fas fa-gauge-high"></i> Open admin dashboard</button>
+            <button type="button" class="qt-admin-btn is-ghost" id="qtAdminLogout"><i class="fas fa-right-from-bracket"></i> Sign out</button>
+        </div>
+    </div>
+</div>
+<!-- ========== END ADMIN LOGIN MODAL ========== -->
+<!-- ========== BLOG SECTION ========== -->    <section class="blog-section" id="blog">
         <div class="section-container">
             <div class="section-header" data-aos="fade-up">
                 <span class="section-tag">/ insights</span>
@@ -848,52 +1271,51 @@
             <div class="blog-grid">
                 <article class="blog-card" data-aos="fade-up" data-aos-delay="0">
                     <div class="blog-image">
-                        <img src="[portfolio_image file='blog1.jpg']" alt="Blog Post">
+                        <img src="[portfolio_image file='blog-posters1.jpg']" alt="Capstone Final Defense">
                     </div>
                     <div class="blog-content">
                         <div class="blog-meta">
-                            <span><i class="fas fa-calendar"></i> May 15, 2025</span>
-                            <span><i class="fas fa-tag"></i> Development</span>
+                            <span><i class="fas fa-calendar"></i> November 26, 2026</span>
+                            <span><i class="fas fa-tag"></i> Capstone</span>
                         </div>
-                        <h3 class="blog-title">Why React Remains the Top Choice for Frontend in 2025</h3>
-                        <p class="blog-desc">Exploring the new features and ecosystem updates that keep React at the forefront of web development.</p>
-                        <a href="#" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        <h3 class="blog-title">Capstone Final Defense</h3>
+                        <p class="blog-desc">Our group presented the Dear Bab's Catering Management System to the panel of examiners and passed the Final Capstone Defense.</p>
+                        <a href="[portfolio_blog_url]#capstone-defense" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </article>
 
                 <article class="blog-card" data-aos="fade-up" data-aos-delay="100">
                     <div class="blog-image">
-                        <img src="[portfolio_image file='blog2.jpg']" alt="Blog Post">
+                        <img src="[portfolio_image file='blog2.0.jpeg']" alt="Technopreneurship Capstone Showcase">
                     </div>
                     <div class="blog-content">
                         <div class="blog-meta">
-                            <span><i class="fas fa-calendar"></i> April 28, 2025</span>
-                            <span><i class="fas fa-tag"></i> Design</span>
+                            <span><i class="fas fa-calendar"></i> October 14, 2026</span>
+                            <span><i class="fas fa-tag"></i> Technopreneurship</span>
                         </div>
-                        <h3 class="blog-title">The Power of Minimalist UI in Modern Web Applications</h3>
-                        <p class="blog-desc">How simplifying designs can drastically improve user experience and conversion rates.</p>
-                        <a href="#" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        <h3 class="blog-title">OCC IT Students Showcase Innovative Tech Solutions</h3>
+                        <p class="blog-desc">Fourth-year IT students presented four innovative systems addressing community needs in tourism, education, fisheries, and environmental management.</p>
+                        <a href="[portfolio_blog_url]#technopreneurship-showcase" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </article>
 
                 <article class="blog-card" data-aos="fade-up" data-aos-delay="200">
                     <div class="blog-image">
-                        <img src="[portfolio_image file='blog3.jpg']" alt="Blog Post">
+                        <img src="[portfolio_image file='blog-cyber-workshop.jpg']" alt="Advanced Cyber Security Workshop">
                     </div>
                     <div class="blog-content">
                         <div class="blog-meta">
-                            <span><i class="fas fa-calendar"></i> April 10, 2025</span>
-                            <span><i class="fas fa-tag"></i> Python</span>
+                            <span><i class="fas fa-calendar"></i> May 20, 2026</span>
+                            <span><i class="fas fa-tag"></i> Cyber Security</span>
                         </div>
-                        <h3 class="blog-title">Building Your First AI Model with Python: A Beginner's Guide</h3>
-                        <p class="blog-desc">A step-by-step tutorial on leveraging Python libraries to create a simple predictive model.</p>
-                        <a href="#" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        <h3 class="blog-title">3rd Advanced Cyber Security Workshop</h3>
+                        <p class="blog-desc">OCC strengthened data protection and digital innovation in support of SDG 9, with a ransomware demonstration and ethical hacking exercises.</p>
+                        <a href="[portfolio_blog_url]#cyber-security-workshop" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </article>
             </div>
         </div>
     </section>
-
 
 
 
@@ -951,14 +1373,38 @@
     <!-- ========== FACEBOOK FOLLOW SECTION ========== -->
     <section class="section-two" id="facebook-follow">
         <div class="container_contact">
+                     <em class="qt-fb-eyebrow">/ stay connected</em>
             <h2>FOLLOW ON FACEBOOK</h2>
-            <span>--</span>
+            <span>Meet the team behind Quadra Tech</span>
             <div class="insta-imgs">
-                <div><img src="[portfolio_image file='contact1.png']" style="filter: none;"><div class="icon-overlay flex"></div></div>
-                <div><img src="[portfolio_image file='contact2.png']" style="filter: none;"><div class="icon-overlay flex"></div></div>
-                <div><img src="[portfolio_image file='contact3.png']" style="filter: none;"><div class="icon-overlay flex"></div></div>
-                <div><img src="[portfolio_image file='contact4.png']" style="filter: none;"><div class="icon-overlay flex"></div></div>
+                <div class="qt-fb-card" style="--qt-i:0">
+                    <a href="https://www.facebook.com/mariatheresa.blanquera/" target="_blank" rel="noopener noreferrer" aria-label="Follow Maria Blanquera on Facebook">
+                        <img src="[portfolio_image file='maria-poster.png']" alt="Maria Blanquera, Project Manager" loading="lazy">
+                        <div class="icon-overlay flex"></div>
+                    </a>
+                </div>
+                <div class="qt-fb-card" style="--qt-i:1">
+                    <a href="https://www.facebook.com/jefferson.ponceii.5/" target="_blank" rel="noopener noreferrer" aria-label="Follow Jefferson Ponce on Facebook">
+                        <img src="[portfolio_image file='jefferson-poster.png']" alt="Jefferson Ponce, Programmer" loading="lazy">
+                        <div class="icon-overlay flex"></div>
+                    </a>
+                </div>
+                <div class="qt-fb-card" style="--qt-i:2">
+                    <a href="https://www.facebook.com/profile.php?id=61594574666333/" target="_blank" rel="noopener noreferrer" aria-label="Follow Geoffrey Bermudez on Facebook">
+                        <img src="[portfolio_image file='geo-poster.png']" alt="Geoffrey Bermudez, Analyst" loading="lazy">
+                        <div class="icon-overlay flex"></div>
+                    </a>
+                </div>
+                <div class="qt-fb-card" style="--qt-i:3">
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Follow Adriane Manggay on Facebook">
+                        <img src="[portfolio_image file='adriane-poster.png']" alt="Adriane Manggay, Technical Writer" loading="lazy">
+                        <div class="icon-overlay flex"></div>
+                    </a>
+                </div>
             </div>
+            <a href="https://www.facebook.com/profile.php?id=61596428985945/" target="_blank" rel="noopener noreferrer" class="qt-fb-cta">
+                <i class="fab fa-facebook-f" aria-hidden="true"></i> Visit our Facebook page <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
         </div>
     </section>
 
@@ -971,15 +1417,15 @@
             <div class="row">
                 <div class="card reveal" data-aos="fade-up" data-aos-delay="0">
                     <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
-                    <div class="info"><h3>Address</h3><span>[portfolio_setting key='contact_address' default='El Salvador City']</span></div>
+                    <div class="info"><h3>Address</h3><span>El Salvador City</span></div>
                 </div>
                 <div class="card reveal" data-aos="fade-up" data-aos-delay="100">
                     <div class="contact-icon"><i class="fas fa-phone"></i></div>
-                    <div class="info"><h3>Phone</h3><span>[portfolio_setting key='contact_phone' default='+63 970 898 6628']</span></div>
+                    <div class="info"><h3>Phone</h3><span>+63 970 898 6628</span></div>
                 </div>
                 <div class="card reveal" data-aos="fade-up" data-aos-delay="200">
                     <div class="contact-icon"><i class="fas fa-envelope"></i></div>
-                    <div class="info"><h3>Email Address</h3><span>[portfolio_setting key='contact_email' default='cmponce90@gmail.com']</span></div>
+                    <div class="info"><h3>Email Address</h3><span>cmponce90@gmail.com</span></div>
                 </div>
                 <div class="card reveal" data-aos="fade-up" data-aos-delay="300">
                     <div class="contact-icon"><i class='fab fa-facebook-messenger'></i></div>
@@ -998,14 +1444,10 @@
         </div>
     </section>
 
-    <footer class="footer">
-        <div class="footer-content">
-            <span class="footer-title">DEVELOPER TEAM</span>
-            <p>Copyright @2026 <a href="#">WORD PRESS</a>. <br> All Rights Reserved.</p>
-        </div>
-    </footer>
-
     
+
+
+
     
 
     <!-- ========== PREMIUM INTRO LOADER LOGIC ========== -->
@@ -1091,19 +1533,15 @@
                                     <video id="teamPresentationVideo"
                                            controls
                                            playsinline
-                                           preload="metadata"
+                                           preload="auto"
                                            poster="[portfolio_video_poster]">
                                         <source src="[portfolio_video]" type="[portfolio_video_mime]">
                                         Your browser does not support HTML video.
                                     </video>
-                                    <button type="button" class="presentation-video-play" id="presentationVideoPlay" aria-label="Play team presentation">
-                                        <span class="presentation-video-play-icon"><i class="fas fa-play"></i></span>
-                                        <span class="presentation-video-play-label">PLAY PRESENTATION</span>
-                                    </button>
                                     <div class="video-missing-state" id="videoMissingState" hidden>
                                         <div class="video-missing-icon"><i class="fas fa-film"></i></div>
                                         <h3>YOUR PRESENTATION IS READY</h3>
-                                        <p>The presentation uses the bundled team video. If it does not load, choose a video from your computer.</p>
+                                        <p>The presentation is configured to use <code>../assets/images/trailer.mp4</code>. If it does not load, check that the file is in that folder or choose a video from your computer.</p>
                                         <label class="video-upload-button" for="teamPresentationUpload">
                                             <i class="fas fa-upload"></i> CHOOSE VIDEO
                                         </label>
@@ -1148,3 +1586,33 @@
         </div>
     </div>
     <!-- ========== END CINEMATIC LAPTOP PRESENTATION ========== -->
+
+
+
+
+
+
+
+    <!-- QUICK NAVIGATION COMMAND PALETTE -->
+    <div class="qt-command-overlay" id="qtCommandOverlay" aria-hidden="true">
+        <section class="qt-command-dialog" role="dialog" aria-modal="true" aria-labelledby="qtCommandTitle">
+            <div class="qt-command-topline"><span id="qtCommandTitle"><i class="fas fa-terminal"></i> QUICK NAVIGATION</span><kbd>ESC</kbd></div>
+            <label class="qt-command-search"><i class="fas fa-search" aria-hidden="true"></i><input id="qtCommandInput" type="search" placeholder="Where would you like to go?" autocomplete="off" aria-label="Search pages and projects"></label>
+            <div class="qt-command-list" id="qtCommandList">
+                <button type="button" data-qt-command="home"><i class="fas fa-house"></i><span>Home</span><small>Go to top</small></button>
+                <button type="button" data-qt-command="about"><i class="fas fa-users"></i><span>About the team</span><small>Section</small></button>
+                <button type="button" data-qt-command="education"><i class="fas fa-graduation-cap"></i><span>Education</span><small>Section</small></button>
+                <button type="button" data-qt-command="tech-stack"><i class="fas fa-diagram-project"></i><span>Technology constellation</span><small>Section</small></button>
+                <button type="button" data-qt-command="projects"><i class="fas fa-layer-group"></i><span>Project explorer</span><small>Section</small></button>
+                <button type="button" data-qt-command="process"><i class="fas fa-route"></i><span>Development process</span><small>Section</small></button>
+                <button type="button" data-qt-command="services"><i class="fas fa-wand-magic-sparkles"></i><span>Services</span><small>Section</small></button>
+                <button type="button" data-qt-command="gallery"><i class="fas fa-images"></i><span>3D gallery</span><small>Section</small></button>
+                <button type="button" data-qt-command="contact"><i class="fas fa-envelope"></i><span>Contact</span><small>Section</small></button>
+            </div>
+            <div class="qt-command-footer"><span><kbd>↑</kbd><kbd>↓</kbd> to navigate</span><span><kbd>ENTER</kbd> to open</span><span><kbd>CTRL</kbd> + <kbd>K</kbd> to toggle</span></div>
+        </section>
+    </div>
+
+    <button type="button" class="qt-back-to-top" id="qtBackToTop" aria-label="Back to top" title="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- QUADRA TECH ADD-ON INTERACTIONS; original scripts above remain unchanged -->

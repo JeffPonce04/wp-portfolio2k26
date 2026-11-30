@@ -2,7 +2,7 @@
    ADVANCED ANIMATIONS & EFFECTS
    ============================================================ */
 
-(() => {
+document.addEventListener('DOMContentLoaded', () => {
 
       /* ============================================================
        1. TECHNOLOGY NETWORK NODES (Canvas Background)
@@ -314,4 +314,4 @@
         }
     });
 
-})();
+});

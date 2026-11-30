@@ -1,8 +1,8 @@
 <?php
 if (!defined('ABSPATH')) exit;
 
-define('PORTFOLIO2K26_VERSION', '2.1.0');
-define('PORTFOLIO2K26_CONTENT_VERSION', '2.0.0');
+define('PORTFOLIO2K26_VERSION', '3.1.0');
+define('PORTFOLIO2K26_CONTENT_VERSION', '3.1.0');
 
 function portfolio2k26_setup() {
     add_theme_support('title-tag');
@@ -13,6 +13,12 @@ function portfolio2k26_setup() {
     ));
 }
 add_action('after_setup_theme', 'portfolio2k26_setup');
+
+function portfolio2k26_body_classes($classes) {
+    if (is_front_page()) $classes[] = 'intro-active';
+    return $classes;
+}
+add_filter('body_class', 'portfolio2k26_body_classes');
 
 function portfolio2k26_asset_url($path = '') {
     return trailingslashit(get_template_directory_uri()) . ltrim($path, '/');
@@ -63,7 +69,7 @@ function portfolio2k26_video_poster_url() {
         $url = wp_get_attachment_image_url($id, 'full');
         if ($url) return $url;
     }
-    return portfolio2k26_image_url('trailer-poster.jpg');
+    return portfolio2k26_image_url('grouoPhoto.png');
 }
 
 function portfolio2k26_image_shortcode($atts) {
@@ -102,14 +108,45 @@ function portfolio2k26_setting_shortcode($atts) {
 }
 add_shortcode('portfolio_setting', 'portfolio2k26_setting_shortcode');
 
+function portfolio2k26_home_url_shortcode() {
+    return esc_url(home_url('/'));
+}
+add_shortcode('portfolio_home_url', 'portfolio2k26_home_url_shortcode');
+
+function portfolio2k26_blog_url_shortcode() {
+    $page = get_page_by_path('articles');
+    return esc_url($page ? get_permalink($page) : home_url('/articles/'));
+}
+add_shortcode('portfolio_blog_url', 'portfolio2k26_blog_url_shortcode');
+
+/**
+ * Create the Articles page for the bundled article reader if the site does not
+ * already have a page using the "articles" slug. The page-articles.php template
+ * is selected automatically by WordPress.
+ */
+function portfolio2k26_ensure_articles_page() {
+    if (!is_admin() || !current_user_can('manage_options')) return;
+    if (get_page_by_path('articles')) return;
+
+    wp_insert_post(array(
+        'post_type' => 'page',
+        'post_status' => 'publish',
+        'post_title' => __('Articles', 'portfolio2k26'),
+        'post_name' => 'articles',
+        'post_content' => ''
+    ));
+}
+add_action('admin_init', 'portfolio2k26_ensure_articles_page', 20);
+
+
 function portfolio2k26_content_default() {
     $file = get_template_directory() . '/template-default.html';
     return file_exists($file) ? file_get_contents($file) : '';
 }
 
 /**
- * On the first request after the 2.0 theme update, install the new supplied
- * portfolio markup. Preserve the previous database-edited HTML as a backup.
+ * On the first request after a content-version update, install the bundled
+ * portfolio markup and preserve the previous database-edited HTML as a backup.
  */
 function portfolio2k26_migrate_content() {
     $installed_content_version = get_option('portfolio2k26_content_version', '');
@@ -161,28 +198,25 @@ function portfolio2k26_extract_element_by_id($html, $id) {
     return '';
 }
 
-/**
- * Repair presentation markup in older saved page HTML without replacing the
- * administrator's existing content. This fixes the portrait poster and adds
- * the explicit play fallback for browsers that block delayed autoplay.
- */
+/** Normalize legacy presentation URLs while preserving the supplied native video markup. */
 function portfolio2k26_patch_presentation_markup($content) {
     if (!is_string($content) || $content === '') return $content;
 
-    $content = str_replace(
-        'poster="[portfolio_image file=\'grouoPhoto.png\']"',
+    $content = preg_replace(
+        '~poster=[\"\'][^\"\']*(?:grouoPhoto|groupPhoto)\.png[^\"\']*[\"\']~i',
         'poster="[portfolio_video_poster]"',
         $content
     );
-    $content = preg_replace("~poster=[\"'][^\"']*(?:grouoPhoto|groupPhoto)\\.png[^\"']*[\"']~i", 'poster="[portfolio_video_poster]"', $content);
-    $content = preg_replace("~(<video\\b[^>]*id=[\"']teamPresentationVideo[\"'][^>]*?)\\s+preload=[\"'][^\"']*[\"']~i", '$1 preload="metadata"', $content);
-    $content = preg_replace("~(<source\\b[^>]*src=[\"']\\[portfolio_video\\][\"'][^>]*?)\\s+type=[\"']video/mp4[\"']~i", '$1 type="[portfolio_video_mime]"', $content);
-
-    if (strpos($content, 'id="presentationVideoPlay"') === false && strpos($content, "id='presentationVideoPlay'") === false) {
-        $button = '<button type="button" class="presentation-video-play" id="presentationVideoPlay" aria-label="Play team presentation"><span class="presentation-video-play-icon"><i class="fas fa-play"></i></span><span class="presentation-video-play-label">PLAY PRESENTATION</span></button>';
-        $content = preg_replace("~(<video\\b[^>]*id=[\"']teamPresentationVideo[\"'][^>]*>.*?</video>)~is", '$1' . $button, $content, 1);
-    }
-
+    $content = preg_replace(
+        '~(<source\b[^>]*?)src=[\"\'][^\"\']*trailer\.mp4[\"\']~i',
+        '$1src="[portfolio_video]"',
+        $content
+    );
+    $content = preg_replace(
+        '~(<source\b[^>]*?)type=[\"\']video/mp4[\"\']~i',
+        '$1type="[portfolio_video_mime]"',
+        $content
+    );
     return $content;
 }
 
@@ -195,10 +229,28 @@ function portfolio2k26_get_content() {
     // Keep the main interaction containers available if an administrator removes one accidentally.
     $required_ids = array(
         'intro-loader',
+        'mainNav',
+        'main-portfolio',
+        'about',
         'profile-page',
+        'profileShowcase',
+        'profileBookGallery',
+        'gallery',
+        'education',
+        'tech-stack',
+        'projects',
+        'process',
+        'services',
+        'achievements',
+        'testimonials',
+        'blog',
+        'facebook-follow',
+        'contact',
         'skillsModal',
         'projectModal',
-        'hackerPresentationModal'
+        'hackerPresentationModal',
+        'qtCommandOverlay',
+        'qtAdminModal'
     );
 
     foreach ($required_ids as $id) {
@@ -211,6 +263,15 @@ function portfolio2k26_get_content() {
     }
 
     return $content;
+}
+
+
+function portfolio2k26_render_content($content) {
+    $content = portfolio2k26_patch_presentation_markup($content);
+    $content = str_replace('[portfolio_video]', esc_url(portfolio2k26_video_url()), $content);
+    $content = str_replace('[portfolio_video_mime]', esc_attr(portfolio2k26_video_mime()), $content);
+    $content = str_replace('[portfolio_video_poster]', esc_url(portfolio2k26_video_poster_url()), $content);
+    return do_shortcode($content);
 }
 
 function portfolio2k26_print_runtime_config() {
@@ -233,6 +294,8 @@ function portfolio2k26_print_runtime_config() {
     echo 'window.Portfolio2k26.video = ' . wp_json_encode($config['video']) . ';';
     echo 'window.Portfolio2k26.videoMime = ' . wp_json_encode($config['videoMime']) . ';';
     echo 'window.Portfolio2k26.videoPoster = ' . wp_json_encode($config['videoPoster']) . ';';
+    echo 'window.Portfolio2k26.homeUrl = ' . wp_json_encode(home_url('/')) . ';';
+    echo 'window.Portfolio2k26.blogUrl = ' . wp_json_encode(portfolio2k26_blog_url_shortcode()) . ';';
     echo 'window.Portfolio2k26.image = function(file){ return window.Portfolio2k26.images[file] || (' . wp_json_encode($config['imageBase']) . ' + file); };';
     echo '</script>';
 }
@@ -257,76 +320,53 @@ function portfolio2k26_print_interactions() {
 
     if (!is_array($scripts)) $scripts = array();
 
-    $main_js_marker = '__PORTFOLIO2K26_MAIN_JS__';
-    $main_js_printed = false;
-
     foreach ($scripts as $script) {
-        if ($script === $main_js_marker) {
+        if ($script === '__PORTFOLIO2K26_MAIN_JS__') {
             if (is_string($js) && $js !== '') {
-                echo "\n<script>\n" . $js . "\n</script>\n";
+                echo "
+<script id=\"portfolio2k26-main-js\">
+" . str_ireplace('</script', '<\/script', $js) . "
+</script>
+";
             }
-            $main_js_printed = true;
             continue;
         }
 
-        if (is_string($script) && $script !== '') {
-            echo "\n<script>\n" . $script . "\n</script>\n";
+        if ($script === '__PORTFOLIO2K26_QUADRA_JS__') {
+            $src = portfolio2k26_asset_url('js/quadra-enhancements.js');
+            echo "
+<script id=\"portfolio2k26-quadra-enhancements\" src=\"" . esc_url($src) . "\"></script>
+";
+            continue;
         }
-    }
 
-    if (!$main_js_printed && is_string($js) && $js !== '') {
-        echo "\n<script>\n" . $js . "\n</script>\n";
+        if (is_string($script) && trim($script) !== '') {
+            echo "
+<script>
+" . str_ireplace('</script', '<\/script', $script) . "
+</script>
+";
+        }
     }
 }
 
-/* All bundled image files, including legacy project-slider images still used by the profile/project data. */
+/* Return every bundled image, including newly supplied blog and profile images. */
 function portfolio2k26_image_files() {
-    return array(
-        '214750c5-8e18-4737-89e4-335ba6011b8c.png',
-        'adriane.png',
-        'background.png',
-        'blog1.jpg',
-        'blog2.jpg',
-        'blog3.jpg',
-        'contact1.png',
-        'contact2.png',
-        'contact3.png',
-        'contact4.png',
-        'geo.png',
-        'grouoPhoto.png',
-        'html.png',
-        'html.jpg',
-        'html1.jpg',
-        'html2.jpg',
-        'html3.jpg',
-        'html4.jpg',
-        'it.avif',
-        'java.jpg',
-        'java1.jpg',
-        'java2.jpg',
-        'java3.jpg',
-        'java4.jpg',
-        'jefferson.png',
-        'logo.png',
-        'maria.png',
-        'occ.jpg',
-        'ponce.jpg',
-        'project1.jpg',
-        'project2.jpg',
-        'project3.jpg',
-        'python.jpg',
-        'python1.jpg',
-        'python2.jpg',
-        'python3.jpg',
-        'python4.jpg',
-        'react.png',
-        'react.jpg',
-        'react1.jpg',
-        'react2.jpg',
-        'react3.jpg',
-        'react4.jpg',
-        'trailer-poster.jpg'
-    );
+    $directory = get_template_directory() . '/assets/images';
+    if (!is_dir($directory)) return array();
+
+    $files = glob($directory . '/*');
+    $images = array();
+    $extensions = array('jpg', 'jpeg', 'png', 'gif', 'webp', 'avif', 'svg');
+
+    foreach ($files as $file) {
+        if (!is_file($file)) continue;
+        $extension = strtolower(pathinfo($file, PATHINFO_EXTENSION));
+        if (in_array($extension, $extensions, true)) $images[] = basename($file);
+    }
+
+    sort($images, SORT_NATURAL | SORT_FLAG_CASE);
+    return $images;
 }
 
 function portfolio2k26_page_customizer_schema() {
@@ -351,7 +391,7 @@ function portfolio2k26_page_customizer_schema() {
                 'portfolio2k26_about_subtitle' => array('label' => __('Page subtitle', 'portfolio2k26'), 'type' => 'textarea', 'default' => 'Four minds. One vision. Black & white clarity.', 'selector' => '#about .section-subtitle'),
                 'portfolio2k26_page_bg_about' => array('label' => __('About page background image', 'portfolio2k26'), 'type' => 'background', 'selector' => '#about')
             ),
-            'media' => array('maria.png', 'jefferson.png', 'geo.png', 'adriane.png')
+            'media' => array('maria.png', 'jefferson.png', 'geo.png', 'adriane.png', 'maria-poster.png', 'jefferson-poster.png', 'geo-poster.png', 'adriane-poster.png')
         ),
         'memory_book' => array(
             'title' => __('Memory Book Page', 'portfolio2k26'),
@@ -393,7 +433,7 @@ function portfolio2k26_page_customizer_schema() {
                 'portfolio2k26_projects_subtitle' => array('label' => __('Page subtitle', 'portfolio2k26'), 'type' => 'textarea', 'default' => 'Explore our latest works built with modern tech.', 'selector' => '#projects .section-subtitle'),
                 'portfolio2k26_page_bg_projects' => array('label' => __('Projects background image', 'portfolio2k26'), 'type' => 'background', 'selector' => '#projects')
             ),
-            'media' => array('project1.jpg', 'project2.jpg', 'project3.jpg', 'html.png', 'html.jpg', 'html1.jpg', 'html2.jpg', 'html3.jpg', 'html4.jpg', 'java.jpg', 'java1.jpg', 'java2.jpg', 'java3.jpg', 'java4.jpg', 'python.jpg', 'python1.jpg', 'python2.jpg', 'python3.jpg', 'python4.jpg', 'react.png', 'react.jpg', 'react1.jpg', 'react2.jpg', 'react3.jpg', 'react4.jpg')
+            'media' => array('project1.jpg', 'project2.jpg', 'project3.jpg', 'html.png', 'html.jpg', 'html1.jpg', 'html2.jpg', 'html3.jpg', 'html4.jpg', 'java.jpg', 'java1.jpg', 'java2.jpg', 'java3.jpg', 'java4.jpg', 'python.jpg', 'python1.jpg', 'python2.jpg', 'python3.jpg', 'python4.jpg', 'react.png', 'react.jpg', 'react1.jpg', 'react2.jpg', 'react3.jpg', 'react4.jpg', 'rfid.jpg', 'web-development.jpg')
         ),
         'services' => array(
             'title' => __('Services Page', 'portfolio2k26'),
@@ -433,7 +473,7 @@ function portfolio2k26_page_customizer_schema() {
                 'portfolio2k26_blog_subtitle' => array('label' => __('Page subtitle', 'portfolio2k26'), 'type' => 'textarea', 'default' => 'Thoughts, tutorials, and news from our team.', 'selector' => '#blog .section-subtitle'),
                 'portfolio2k26_page_bg_blog' => array('label' => __('Blog background image', 'portfolio2k26'), 'type' => 'background', 'selector' => '#blog')
             ),
-            'media' => array('blog1.jpg', 'blog2.jpg', 'blog3.jpg')
+            'media' => array('blog1.jpg', 'blog2.jpg', 'blog3.jpg', 'blog-capstone.jpg', 'blog2.0.jpeg', 'blog-cyber-workshop.jpg', 'blog-cyber-seminar.jpg', 'blog-posters1.jpg')
         ),
         'facebook' => array(
             'title' => __('Facebook Follow Page', 'portfolio2k26'),
@@ -466,7 +506,7 @@ function portfolio2k26_page_customizer_schema() {
             'title' => __('Additional Media', 'portfolio2k26'),
             'description' => __('Additional supplied assets retained for profile and legacy content.', 'portfolio2k26'),
             'fields' => array(),
-            'media' => array('214750c5-8e18-4737-89e4-335ba6011b8c.png', 'ponce.jpg')
+            'media' => array('214750c5-8e18-4737-89e4-335ba6011b8c.png', 'ponce.jpg', 'rfid.jpg', 'web-development.jpg')
         )
     );
 }
@@ -594,6 +634,7 @@ function portfolio2k26_page_customizer_runtime_config() {
 
 
 function portfolio2k26_print_background_css() {
+    if (!is_front_page()) return;
     $id = (int) get_theme_mod('portfolio2k26_background_override', 0);
     $url = $id ? wp_get_attachment_image_url($id, 'full') : portfolio2k26_image_url('background.png');
     echo '<style>:root{--portfolio2k26-background:url("' . esc_url($url) . '");}</style>';
@@ -602,72 +643,48 @@ add_action('wp_head', 'portfolio2k26_print_background_css', 99);
 
 /* Enqueue the supplied portfolio styles and their dependencies in source order. */
 function portfolio2k26_enqueue_assets() {
-    wp_enqueue_style(
-        'portfolio2k26-fonts',
-        'https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Montserrat:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap',
-        array(),
-        null
-    );
-    wp_enqueue_style(
-        'portfolio2k26-bootstrap',
-        'https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-alpha1/dist/css/bootstrap.min.css',
-        array(),
-        '5.0.0-alpha1'
-    );
-    wp_enqueue_style(
-        'portfolio2k26-fontawesome',
-        'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
-        array(),
-        '6.4.0'
-    );
-    wp_enqueue_style(
-        'portfolio2k26-aos',
-        'https://unpkg.com/aos@next/dist/aos.css',
-        array(),
-        null
-    );
+    $fonts = 'https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500&family=Montserrat:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap';
+    wp_enqueue_style('portfolio2k26-fonts', $fonts, array(), null);
 
-    wp_enqueue_style(
-        'portfolio2k26-theme',
-        get_stylesheet_uri(),
-        array('portfolio2k26-fonts', 'portfolio2k26-bootstrap', 'portfolio2k26-fontawesome', 'portfolio2k26-aos'),
-        PORTFOLIO2K26_VERSION
-    );
+    if (is_front_page()) {
+        wp_enqueue_style('portfolio2k26-aos', 'https://unpkg.com/aos@next/dist/aos.css', array('portfolio2k26-fonts'), null);
+        wp_enqueue_style('portfolio2k26-fontawesome', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css', array('portfolio2k26-aos'), '6.4.0');
+        wp_enqueue_style('portfolio2k26-bootstrap', 'https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/css/bootstrap.min.css', array('portfolio2k26-fontawesome'), '5.0.0-alpha1');
+        wp_enqueue_style('portfolio2k26-theme', get_stylesheet_uri(), array('portfolio2k26-bootstrap'), PORTFOLIO2K26_VERSION);
 
-    $styles = array(
-        'main' => 'css/main.css',
-        'about' => 'css/about.css',
-        'education' => 'css/education.css',
-        'extra-sections' => 'css/extra-sections.css',
-        'contact' => 'css/contact.css',
-        'theme' => 'css/theme.css',
-        'gallery-3d' => 'css/gallery-3d.css',
-        'source-inline' => 'css/source-inline.css'
-    );
+        $styles = array(
+            'source-style' => 'css/style.css',
+            'main' => 'css/main.css',
+            'about' => 'css/about.css',
+            'education' => 'css/education.css',
+            'extra-sections' => 'css/extra-sections.css',
+            'contact' => 'css/contact.css',
+            'theme' => 'css/theme.css',
+            'gallery-3d' => 'css/gallery-3d.css',
+            'quadra-enhancements' => 'css/quadra-enhancements.css',
+            'source-inline' => 'css/source-inline.css'
+        );
 
-    $dependency = 'portfolio2k26-theme';
-    foreach ($styles as $handle => $path) {
-        $style_handle = 'portfolio2k26-' . $handle;
-        wp_enqueue_style($style_handle, portfolio2k26_asset_url($path), array($dependency), PORTFOLIO2K26_VERSION);
-        $dependency = $style_handle;
+        $dependency = 'portfolio2k26-theme';
+        foreach ($styles as $handle => $path) {
+            $style_handle = 'portfolio2k26-' . $handle;
+            wp_enqueue_style($style_handle, portfolio2k26_asset_url($path), array($dependency), PORTFOLIO2K26_VERSION);
+            $dependency = $style_handle;
+        }
+
+        // Keep both source dependencies in the head, before the original inline scripts.
+        wp_enqueue_script('portfolio2k26-aos', 'https://unpkg.com/aos@next/dist/aos.js', array(), null, false);
+        wp_enqueue_script('portfolio2k26-jspdf', 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', array(), '2.5.1', false);
+
+        wp_enqueue_script('portfolio2k26-page-customizer', portfolio2k26_asset_url('js/page-customizer.js'), array(), PORTFOLIO2K26_VERSION, true);
+        wp_localize_script('portfolio2k26-page-customizer', 'Portfolio2k26PageSettings', portfolio2k26_page_customizer_runtime_config());
     }
 
-    wp_enqueue_script(
-        'portfolio2k26-aos',
-        'https://unpkg.com/aos@next/dist/aos.js',
-        array(),
-        null,
-        false
-    );
-
-    wp_enqueue_script(
-        'portfolio2k26-page-customizer',
-        portfolio2k26_asset_url('js/page-customizer.js'),
-        array(),
-        PORTFOLIO2K26_VERSION,
-        true
-    );
-    wp_localize_script('portfolio2k26-page-customizer', 'Portfolio2k26PageSettings', portfolio2k26_page_customizer_runtime_config());
+    if (is_page('articles') || is_page_template('page-articles.php')) {
+        wp_enqueue_style('portfolio2k26-fontawesome', 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css', array('portfolio2k26-fonts'), '6.4.0');
+        wp_enqueue_style('portfolio2k26-blog', portfolio2k26_asset_url('css/blog.css'), array('portfolio2k26-fontawesome'), PORTFOLIO2K26_VERSION);
+        wp_enqueue_script('portfolio2k26-blog', portfolio2k26_asset_url('js/blog.js'), array(), PORTFOLIO2K26_VERSION, true);
+    }
 }
 add_action('wp_enqueue_scripts', 'portfolio2k26_enqueue_assets');
 
@@ -727,7 +744,7 @@ function portfolio2k26_admin_page() {
 
     echo '<div class="wrap">';
     echo '<h1>Portfolio2k26 Editor <small style="font-size:13px;color:#777;">v' . esc_html(PORTFOLIO2K26_VERSION) . '</small></h1>';
-    echo '<p>The updated Quadra Tech portfolio is preloaded. Edit the HTML below while preserving IDs and class names used by the interactions. This update preserves your existing saved page HTML and repairs the presentation video markup without forcing a content reset.</p>';
+    echo '<p>The updated Quadra Tech portfolio is preloaded. Version 3.1.0 installs the corrected supplied HTML and ordered interaction scripts, while backing up the previous saved page HTML before migration. Edit the HTML below while preserving IDs and class names used by the interactions.</p>';
     echo '<p><strong>Visual editing:</strong> Open Appearance → Customize, then use the front-end editor toolbar in the preview. Click text to edit it, an image to replace it, or the presentation video to choose a video from the WordPress Media Library.</p>';
     echo '<p><strong>Page-by-page customization:</strong> Open Appearance → Customize → Portfolio Pages. Each section has its own heading, description, background, and related media controls. The Presentation Screen section controls the MP4 video and its widescreen poster.</p>';
     echo '<form method="post">';
@@ -737,7 +754,7 @@ function portfolio2k26_admin_page() {
     echo '<textarea name="html_content" rows="26" style="width:100%;font:13px/1.5 monospace;">' . esc_textarea($html) . '</textarea>';
 
     echo '<h2>Interactive scripts and profile / gallery / project data (JSON array)</h2>';
-    echo '<p class="description">Keep the <code>__PORTFOLIO2K26_MAIN_JS__</code> marker in the scripts array to preserve the original script loading order.</p>';
+    echo '<p class="description">Keep both <code>__PORTFOLIO2K26_MAIN_JS__</code> and <code>__PORTFOLIO2K26_QUADRA_JS__</code> markers in the scripts array so the source scripts load in their original order.</p>';
     echo '<textarea name="inline_scripts" rows="20" style="width:100%;font:13px/1.5 monospace;">' . esc_textarea(wp_json_encode($scripts, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) . '</textarea>';
 
     echo '<h2>Main interaction JavaScript</h2>';
@@ -793,11 +810,16 @@ function portfolio2k26_sanitize_frontend_html($html) {
         'canvas' => array('id' => true, 'class' => true, 'width' => true, 'height' => true, 'style' => true, 'data-*' => true, 'aria-*' => true),
         'video' => array('id' => true, 'class' => true, 'src' => true, 'controls' => true, 'playsinline' => true, 'preload' => true, 'poster' => true, 'width' => true, 'height' => true, 'muted' => true, 'loop' => true, 'autoplay' => true, 'controlslist' => true, 'style' => true, 'data-*' => true, 'aria-*' => true),
         'source' => array('src' => true, 'type' => true, 'media' => true),
-        'button' => array('type' => true, 'id' => true, 'class' => true, 'disabled' => true, 'style' => true, 'data-*' => true, 'aria-*' => true),
-        'input' => array('type' => true, 'id' => true, 'class' => true, 'accept' => true, 'hidden' => true, 'placeholder' => true, 'value' => true, 'style' => true, 'data-*' => true, 'aria-*' => true),
+        'button' => array('type' => true, 'id' => true, 'class' => true, 'name' => true, 'value' => true, 'disabled' => true, 'style' => true, 'data-*' => true, 'aria-*' => true),
+        'input' => array('type' => true, 'id' => true, 'class' => true, 'name' => true, 'accept' => true, 'hidden' => true, 'placeholder' => true, 'value' => true, 'required' => true, 'disabled' => true, 'checked' => true, 'autocomplete' => true, 'maxlength' => true, 'minlength' => true, 'min' => true, 'max' => true, 'step' => true, 'inputmode' => true, 'pattern' => true, 'readonly' => true, 'style' => true, 'data-*' => true, 'aria-*' => true),
         'label' => array('for' => true, 'id' => true, 'class' => true, 'style' => true, 'data-*' => true, 'aria-*' => true),
-        'textarea' => array('id' => true, 'class' => true, 'rows' => true, 'placeholder' => true, 'style' => true, 'data-*' => true, 'aria-*' => true),
+        'textarea' => array('id' => true, 'class' => true, 'name' => true, 'rows' => true, 'cols' => true, 'placeholder' => true, 'required' => true, 'disabled' => true, 'maxlength' => true, 'minlength' => true, 'style' => true, 'data-*' => true, 'aria-*' => true),
         'article' => array('id' => true, 'class' => true, 'style' => true, 'data-*' => true, 'aria-*' => true),
+        'aside' => array('id' => true, 'class' => true, 'style' => true, 'data-*' => true, 'aria-*' => true),
+        'form' => array('id' => true, 'class' => true, 'method' => true, 'action' => true, 'enctype' => true, 'autocomplete' => true, 'novalidate' => true, 'style' => true, 'data-*' => true, 'aria-*' => true),
+        'select' => array('id' => true, 'class' => true, 'name' => true, 'required' => true, 'disabled' => true, 'style' => true, 'data-*' => true, 'aria-*' => true),
+        'option' => array('value' => true, 'selected' => true, 'disabled' => true),
+        'kbd' => array('class' => true, 'style' => true, 'data-*' => true, 'aria-*' => true),
         'div' => array('id' => true, 'class' => true, 'style' => true, 'data-*' => true, 'aria-*' => true),
         'span' => array('id' => true, 'class' => true, 'style' => true, 'data-*' => true, 'aria-*' => true),
         'i' => array('class' => true, 'style' => true, 'aria-hidden' => true),
