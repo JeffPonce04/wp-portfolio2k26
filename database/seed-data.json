@@ -1,0 +1,1155 @@
+{
+  "members": [
+    {
+      "slug": "maria",
+      "name": "Maria Blanquera",
+      "role": "PROJECT MANAGER",
+      "description": "Leads the team, manages project tasks, and ensures that all activities are completed according to the project goals and deadlines.",
+      "image_path": "../assets/images/maria.png",
+      "social_links": {
+        "facebook": "#",
+        "instagram": "#",
+        "telegram": "#",
+        "github": "#"
+      },
+      "profile_data": {
+        "about": "I am Maria, a detail-oriented Project Manager who thrives in fast-paced environments. I believe that clear communication and structured planning are the keys to any successful project. I enjoy bringing out the best in my team members and ensuring that we meet our goals efficiently.",
+        "skills": [
+          {
+            "name": "Project Planning",
+            "percent": 95
+          },
+          {
+            "name": "Team Leadership",
+            "percent": 92
+          },
+          {
+            "name": "Agile & Scrum",
+            "percent": 90
+          },
+          {
+            "name": "Risk Management",
+            "percent": 88
+          }
+        ],
+        "tags": [
+          "Jira",
+          "Trello",
+          "Asana",
+          "Slack",
+          "Notion"
+        ],
+        "education": [
+          {
+            "school": "Opol Community College",
+            "level": "College",
+            "period": "2023 - Present",
+            "logo": "../assets/images/occ.jpg"
+          },
+          {
+            "school": "El Salvador City National High School",
+            "level": "High School",
+            "period": "2017 - 2023",
+            "logo": "../assets/images/occ.jpg"
+          },
+          {
+            "school": "El Salvador City Central School",
+            "level": "Primary",
+            "period": "2011 - 2017",
+            "logo": "../assets/images/occ.jpg"
+          }
+        ],
+        "awards": [
+          {
+            "title": "Academic Excellence",
+            "items": [
+              "With Honors 2018-2022",
+              "Research Award",
+              "Leadership Award"
+            ],
+            "img": "../assets/images/grouoPhoto.png"
+          }
+        ],
+        "certificates": [
+          {
+            "title": "Web Development Training",
+            "issuer": "Opol Community College",
+            "date": "November 2026",
+            "image": "../assets/images/web-development.jpg",
+            "description": "Completed web development training."
+          },
+          {
+            "title": "Cyber Security Seminar",
+            "issuer": "Opol Community College",
+            "date": "May 2026",
+            "image": "../assets/images/web-development.jpg",
+            "description": "Participated in an advanced cyber security seminar."
+          }
+        ],
+        "hobbies": [
+          {
+            "icon": "fa-book",
+            "name": "Reading"
+          },
+          {
+            "icon": "fa-plane",
+            "name": "Traveling"
+          },
+          {
+            "icon": "fa-camera",
+            "name": "Photography"
+          }
+        ],
+        "gallery": [
+          {
+            "src": "../assets/images/maria.png",
+            "title": "Maria Blanquera",
+            "caption": "Profile photograph"
+          },
+          {
+            "src": "../assets/images/grouoPhoto.png",
+            "title": "The Team",
+            "caption": "Together We Build"
+          }
+        ],
+        "contact": [
+          {
+            "icon": "fa-envelope",
+            "title": "Email",
+            "val": "maria@example.com"
+          },
+          {
+            "icon": "fa-phone",
+            "title": "Phone",
+            "val": "+63 912 345 6789"
+          }
+        ],
+        "memoryBook": [
+          {
+            "src": "../assets/images/maria.png",
+            "title": "Maria Blanquera",
+            "caption": "Project Manager"
+          },
+          {
+            "src": "../assets/images/grouoPhoto.png",
+            "title": "The Team",
+            "caption": "Together We Build"
+          },
+          {
+            "src": "../assets/images/contact1.png",
+            "title": "Behind the Scenes",
+            "caption": "Creative Process"
+          }
+        ]
+      },
+      "sort_order": 1,
+      "is_active": 1
+    },
+    {
+      "slug": "jefferson",
+      "name": "Jefferson Ponce",
+      "role": "PROGRAMMER",
+      "description": "Responsible for designing, coding, and developing the software to ensure that all system features function properly.",
+      "image_path": "../assets/images/jefferson.png",
+      "social_links": {
+        "facebook": "#",
+        "instagram": "#",
+        "telegram": "#",
+        "github": "#"
+      },
+      "profile_data": {
+        "about": "I am Jefferson, a passionate programmer who loves solving complex problems with clean code. My main focus is on web development, both front-end and back-end. I am always eager to learn new technologies and apply them to create impactful solutions.",
+        "skills": [
+          {
+            "name": "JavaScript / TypeScript",
+            "percent": 94
+          },
+          {
+            "name": "React / Node.js",
+            "percent": 90
+          },
+          {
+            "name": "PHP & MySQL",
+            "percent": 85
+          },
+          {
+            "name": "UI/UX Implementation",
+            "percent": 88
+          }
+        ],
+        "tags": [
+          "React",
+          "Node.js",
+          "PHP",
+          "MySQL",
+          "Tailwind",
+          "Git"
+        ],
+        "education": [
+          {
+            "school": "Opol Community College",
+            "level": "College",
+            "period": "2023 - Present",
+            "logo": "../assets/images/occ.jpg"
+          },
+          {
+            "school": "El Salvador City National High School",
+            "level": "High School",
+            "period": "2017 - 2023",
+            "logo": "../assets/images/occ.jpg"
+          },
+          {
+            "school": "El Salvador City Central School",
+            "level": "Primary",
+            "period": "2011 - 2017",
+            "logo": "../assets/images/occ.jpg"
+          }
+        ],
+        "awards": [
+          {
+            "title": "Hackathon Winner",
+            "items": [
+              "1st Place Regional Hackathon 2024",
+              "Best Capstone Project"
+            ],
+            "img": "../assets/images/grouoPhoto.png"
+          }
+        ],
+        "certificates": [
+          {
+            "title": "Web Development Training",
+            "issuer": "Opol Community College",
+            "date": "November 2026",
+            "image": "../assets/images/web-development.jpg",
+            "description": "Completed web development training."
+          },
+          {
+            "title": "Cyber Security Seminar",
+            "issuer": "Opol Community College",
+            "date": "May 2026",
+            "image": "../assets/images/web-development.jpg",
+            "description": "Participated in an advanced cyber security seminar."
+          }
+        ],
+        "hobbies": [
+          {
+            "icon": "fa-gamepad",
+            "name": "Gaming"
+          },
+          {
+            "icon": "fa-code",
+            "name": "Coding"
+          },
+          {
+            "icon": "fa-music",
+            "name": "Music"
+          }
+        ],
+        "contact": [
+          {
+            "icon": "fa-envelope",
+            "title": "Email",
+            "val": "jefferson@example.com"
+          },
+          {
+            "icon": "fa-phone",
+            "title": "Phone",
+            "val": "+63 970 898 6628"
+          }
+        ],
+        "gallery": [
+          {
+            "src": "../assets/images/jefferson.png",
+            "title": "Jefferson Ponce",
+            "caption": "Profile photograph"
+          },
+          {
+            "src": "../assets/images/grouoPhoto.png",
+            "title": "The Team",
+            "caption": "Together We Build"
+          }
+        ],
+        "memoryBook": [
+          {
+            "src": "../assets/images/jefferson.png",
+            "title": "Jefferson Ponce",
+            "caption": "Programmer"
+          },
+          {
+            "src": "../assets/images/grouoPhoto.png",
+            "title": "The Team",
+            "caption": "Together We Build"
+          },
+          {
+            "src": "../assets/images/contact1.png",
+            "title": "Behind the Scenes",
+            "caption": "Creative Process"
+          }
+        ]
+      },
+      "sort_order": 2,
+      "is_active": 1
+    },
+    {
+      "slug": "geo",
+      "name": "Geoffrey Bermudez",
+      "role": "ANALYST",
+      "description": "Gathers and evaluates information to identify user requirements and ensure that the system effectively addresses the project's objectives.",
+      "image_path": "../assets/images/geo.png",
+      "social_links": {
+        "facebook": "#",
+        "instagram": "#",
+        "telegram": "#",
+        "github": "#"
+      },
+      "profile_data": {
+        "about": "As an analyst, I focus on understanding the core needs of a project. I break down complex requirements into manageable tasks and ensure that the final system aligns perfectly with the user's expectations. Data and logic drive my decisions.",
+        "skills": [
+          {
+            "name": "Requirement Analysis",
+            "percent": 93
+          },
+          {
+            "name": "Data Analysis",
+            "percent": 90
+          },
+          {
+            "name": "System Design",
+            "percent": 87
+          },
+          {
+            "name": "Documentation",
+            "percent": 91
+          }
+        ],
+        "tags": [
+          "SQL",
+          "Excel",
+          "Power BI",
+          "Visio",
+          "Python"
+        ],
+        "education": [
+          {
+            "school": "Opol Community College",
+            "level": "College",
+            "period": "2023 - Present",
+            "logo": "../assets/images/occ.jpg"
+          },
+          {
+            "school": "El Salvador City National High School",
+            "level": "High School",
+            "period": "2017 - 2023",
+            "logo": "../assets/images/occ.jpg"
+          },
+          {
+            "school": "El Salvador City Central School",
+            "level": "Primary",
+            "period": "2011 - 2017",
+            "logo": "../assets/images/occ.jpg"
+          }
+        ],
+        "awards": [
+          {
+            "title": "Data Analytics Award",
+            "items": [
+              "Outstanding Research 2022",
+              "Top Analyst Intern"
+            ],
+            "img": "../assets/images/grouoPhoto.png"
+          }
+        ],
+        "certificates": [
+          {
+            "title": "Web Development Training",
+            "issuer": "Opol Community College",
+            "date": "November 2026",
+            "image": "../assets/images/web-development.jpg",
+            "description": "Completed web development training."
+          },
+          {
+            "title": "Cyber Security Seminar",
+            "issuer": "Opol Community College",
+            "date": "May 2026",
+            "image": "../assets/images/web-development.jpg",
+            "description": "Participated in an advanced cyber security seminar."
+          }
+        ],
+        "hobbies": [
+          {
+            "icon": "fa-chess",
+            "name": "Chess"
+          },
+          {
+            "icon": "fa-chart-pie",
+            "name": "Data Viz"
+          },
+          {
+            "icon": "fa-hiking",
+            "name": "Hiking"
+          }
+        ],
+        "contact": [
+          {
+            "icon": "fa-envelope",
+            "title": "Email",
+            "val": "geo@example.com"
+          },
+          {
+            "icon": "fa-phone",
+            "title": "Phone",
+            "val": "+63 912 111 2222"
+          }
+        ],
+        "gallery": [
+          {
+            "src": "../assets/images/geo.png",
+            "title": "Geoffrey Bermudez",
+            "caption": "Profile photograph"
+          },
+          {
+            "src": "../assets/images/grouoPhoto.png",
+            "title": "The Team",
+            "caption": "Together We Build"
+          }
+        ],
+        "memoryBook": [
+          {
+            "src": "../assets/images/geo.png",
+            "title": "Geoffrey Bermudez",
+            "caption": "Analyst"
+          },
+          {
+            "src": "../assets/images/grouoPhoto.png",
+            "title": "The Team",
+            "caption": "Together We Build"
+          },
+          {
+            "src": "../assets/images/contact1.png",
+            "title": "Behind the Scenes",
+            "caption": "Creative Process"
+          }
+        ]
+      },
+      "sort_order": 3,
+      "is_active": 1
+    },
+    {
+      "slug": "adriane",
+      "name": "Adriane Manggay",
+      "role": "TECHNICAL WRITER",
+      "description": "Prepares clear and accurate technical documentation, user manuals, and guides to help users understand and operate the system.",
+      "image_path": "../assets/images/adriane.png",
+      "social_links": {
+        "facebook": "#",
+        "instagram": "#",
+        "telegram": "#",
+        "github": "#"
+      },
+      "profile_data": {
+        "about": "I am Adriane, a Technical Writer who believes that good documentation is just as important as good code. I translate technical jargon into clear, easy-to-understand guides and manuals, ensuring that users can navigate our systems effortlessly.",
+        "skills": [
+          {
+            "name": "Technical Documentation",
+            "percent": 96
+          },
+          {
+            "name": "User Manuals",
+            "percent": 94
+          },
+          {
+            "name": "Content Editing",
+            "percent": 90
+          },
+          {
+            "name": "Research & Accuracy",
+            "percent": 92
+          }
+        ],
+        "tags": [
+          "Markdown",
+          "Confluence",
+          "MadCap Flare",
+          "GitBook"
+        ],
+        "education": [
+          {
+            "school": "Opol Community College",
+            "level": "College",
+            "period": "2023 - Present",
+            "logo": "../assets/images/occ.jpg"
+          },
+          {
+            "school": "El Salvador City National High School",
+            "level": "High School",
+            "period": "2017 - 2023",
+            "logo": "../assets/images/occ.jpg"
+          },
+          {
+            "school": "El Salvador City Central School",
+            "level": "Primary",
+            "period": "2011 - 2017",
+            "logo": "../assets/images/occ.jpg"
+          }
+        ],
+        "awards": [
+          {
+            "title": "Excellence in Writing",
+            "items": [
+              "Best Thesis Documentation 2024",
+              "Journalism Award"
+            ],
+            "img": "../assets/images/grouoPhoto.png"
+          }
+        ],
+        "certificates": [
+          {
+            "title": "Web Development Training",
+            "issuer": "Opol Community College",
+            "date": "November 2026",
+            "image": "../assets/images/web-development.jpg",
+            "description": "Completed web development training."
+          },
+          {
+            "title": "Cyber Security Seminar",
+            "issuer": "Opol Community College",
+            "date": "May 2026",
+            "image": "../assets/images/web-development.jpg",
+            "description": "Participated in an advanced cyber security seminar."
+          }
+        ],
+        "hobbies": [
+          {
+            "icon": "fa-pen-fancy",
+            "name": "Writing"
+          },
+          {
+            "icon": "fa-book-open",
+            "name": "Literature"
+          },
+          {
+            "icon": "fa-coffee",
+            "name": "Coffee"
+          }
+        ],
+        "contact": [
+          {
+            "icon": "fa-envelope",
+            "title": "Email",
+            "val": "adriane@example.com"
+          },
+          {
+            "icon": "fa-phone",
+            "title": "Phone",
+            "val": "+63 999 888 7777"
+          }
+        ],
+        "gallery": [
+          {
+            "src": "../assets/images/adriane.png",
+            "title": "Adriane Manggay",
+            "caption": "Profile photograph"
+          },
+          {
+            "src": "../assets/images/grouoPhoto.png",
+            "title": "The Team",
+            "caption": "Together We Build"
+          }
+        ],
+        "memoryBook": [
+          {
+            "src": "../assets/images/adriane.png",
+            "title": "Adriane Manggay",
+            "caption": "Technical Writer"
+          },
+          {
+            "src": "../assets/images/grouoPhoto.png",
+            "title": "The Team",
+            "caption": "Together We Build"
+          },
+          {
+            "src": "../assets/images/contact1.png",
+            "title": "Behind the Scenes",
+            "caption": "Creative Process"
+          }
+        ]
+      },
+      "sort_order": 4,
+      "is_active": 1
+    }
+  ],
+  "gallery": [
+    {
+      "title": "The Team",
+      "caption": "Together We Build",
+      "image_path": "../assets/images/grouoPhoto.png",
+      "sort_order": 1,
+      "is_active": 1
+    },
+    {
+      "title": "Maria Blanquera",
+      "caption": "Project Manager",
+      "image_path": "../assets/images/maria.png",
+      "sort_order": 2,
+      "is_active": 1
+    },
+    {
+      "title": "Jefferson Ponce",
+      "caption": "Programmer",
+      "image_path": "../assets/images/jefferson.png",
+      "sort_order": 3,
+      "is_active": 1
+    },
+    {
+      "title": "Geoffrey Bermudez",
+      "caption": "Analyst",
+      "image_path": "../assets/images/geo.png",
+      "sort_order": 4,
+      "is_active": 1
+    },
+    {
+      "title": "Adriane Manggay",
+      "caption": "Technical Writer",
+      "image_path": "../assets/images/adriane.png",
+      "sort_order": 5,
+      "is_active": 1
+    },
+    {
+      "title": "Behind The Scenes",
+      "caption": "Creative Process",
+      "image_path": "../assets/images/contact1.png",
+      "sort_order": 6,
+      "is_active": 1
+    },
+    {
+      "title": "Workspace",
+      "caption": "Where Ideas Live",
+      "image_path": "../assets/images/contact2.png",
+      "sort_order": 7,
+      "is_active": 1
+    },
+    {
+      "title": "Collaboration",
+      "caption": "Better Together",
+      "image_path": "../assets/images/contact3.png",
+      "sort_order": 8,
+      "is_active": 1
+    },
+    {
+      "title": "Milestones",
+      "caption": "Celebrating Wins",
+      "image_path": "../assets/images/contact4.png",
+      "sort_order": 9,
+      "is_active": 1
+    }
+  ],
+  "content": [
+    {
+      "module": "projects",
+      "title": "RFID Attendance Tracking System",
+      "subtitle": "WEB DEVELOPMENT",
+      "description": "An automated attendance monitoring system that uses RFID technology to record, track, and manage attendance efficiently and accurately.",
+      "image_path": "../assets/images/rfid.jpg",
+      "data": {
+        "category": "web",
+        "technology": "RFID Integration",
+        "purpose": "Attendance Management",
+        "technologies": [
+          "HTML5",
+          "CSS3",
+          "JavaScript",
+          "RFID"
+        ],
+        "featured": true
+      },
+      "sort_order": 1,
+      "is_active": 1
+    },
+    {
+      "module": "projects",
+      "title": "Financial Transaction Processing System",
+      "subtitle": "JAVA",
+      "description": "A robust desktop application developed to manage financial transactions, inventory, suppliers, and sales with real-time data processing.",
+      "image_path": "../assets/images/project1.jpg",
+      "data": {
+        "category": "java",
+        "technology": "Java",
+        "purpose": "Financial Management",
+        "technologies": [
+          "Java",
+          "Database"
+        ],
+        "featured": false
+      },
+      "sort_order": 2,
+      "is_active": 1
+    },
+    {
+      "module": "projects",
+      "title": "Student School Tuition Fee System",
+      "subtitle": "PYTHON",
+      "description": "A streamlined tuition management system designed to simplify student records, fee assessments, payment tracking, and financial transactions.",
+      "image_path": "../assets/images/project3.jpg",
+      "data": {
+        "category": "python",
+        "technology": "Python",
+        "purpose": "Tuition Management",
+        "technologies": [
+          "Python",
+          "Database"
+        ],
+        "featured": false
+      },
+      "sort_order": 3,
+      "is_active": 1
+    },
+    {
+      "module": "projects",
+      "title": "Catering Management System",
+      "subtitle": "REACT",
+      "description": "A comprehensive web and mobile-based platform designed to streamline catering operations, including event bookings, menu management, inventory tracking, staff scheduling, and payment processing.",
+      "image_path": "../assets/images/react.png",
+      "data": {
+        "category": "react",
+        "technology": "React JS",
+        "purpose": "Catering Operations",
+        "technologies": [
+          "React",
+          "JavaScript",
+          "MySQL"
+        ],
+        "featured": false
+      },
+      "sort_order": 4,
+      "is_active": 1
+    },
+    {
+      "module": "services",
+      "title": "Web Development",
+      "subtitle": "",
+      "description": "Building fast, responsive, and scalable web applications using modern frameworks.",
+      "image_path": "",
+      "data": {
+        "tags": [
+          "HTML/CSS",
+          "JavaScript",
+          "React",
+          "Node.js",
+          "PHP"
+        ],
+        "icon": "fas fa-globe"
+      },
+      "sort_order": 1,
+      "is_active": 1
+    },
+    {
+      "module": "services",
+      "title": "Mobile Development",
+      "subtitle": "",
+      "description": "Creating cross-platform mobile apps that deliver a seamless native experience.",
+      "image_path": "",
+      "data": {
+        "tags": [
+          "React Native",
+          "Flutter",
+          "Swift",
+          "Kotlin"
+        ],
+        "icon": "fas fa-mobile-alt"
+      },
+      "sort_order": 2,
+      "is_active": 1
+    },
+    {
+      "module": "services",
+      "title": "Game Development",
+      "subtitle": "",
+      "description": "Designing and developing engaging 2D and 3D games for various platforms.",
+      "image_path": "",
+      "data": {
+        "tags": [
+          "Unity",
+          "C#",
+          "C++",
+          "Godot"
+        ],
+        "icon": "fas fa-gamepad"
+      },
+      "sort_order": 3,
+      "is_active": 1
+    },
+    {
+      "module": "services",
+      "title": "Backend & API",
+      "subtitle": "",
+      "description": "Building secure, high-performance server-side logic and RESTful APIs.",
+      "image_path": "",
+      "data": {
+        "tags": [
+          "Python",
+          "Java",
+          "Node.js",
+          "MySQL"
+        ],
+        "icon": "fas fa-server"
+      },
+      "sort_order": 4,
+      "is_active": 1
+    },
+    {
+      "module": "achievements",
+      "title": "Projects Completed",
+      "subtitle": "",
+      "description": "",
+      "image_path": "",
+      "data": {
+        "count": 120,
+        "suffix": "",
+        "icon": "fas fa-project-diagram"
+      },
+      "sort_order": 1,
+      "is_active": 1
+    },
+    {
+      "module": "achievements",
+      "title": "Happy Clients",
+      "subtitle": "",
+      "description": "",
+      "image_path": "",
+      "data": {
+        "count": 85,
+        "suffix": "",
+        "icon": "fas fa-smile"
+      },
+      "sort_order": 2,
+      "is_active": 1
+    },
+    {
+      "module": "achievements",
+      "title": "Awards Won",
+      "subtitle": "",
+      "description": "",
+      "image_path": "",
+      "data": {
+        "count": 15,
+        "suffix": "",
+        "icon": "fas fa-award"
+      },
+      "sort_order": 3,
+      "is_active": 1
+    },
+    {
+      "module": "achievements",
+      "title": "Lines of Code",
+      "subtitle": "",
+      "description": "",
+      "image_path": "",
+      "data": {
+        "count": 500000,
+        "suffix": "+",
+        "icon": "fas fa-code"
+      },
+      "sort_order": 4,
+      "is_active": 1
+    },
+    {
+      "module": "blog",
+      "title": "Capstone Final Defense",
+      "subtitle": "Capstone",
+      "description": "Our group presented the Dear Bab's Catering Management System to the panel of examiners and passed the Final Capstone Defense.",
+      "image_path": "../assets/images/blog-posters1.jpg",
+      "data": {
+        "date": "November 26, 2026",
+        "category": "Capstone",
+        "link": "blog.html#capstone-defense"
+      },
+      "sort_order": 1,
+      "is_active": 1
+    },
+    {
+      "module": "blog",
+      "title": "OCC IT Students Showcase Innovative Tech Solutions",
+      "subtitle": "Technopreneurship",
+      "description": "Fourth-year IT students presented four innovative systems addressing community needs in tourism, education, fisheries, and environmental management.",
+      "image_path": "../assets/images/blog2.0.jpeg",
+      "data": {
+        "date": "October 14, 2026",
+        "category": "Technopreneurship",
+        "link": "blog.html#technopreneurship-showcase"
+      },
+      "sort_order": 2,
+      "is_active": 1
+    },
+    {
+      "module": "blog",
+      "title": "3rd Advanced Cyber Security Workshop",
+      "subtitle": "Cyber Security",
+      "description": "OCC strengthened data protection and digital innovation in support of SDG 9, with a ransomware demonstration and ethical hacking exercises.",
+      "image_path": "../assets/images/blog-cyber-workshop.jpg",
+      "data": {
+        "date": "May 20, 2026",
+        "category": "Cyber Security",
+        "link": "blog.html#cyber-security-workshop"
+      },
+      "sort_order": 3,
+      "is_active": 1
+    },
+    {
+      "module": "process",
+      "title": "Discover",
+      "subtitle": "01",
+      "description": "Understand the problem, intended users, and goals of the project.",
+      "image_path": "",
+      "data": {
+        "icon": "fas fa-lightbulb"
+      },
+      "sort_order": 1,
+      "is_active": 1
+    },
+    {
+      "module": "process",
+      "title": "Plan",
+      "subtitle": "02",
+      "description": "Define requirements, priorities, scope, and a practical direction.",
+      "image_path": "",
+      "data": {
+        "icon": "fas fa-compass-drafting"
+      },
+      "sort_order": 2,
+      "is_active": 1
+    },
+    {
+      "module": "process",
+      "title": "Design",
+      "subtitle": "03",
+      "description": "Shape the user experience, interface, and system structure.",
+      "image_path": "",
+      "data": {
+        "icon": "fas fa-pen-ruler"
+      },
+      "sort_order": 3,
+      "is_active": 1
+    },
+    {
+      "module": "process",
+      "title": "Build",
+      "subtitle": "04",
+      "description": "Develop the features and connect the parts into a working solution.",
+      "image_path": "",
+      "data": {
+        "icon": "fas fa-code"
+      },
+      "sort_order": 4,
+      "is_active": 1
+    },
+    {
+      "module": "process",
+      "title": "Test & Refine",
+      "subtitle": "05",
+      "description": "Check functionality, improve usability, and prepare the project for delivery.",
+      "image_path": "",
+      "data": {
+        "icon": "fas fa-vial-circle-check"
+      },
+      "sort_order": 5,
+      "is_active": 1
+    },
+    {
+      "module": "technology",
+      "title": "Java",
+      "subtitle": "JAVA",
+      "description": "Object-oriented and dependable, a strong fit for desktop systems that handle records, inventory, and transactions.",
+      "image_path": "",
+      "data": {
+        "category": "java",
+        "icon": "fab fa-java"
+      },
+      "sort_order": 1,
+      "is_active": 1
+    },
+    {
+      "module": "technology",
+      "title": "Python",
+      "subtitle": "PYTHON",
+      "description": "Readable and quick to build with, which suits data-driven management systems like fee and record tracking.",
+      "image_path": "",
+      "data": {
+        "category": "python",
+        "icon": "fab fa-python"
+      },
+      "sort_order": 2,
+      "is_active": 1
+    },
+    {
+      "module": "technology",
+      "title": "HTML / CSS / JS",
+      "subtitle": "WEB",
+      "description": "The foundation of the web: structure, style, and behavior that runs in any browser with no installation.",
+      "image_path": "",
+      "data": {
+        "category": "web",
+        "icon": "fas fa-code"
+      },
+      "sort_order": 3,
+      "is_active": 1
+    },
+    {
+      "module": "technology",
+      "title": "React",
+      "subtitle": "REACT",
+      "description": "A component-based UI library for building interactive, scalable interfaces across web and mobile platforms.",
+      "image_path": "",
+      "data": {
+        "category": "react",
+        "icon": "fab fa-react"
+      },
+      "sort_order": 4,
+      "is_active": 1
+    },
+    {
+      "module": "school",
+      "title": "Opol Community College",
+      "subtitle": "Bachelor of Science in Information Technology",
+      "description": "The Information Technology Department is a hub of innovation where students learn to design, build, and maintain the digital systems of tomorrow. Our curriculum blends theoretical foundations with hands-on practice in programming, networking, database management, and modern software development.",
+      "image_path": "../assets/images/occ.jpg",
+      "data": {
+        "school_short": "OCC",
+        "school_url": "https://www.facebook.com/profile.php?id=100057099204299",
+        "period": "2023 — 2027",
+        "location": "Opol Misamis Oriental, Philippines",
+        "description_2": "Through capstone projects, industry partnerships, and real-world simulations, the department equips students with the technical expertise and critical thinking needed to thrive in the fast-paced world of technology. We believe in learning by building — every line of code is a step toward shaping the future.",
+        "department_name": "IT Department",
+        "department_image": "../assets/images/it.avif",
+        "department_url": "https://www.facebook.com/occbsitdepartment",
+        "highlights": [
+          "Programming",
+          "Networking",
+          "Database",
+          "Cybersecurity",
+          "Web & Mobile"
+        ],
+        "stats": [
+          {
+            "label": "Years",
+            "count": 4
+          },
+          {
+            "label": "Courses",
+            "count": 40
+          },
+          {
+            "label": "Projects",
+            "count": 15
+          },
+          {
+            "label": "Awards",
+            "count": 3
+          }
+        ],
+        "section_subtitle": "Where the journey of innovation began."
+      },
+      "sort_order": 1,
+      "is_active": 1
+    },
+    {
+      "module": "facebook",
+      "title": "Maria Blanquera",
+      "subtitle": "Project Manager",
+      "description": "Follow Maria Blanquera on Facebook.",
+      "image_path": "../assets/images/maria-poster.png",
+      "data": {
+        "url": "https://www.facebook.com/mariatheresa.blanquera/",
+        "alt": "Maria Blanquera, Project Manager",
+        "is_main_page": false
+      },
+      "sort_order": 1,
+      "is_active": 1
+    },
+    {
+      "module": "facebook",
+      "title": "Jefferson Ponce",
+      "subtitle": "Programmer",
+      "description": "Follow Jefferson Ponce on Facebook.",
+      "image_path": "../assets/images/jefferson-poster.png",
+      "data": {
+        "url": "https://www.facebook.com/jefferson.ponceii.5/",
+        "alt": "Jefferson Ponce, Programmer",
+        "is_main_page": false
+      },
+      "sort_order": 2,
+      "is_active": 1
+    },
+    {
+      "module": "facebook",
+      "title": "Geoffrey Bermudez",
+      "subtitle": "System Analyst",
+      "description": "Follow Geoffrey Bermudez on Facebook.",
+      "image_path": "../assets/images/geo-poster.png",
+      "data": {
+        "url": "https://www.facebook.com/profile.php?id=61594574666333",
+        "alt": "Geoffrey Bermudez, System Analyst",
+        "is_main_page": false
+      },
+      "sort_order": 3,
+      "is_active": 1
+    },
+    {
+      "module": "facebook",
+      "title": "Adriane Manggay",
+      "subtitle": "Technical Writer",
+      "description": "Follow Adriane Manggay on Facebook.",
+      "image_path": "../assets/images/adriane-poster.png",
+      "data": {
+        "url": "https://www.facebook.com/",
+        "alt": "Adriane Manggay, Technical Writer",
+        "is_main_page": false
+      },
+      "sort_order": 4,
+      "is_active": 1
+    },
+    {
+      "module": "facebook",
+      "title": "Quadra Tech Facebook Page",
+      "subtitle": "Official Facebook Page",
+      "description": "Visit the official Quadra Tech Facebook page.",
+      "image_path": "",
+      "data": {
+        "url": "https://www.facebook.com/profile.php?id=61596428985945",
+        "is_main_page": true
+      },
+      "sort_order": 5,
+      "is_active": 1
+    }
+  ],
+  "settings": {
+    "hero_small": "WE BUILD THE",
+    "hero_large": "FUTURE",
+    "hero_subtitle": "ONE LINE OF CODE AT A TIME.",
+    "hero_description": "Driven by creativity, powered by technology, and united by innovation. We turn ideas into meaningful digital experiences.",
+    "about_subtitle": "Four minds. One vision. Black & white clarity.",
+    "gallery_subtitle": "Capturing Moments · Building Memories",
+    "education_name": "Opol Community College",
+    "education_degree": "Bachelor of Science in Information Technology",
+    "education_period": "2023 — 2027",
+    "education_location": "Opol Misamis Oriental, Philippines",
+    "education_description": "The Information Technology Department is a hub of innovation where students learn to design, build, and maintain the digital systems of tomorrow. Our curriculum blends theoretical foundations with hands-on practice in programming, networking, database management, and modern software development.",
+    "education_description_2": "Through capstone projects, industry partnerships, and real-world simulations, the department equips students with the technical expertise and critical thinking needed to thrive in the fast-paced world of technology. We believe in learning by building — every line of code is a step toward shaping the future.",
+    "contact_address": "El Salvador City",
+    "contact_phone": "+63 970 898 6628",
+    "contact_email": "cmponce90@gmail.com",
+    "contact_messenger": "Jefferson Ponce",
+    "footer_copyright": "QUADRA TECH Copyright @2026. All Rights Reserved.",
+    "about_quote": "Design is intelligence made visible.",
+    "projects_subtitle": "A collection of ideas transformed into functional digital solutions.",
+    "services_subtitle": "We deliver high-quality solutions across multiple platforms.",
+    "achievements_subtitle": "Numbers that reflect our dedication and hard work.",
+    "testimonials_subtitle": "What people say about working with us.",
+    "blog_subtitle": "Thoughts, tutorials, and news from our team.",
+    "process_subtitle": "A clear, five-stage example of a thoughtful software development workflow.",
+    "technology_subtitle": "Explore the core technologies represented in the current project showcase.",
+    "hero_button_label": "DISCOVER OUR STORY",
+    "contact_heading": "Contact Me",
+    "contact_form_heading": "Send Message",
+    "footer_title": "QUADRA TECH"
+  }
+}

@@ -1,4 +1,6 @@
-<!-- Lightweight reading progress indicator -->
+<!-- Latest supplied homepage body markup; all inline CSS is in css/source-inline.css. -->
+    
+    <!-- Lightweight reading progress indicator -->
     <div class="qt-reading-progress" aria-hidden="true"><span id="qtReadingProgressBar"></span></div>
 
     <!-- ============================================================
@@ -33,8 +35,7 @@
          (always visible, direct body child)
          ============================================================ -->
     <nav class="portfolio-nav active" id="mainNav">
-        <a class="nav-logo" href="#home" aria-label="Quadra Tech home">
-            <img src="[portfolio_image file='logo.png']" alt="Quadra Tech logo" class="brand-logo">
+<a class="nav-logo" href="[portfolio_admin_url]" aria-label="Administrator sign in">            <img src="[portfolio_image file='logo.png']" alt="Quadra Tech logo" class="brand-logo">
             <span>QUADRA TECH</span>
         </a>
         <ul class="nav-links">
@@ -127,12 +128,11 @@
         </div>
         <div class="bg-aurora"></div>
         <div class="bg-grain"></div>
-
+        <div class="about-particles" id="aboutParticles" aria-hidden="true"></div>
         <div class="container">
             <div class="section-header" data-aos="fade-up" data-aos-duration="1000">
                 <span class="section-tag">/ our team</span>
-                <h2 class="section-title">About <span>Us</span></h2>
-                <div class="title-line"></div>
+                              <h2 class="section-title">About <span>Us</span></h2>
                 <p class="section-subtitle">Four minds. One vision. Black & white clarity.</p>
             </div>
 
@@ -234,8 +234,7 @@
                 </div>
             </div>
 
-            <div class="about-footer" data-aos="fade-up" data-aos-delay="200">
-<span class="footer-quote">"Design is intelligence made visible."</span>
+            <div class="about-footer" data-aos="fade-up" data-aos-delay="200"><span class="footer-quote">"Design is intelligence made visible."</span>
 <div style="text-align:center;">
     <button type="button" class="profile-dl-btn" data-pdf="team"><i class="fas fa-file-pdf"></i> Download Team Profile (PDF)</button>
 </div>            </div>
@@ -1111,43 +1110,10 @@
                 <p class="section-subtitle">What people say about working with us.</p>
             </div>
 
-            <div class="testimonials-grid">
-                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="0">
-                    <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
-                    <p class="testimonial-text">"The team delivered our e-commerce platform ahead of schedule. Their attention to detail and coding standards are top-notch."</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar"><i class="fas fa-user"></i></div>
-                        <div>
-                            <h4 class="author-name">Sarah Jenkins</h4>
-                            <p class="author-role">CEO, TrendStore</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
-                    <p class="testimonial-text">"Working with Jefferson and his team was a breeze. They understood our vision and built a mobile app that exceeded our expectations."</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar"><i class="fas fa-user"></i></div>
-                        <div>
-                            <h4 class="author-name">Mark Villanueva</h4>
-                            <p class="author-role">Founder, FoodieApp</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
-                    <p class="testimonial-text">"Their technical documentation and testing process are incredibly thorough. We felt confident from start to finish."</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar"><i class="fas fa-user"></i></div>
-                        <div>
-                            <h4 class="author-name">Emily Chen</h4>
-                            <p class="author-role">CTO, InnovateLab</p>
-                        </div>
-                    </div>
-                </div>
+            <div class="testimonials-grid" aria-live="polite">
+                <p class="qt-testimonials-empty">Client feedback will appear here after it has been submitted and approved.</p>
             </div>
+            <div class="qt-tm-cta"><button type="button" class="qt-tm-seemore" id="qtTmOpen"><span>Share your experience</span><i class="fas fa-arrow-right"></i></button></div>
         </div>
     </section>
 <!-- ========== CLIENT TESTIMONIALS HUB (full-screen page) ========== -->
@@ -1158,19 +1124,19 @@
         <label class="qt-tm-sort"><span>Sort</span>
             <select id="qtTmSort" aria-label="Sort testimonials">
                 <option value="new">Newest</option>
-                <option value="top">Most active</option>
+                <option value="top">Top rated</option>
             </select>
         </label>
     </div>
 
     <div class="qt-tm-hero">
         <h1 id="qtTmTitle">Client <span>Testimonials</span></h1>
-        <p>Share your experience working with us, react to what others said, and join the conversation.</p>
+        <p>Read feedback shared by our clients and submit your own experience with Quadra Tech.</p>
         <div class="qt-tm-stats">
             <div class="qt-tm-stat"><b id="qtStatAvg">—</b><span>Avg rating</span></div>
             <div class="qt-tm-stat"><b id="qtStatPosts">0</b><span>Testimonials</span></div>
-            <div class="qt-tm-stat"><b id="qtStatReacts">0</b><span>Reactions</span></div>
-            <div class="qt-tm-stat"><b id="qtStatComments">0</b><span>Comments</span></div>
+            
+            
         </div>
     </div>
 
@@ -1195,12 +1161,14 @@
                 </div>
 
                 <label for="qtTmMsg">Your message</label>
-                <textarea id="qtTmMsg" maxlength="400" placeholder="Write your experience..."></textarea>
-                <span class="qt-tm-count" id="qtTmCount">0 / 400</span>
+                <textarea id="qtTmMsg" maxlength="2000" placeholder="Write your experience..."></textarea>
+                <span class="qt-tm-count" id="qtTmCount">0 / 2,000</span>
 
                 <p class="qt-tm-error" id="qtTmError" role="alert"></p>
+<p class="qt-tm-status" id="qtTmStatus" role="status" aria-live="polite"></p>
+<input type="text" id="qtTmWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-5000px;width:1px;height:1px;">
                 <button type="submit" class="qt-tm-submit"><i class="fas fa-paper-plane"></i>&nbsp; Post testimonial</button>
-                <p class="qt-tm-note"><i class="fas fa-circle-info"></i>Posts, reactions and comments are saved in this browser only.</p>
+                <p class="qt-tm-note"><i class="fas fa-circle-info"></i>Your testimonial is submitted for review and appears publicly after approval.</p>
             </form>
         </aside>
 
@@ -1212,53 +1180,7 @@
 <div class="qt-tm-toast" id="qtTmToast" role="status" aria-live="polite"></div>
 <!-- ========== END CLIENT TESTIMONIALS HUB ========== -->
 
-<!-- ========== ADMIN LOGIN MODAL ========== -->
-<div class="qt-admin-overlay" id="qtAdminModal" aria-hidden="true">
-    <div class="qt-admin-card" role="dialog" aria-modal="true" aria-labelledby="qtAdminTitle" id="qtAdminCard">
-        <button type="button" class="qt-admin-close" id="qtAdminClose" aria-label="Close"><i class="fas fa-times"></i></button>
 
-        <!-- LOGIN VIEW -->
-        <div id="qtAdminLoginView">
-            <div class="qt-admin-head">
-                <img src="[portfolio_image file='logo.png']" alt="Quadra Tech logo">
-                <h2 id="qtAdminTitle">Admin Access</h2>
-                <p>Sign in to manage the Quadra Tech website.</p>
-            </div>
-            <form id="qtAdminForm" novalidate autocomplete="on">
-                <div class="qt-admin-field">
-                    <label for="qtAdminUser">Username</label>
-                    <div class="qt-admin-input">
-                        <i class="fas fa-user qt-lead" aria-hidden="true"></i>
-                        <input type="text" id="qtAdminUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="60">
-                    </div>
-                </div>
-                <div class="qt-admin-field">
-                    <label for="qtAdminPass">Password</label>
-                    <div class="qt-admin-input">
-                        <i class="fas fa-lock qt-lead" aria-hidden="true"></i>
-                        <input type="password" id="qtAdminPass" name="password" autocomplete="current-password" maxlength="100">
-                        <button type="button" class="qt-admin-eye" id="qtAdminEye" aria-label="Show password"><i class="fas fa-eye"></i></button>
-                    </div>
-                </div>
-                <p class="qt-admin-caps" id="qtAdminCaps"><i class="fas fa-triangle-exclamation"></i> Caps Lock is on</p>
-                <p class="qt-admin-msg" id="qtAdminMsg" role="alert"></p>
-                <button type="submit" class="qt-admin-btn" id="qtAdminSubmit"><i class="fas fa-right-to-bracket"></i> <span>Sign in</span></button>
-            </form>
-            <p class="qt-admin-foot"><i class="fas fa-shield-halved"></i>Authorized personnel only</p>
-        </div>
-
-        <!-- SIGNED-IN VIEW -->
-        <div id="qtAdminWelcomeView" class="qt-admin-welcome" hidden>
-            <div class="qt-admin-avatar"><i class="fas fa-user-shield"></i></div>
-            <h3 id="qtAdminWelcomeName">Administrator</h3>
-            <p id="qtAdminSessionInfo">Signed in</p>
-            <div id="qtAdminPanelSlot"></div>
-            <button type="button" class="qt-admin-btn" id="qtAdminDashboard"><i class="fas fa-gauge-high"></i> Open admin dashboard</button>
-            <button type="button" class="qt-admin-btn is-ghost" id="qtAdminLogout"><i class="fas fa-right-from-bracket"></i> Sign out</button>
-        </div>
-    </div>
-</div>
-<!-- ========== END ADMIN LOGIN MODAL ========== -->
 <!-- ========== BLOG SECTION ========== -->    <section class="blog-section" id="blog">
         <div class="section-container">
             <div class="section-header" data-aos="fade-up">
@@ -1280,7 +1202,7 @@
                         </div>
                         <h3 class="blog-title">Capstone Final Defense</h3>
                         <p class="blog-desc">Our group presented the Dear Bab's Catering Management System to the panel of examiners and passed the Final Capstone Defense.</p>
-                        <a href="[portfolio_blog_url]#capstone-defense" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        <a href="[portfolio_articles_url]#capstone-defense" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </article>
 
@@ -1295,7 +1217,7 @@
                         </div>
                         <h3 class="blog-title">OCC IT Students Showcase Innovative Tech Solutions</h3>
                         <p class="blog-desc">Fourth-year IT students presented four innovative systems addressing community needs in tourism, education, fisheries, and environmental management.</p>
-                        <a href="[portfolio_blog_url]#technopreneurship-showcase" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        <a href="[portfolio_articles_url]#technopreneurship-showcase" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </article>
 
@@ -1310,7 +1232,7 @@
                         </div>
                         <h3 class="blog-title">3rd Advanced Cyber Security Workshop</h3>
                         <p class="blog-desc">OCC strengthened data protection and digital innovation in support of SDG 9, with a ransomware demonstration and ethical hacking exercises.</p>
-                        <a href="[portfolio_blog_url]#cyber-security-workshop" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        <a href="[portfolio_articles_url]#cyber-security-workshop" class="blog-read-more">Read More <i class="fas fa-arrow-right"></i></a>
                     </div>
                 </article>
             </div>
@@ -1444,27 +1366,2505 @@
         </div>
     </section>
 
-    
+    <footer class="footer">
+        <div class="footer-content">
+            <span class="footer-title">QUADRA TECH</span>
+            <p>Copyright @2026 <a href="#">WORD PRESS</a>. <br> All Rights Reserved.</p>
+        </div>
+    </footer>
 
 
 
-    
+    <script>
+        if (window.AOS) {
+            window.AOS.init({
+                offset: 0,
+                once: true,
+                duration: 800,
+                easing: 'ease-out-cubic',
+                mirror: false
+            });
+        }
+    </script>
 
     <!-- ========== PREMIUM INTRO LOADER LOGIC ========== -->
-    
+    <script>
+    (function () {
+        const loader = document.getElementById('intro-loader');
+        const bar = document.querySelector('.intro-progress-bar');
+        const counter = document.querySelector('.intro-counter');
+        if (!loader) return;
+
+        document.body.classList.add('intro-active');
+
+        let progress = 0;
+        const speed = () => Math.max(2, (100 - progress) * 0.08);
+
+        const interval = setInterval(() => {
+            progress += speed();
+            if (progress >= 100) {
+                progress = 100;
+                clearInterval(interval);
+                setTimeout(finishIntro, 350);
+            }
+            bar.style.width = progress + '%';
+            counter.textContent = Math.floor(progress) + '%';
+        }, 60);
+
+        function finishIntro() {
+            loader.classList.add('done');
+            document.body.classList.remove('intro-active');
+            if (window.AOS) setTimeout(() => AOS.refresh(), 400);
+            setTimeout(() => loader.remove(), 1200);
+        }
+
+        setTimeout(() => { if (!loader.classList.contains('done')) finishIntro(); }, 4000);
+    })();
+    </script>
 
     <!-- ========== JAVASCRIPT FOR MODALS, SLIDER & COUNTERS ========== -->
-    
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+     
 
-    
+        /* ---------- 1. DATA FOR PROFILES ---------- */
+        const membersData = {
+            maria: {
+                name: "Maria Blanquera", role: "PROJECT MANAGER", photo: "[portfolio_image file='maria.png']",
+                bio: "A dedicated project manager with a passion for organizing teams and delivering successful projects on time.",
+                about: "I am Maria, a detail-oriented Project Manager who thrives in fast-paced environments. I believe that clear communication and structured planning are the keys to any successful project. I enjoy bringing out the best in my team members and ensuring that we meet our goals efficiently.",
+                skills: [ { name: "Project Planning", percent: 95 }, { name: "Team Leadership", percent: 92 }, { name: "Agile & Scrum", percent: 90 }, { name: "Risk Management", percent: 88 } ],
+                tags: ["Jira", "Trello", "Asana", "Slack", "Notion"],
+                education: [
+                    { school: "Opol Community College", level: "College", period: "2023 - Present", logo: "[portfolio_image file='occ.jpg']" },
+                    { school: "El Salvador City National High School", level: "High School", period: "2017 - 2023", logo: "[portfolio_image file='occ.jpg']" },
+                    { school: "El Salvador City Central School", level: "Primary", period: "2011 - 2017", logo: "[portfolio_image file='occ.jpg']" }
+                ],
+                awards: [
+                    { title: "Academic Excellence", items: ["With Honors 2018-2022", "Research Award", "Leadership Award"], img: "[portfolio_image file='grouoPhoto.png']" }
+                ],
+              certificates: [
+
+    {
+        title: "Web Development Training",
+
+        issuer: "Opol Community College",
+
+        date: "November 2026",
+
+        image: "[portfolio_image file='web-development.jpg']",
+
+        description: "Completed web development training."
+    },
+
+    {
+        title: "Cyber Security Seminar",
+
+        issuer: "Opol Community College",
+
+        date: "May 2026",
+
+        image: "[portfolio_image file='web-development.jpg']",
+
+        description: "Participated in an advanced cyber security seminar."
+    }
+
+],
+
+hobbies: [ { icon: "fa-book", name: "Reading" }, { icon: "fa-plane", name: "Traveling" }, { icon: "fa-camera", name: "Photography" } ],
+gallery: [
+    { src: "[portfolio_image file='maria-1.jpg']", title: "Defense Day", caption: "Final Capstone Defense" },
+    { src: "[portfolio_image file='maria-2.jpg']", title: "Team Planning", caption: "Leading the project" }
+],
+contact: [ { icon: "fa-envelope", title: "Email", val: "maria@example.com" }, { icon: "fa-phone", title: "Phone", val: "+63 912 345 6789" } ]            },
+            jefferson: {
+                name: "Jefferson Ponce", role: "PROGRAMMER", photo: "[portfolio_image file='jefferson.png']",
+                bio: "Full-stack developer specializing in modern web technologies.",
+                about: "I am Jefferson, a passionate programmer who loves solving complex problems with clean code. My main focus is on web development, both front-end and back-end. I am always eager to learn new technologies and apply them to create impactful solutions.",
+                skills: [ { name: "JavaScript / TypeScript", percent: 94 }, { name: "React / Node.js", percent: 90 }, { name: "PHP & MySQL", percent: 85 }, { name: "UI/UX Implementation", percent: 88 } ],
+                tags: ["React", "Node.js", "PHP", "MySQL", "Tailwind", "Git"],
+                education: [
+                    { school: "Opol Community College", level: "College", period: "2023 - Present", logo: "[portfolio_image file='occ.jpg']" },
+                    { school: "El Salvador City National High School", level: "High School", period: "2017 - 2023", logo: "[portfolio_image file='occ.jpg']" },
+                    { school: "El Salvador City Central School", level: "Primary", period: "2011 - 2017", logo: "[portfolio_image file='occ.jpg']" }
+                ],
+                awards: [
+                    { title: "Hackathon Winner", items: ["1st Place Regional Hackathon 2024", "Best Capstone Project"], img: "[portfolio_image file='grouoPhoto.png']" }
+                ],
+
+                 certificates: [
+
+    {
+        title: "Web Development Training",
+
+        issuer: "Opol Community College",
+
+        date: "November 2026",
+
+        image: "[portfolio_image file='web-development.jpg']",
+
+        description: "Completed web development training."
+    },
+
+    {
+        title: "Cyber Security Seminar",
+
+        issuer: "Opol Community College",
+
+        date: "May 2026",
+
+        image: "[portfolio_image file='web-development.jpg']",
+
+        description: "Participated in an advanced cyber security seminar."
+    }
+
+],
+
+
+                hobbies: [ { icon: "fa-gamepad", name: "Gaming" }, { icon: "fa-code", name: "Coding" }, { icon: "fa-music", name: "Music" } ],
+                contact: [ { icon: "fa-envelope", title: "Email", val: "jefferson@example.com" }, { icon: "fa-phone", title: "Phone", val: "+63 970 898 6628" } ]
+            },
+           geo: {
+    name: "Geoffrey Bermudez", role: "ANALYST", photo: "[portfolio_image file='geo.png']",
+    bio: "Systems analyst dedicated to optimizing processes and finding data-driven solutions.",
+    about: "As an analyst, I focus on understanding the core needs of a project. I break down complex requirements into manageable tasks and ensure that the final system aligns perfectly with the user's expectations. Data and logic drive my decisions.",
+    skills: [ { name: "Requirement Analysis", percent: 93 }, { name: "Data Analysis", percent: 90 }, { name: "System Design", percent: 87 }, { name: "Documentation", percent: 91 } ],
+    tags: ["SQL", "Excel", "Power BI", "Visio", "Python"],
+    education: [
+        { school: "Opol Community College", level: "College", period: "2023 - Present", logo: "[portfolio_image file='occ.jpg']" },
+        { school: "El Salvador City National High School", level: "High School", period: "2017 - 2023", logo: "[portfolio_image file='occ.jpg']" },
+        { school: "El Salvador City Central School", level: "Primary", period: "2011 - 2017", logo: "[portfolio_image file='occ.jpg']" }
+    ],
+                awards: [
+                    { title: "Data Analytics Award", items: ["Outstanding Research 2022", "Top Analyst Intern"], img: "[portfolio_image file='grouoPhoto.png']" }
+                ],
+
+                 certificates: [
+
+    {
+        title: "Web Development Training",
+
+        issuer: "Opol Community College",
+
+        date: "November 2026",
+
+        image: "[portfolio_image file='web-development.jpg']",
+
+        description: "Completed web development training."
+    },
+
+    {
+        title: "Cyber Security Seminar",
+
+        issuer: "Opol Community College",
+
+        date: "May 2026",
+
+        image: "[portfolio_image file='web-development.jpg']",
+
+        description: "Participated in an advanced cyber security seminar."
+    }
+
+],
+
+
+                hobbies: [ { icon: "fa-chess", name: "Chess" }, { icon: "fa-chart-pie", name: "Data Viz" }, { icon: "fa-hiking", name: "Hiking" } ],
+                contact: [ { icon: "fa-envelope", title: "Email", val: "geo@example.com" }, { icon: "fa-phone", title: "Phone", val: "+63 912 111 2222" } ]
+            },
+            adriane: {
+                name: "Adriane Manggay", role: "TECHNICAL WRITER", photo: "[portfolio_image file='adriane.png']",
+                bio: "Technical writer bridging the gap between complex systems and user understanding.",
+                about: "I am Adriane, a Technical Writer who believes that good documentation is just as important as good code. I translate technical jargon into clear, easy-to-understand guides and manuals, ensuring that users can navigate our systems effortlessly.",
+                skills: [ { name: "Technical Documentation", percent: 96 }, { name: "User Manuals", percent: 94 }, { name: "Content Editing", percent: 90 }, { name: "Research & Accuracy", percent: 92 } ],
+                tags: ["Markdown", "Confluence", "MadCap Flare", "GitBook"],
+                education: [
+                    { school: "Opol Community College", level: "College", period: "2023 - Present", logo: "[portfolio_image file='occ.jpg']" },
+                    { school: "El Salvador City National High School", level: "High School", period: "2017 - 2023", logo: "[portfolio_image file='occ.jpg']" },
+                            { school: "El Salvador City Central School", level: "Primary", period: "2011 - 2017", logo: "[portfolio_image file='occ.jpg']" }
+
+                ],
+                awards: [
+                    { title: "Excellence in Writing", items: ["Best Thesis Documentation 2024", "Journalism Award"], img: "[portfolio_image file='grouoPhoto.png']" }
+                ],
+
+
+                 certificates: [
+
+    {
+        title: "Web Development Training",
+
+        issuer: "Opol Community College",
+
+        date: "November 2026",
+
+        image: "[portfolio_image file='web-development.jpg']",
+
+        description: "Completed web development training."
+    },
+
+    {
+        title: "Cyber Security Seminar",
+
+        issuer: "Opol Community College",
+
+        date: "May 2026",
+
+        image: "[portfolio_image file='web-development.jpg']",
+
+        description: "Participated in an advanced cyber security seminar."
+    }
+
+],
+
+                hobbies: [ { icon: "fa-pen-fancy", name: "Writing" }, { icon: "fa-book-open", name: "Literature" }, { icon: "fa-coffee", name: "Coffee" } ],
+                contact: [ { icon: "fa-envelope", title: "Email", val: "adriane@example.com" }, { icon: "fa-phone", title: "Phone", val: "+63 999 888 7777" } ]
+            }
+        };
+
+        // Expose the profile object so database content can hydrate it without changing the existing profile renderer.
+
+        window.QT_PROFILE_DATA = membersData;
+
+        // Escape CMS-supplied values before inserting them into the legacy profile templates.
+        const qtHtmlEscape = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
+            '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+        }[ch]));
+        const qtSafeImage = value => {
+            const url = String(value || '').trim();
+            return /^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(url) ? url : '[portfolio_image file='logo.png']';
+        };
+        const qtSafeIcon = value => String(value || 'fa-code').replace(/[^a-z0-9 -]/gi, '').trim() || 'fa-code';
+
+
+/* ============================================================
+   PROFILE TECHNOLOGY PARTICLE NETWORK
+   ============================================================ */
+
+const profileTechCanvas = document.getElementById("profileTechCanvas");
+const profileTechCtx = profileTechCanvas?.getContext("2d");
+
+let profileTechAnimationId = null;
+let profileTechParticles = [];
+
+let profileTechWidth = 0;
+let profileTechHeight = 0;
+
+const profileTechReducedMotion =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function resizeProfileTechCanvas() {
+    if (!profileTechCanvas || !profileTechCtx) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+    profileTechWidth = window.innerWidth;
+    profileTechHeight = window.innerHeight;
+
+    profileTechCanvas.width = Math.floor(profileTechWidth * dpr);
+    profileTechCanvas.height = Math.floor(profileTechHeight * dpr);
+
+    profileTechCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const particleCount = Math.min(
+        68,
+        Math.max(
+            26,
+            Math.floor(
+                (profileTechWidth * profileTechHeight) / 22000
+            )
+        )
+    );
+
+    profileTechParticles = Array.from(
+        { length: particleCount },
+        () => ({
+            x: Math.random() * profileTechWidth,
+            y: Math.random() * profileTechHeight,
+
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.35,
+
+            radius: Math.random() * 1.8 + 0.7
+        })
+    );
+}
+
+function animateProfileTech() {
+    if (!profileTechCtx) return;
+
+    const ctx = profileTechCtx;
+
+    ctx.clearRect(
+        0,
+        0,
+        profileTechWidth,
+        profileTechHeight
+    );
+
+    // Move particles
+    profileTechParticles.forEach(particle => {
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+
+        if (particle.x < 0) particle.x = profileTechWidth;
+        if (particle.x > profileTechWidth) particle.x = 0;
+
+        if (particle.y < 0) particle.y = profileTechHeight;
+        if (particle.y > profileTechHeight) particle.y = 0;
+    });
+
+    // Connect nearby particles
+    for (let i = 0; i < profileTechParticles.length; i++) {
+
+        const a = profileTechParticles[i];
+
+        for (let j = i + 1; j < profileTechParticles.length; j++) {
+
+            const b = profileTechParticles[j];
+
+            const dx = a.x - b.x;
+            const dy = a.y - b.y;
+
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < 150) {
+
+                const opacity = 0.20 * (1 - distance / 150);
+
+                ctx.beginPath();
+
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+
+           ctx.strokeStyle =
+    `rgba(212, 175, 55, ${opacity})`;
+
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+            }
+        }
+    }
+
+    // Draw glowing particles
+    profileTechParticles.forEach(particle => {
+
+        ctx.beginPath();
+
+        ctx.arc(
+            particle.x,
+            particle.y,
+            particle.radius,
+            0,
+            Math.PI * 2
+        );
+
+    ctx.fillStyle = "rgba(245, 215, 110, 0.85)";
+ctx.shadowBlur = 14;
+ctx.shadowColor = "#D4AF37";
+
+        ctx.fill();
+
+        ctx.shadowBlur = 0;
+    });
+
+    profileTechAnimationId =
+        requestAnimationFrame(animateProfileTech);
+}
+
+// Start animation when opening SEE MORE
+window.startProfileTech = function () {
+
+    if (
+        !profileTechCanvas ||
+        !profileTechCtx ||
+        profileTechReducedMotion ||
+        profileTechAnimationId !== null
+    ) return;
+
+    resizeProfileTechCanvas();
+    animateProfileTech();
+};
+
+// Stop animation when leaving profile
+window.stopProfileTech = function () {
+
+    if (profileTechAnimationId !== null) {
+
+        cancelAnimationFrame(profileTechAnimationId);
+
+        profileTechAnimationId = null;
+    }
+};
+
+window.addEventListener(
+    "resize",
+    resizeProfileTechCanvas,
+    { passive: true }
+);
+
+
+/* ============================================================
+   PREMIUM PROFILE FLIPBOOK GALLERY
+   ============================================================ */
+
+const profileBookSharedPhotos = [
+    {
+        src: "[portfolio_image file='grouoPhoto.png']",
+        title: "The Team",
+        caption: "Together We Build"
+    },
+    {
+        src: "[portfolio_image file='maria.png']",
+        title: "Maria Blanquera",
+        caption: "Project Manager"
+    },
+    {
+        src: "[portfolio_image file='jefferson.png']",
+        title: "Jefferson Ponce",
+        caption: "Programmer"
+    },
+    {
+        src: "[portfolio_image file='geo.png']",
+        title: "Geoffrey Bermudez",
+        caption: "Analyst"
+    },
+    {
+        src: "[portfolio_image file='adriane.png']",
+        title: "Adriane Manggay",
+        caption: "Technical Writer"
+    },
+    {
+        src: "[portfolio_image file='contact1.png']",
+        title: "Behind The Scenes",
+        caption: "Our Creative Process"
+    },
+    {
+        src: "[portfolio_image file='contact2.png']",
+        title: "Our Workspace",
+        caption: "Where Ideas Come Alive"
+    },
+    {
+        src: "[portfolio_image file='contact3.png']",
+        title: "Collaboration",
+        caption: "Better Together"
+    },
+    {
+        src: "[portfolio_image file='contact4.png']",
+        title: "Milestones",
+        caption: "Celebrating Our Journey"
+    }
+];
+
+let activeProfileBookPhotos = [];
+let activeProfileBookIndex = 0;
+let profileBookIsAnimating = false;
+
+const profileBookSheet =
+    document.getElementById("profileBookFlipSheet");
+
+const profileBookPrev =
+    document.getElementById("profileBookPrev");
+
+const profileBookNext =
+    document.getElementById("profileBookNext");
+
+const profileBookProgress =
+    document.getElementById("profileBookProgress");
+
+const profileBookSpread =
+    document.getElementById("profileBookSpread");
+
+const profileBookMember =
+    document.getElementById("profileBookMember");
+
+const profileBookLightbox =
+    document.getElementById("profileBookLightbox");
+
+const profileBookClosed = document.getElementById("profileBookClosed");
+const profileBookContainer = document.getElementById("profileBookContainer");
+const profileBookToggle = document.getElementById("profileBookToggle");
+const profileBookClose = document.getElementById("profileBookClose");
+const profileBookShell = document.getElementById("profileBookShell");
+
+let profileBookOpeningTimer = null;
+
+/* Open/close the book with a cinematic 3D cover animation. */
+function setProfileBookOpen(isOpen) {
+    if (!profileBookClosed || !profileBookContainer || !profileBookShell) return;
+
+    if (profileBookOpeningTimer) {
+        clearTimeout(profileBookOpeningTimer);
+        profileBookOpeningTimer = null;
+    }
+
+    if (isOpen) {
+        profileBookClosed.hidden = true;
+        profileBookContainer.hidden = false;
+
+        profileBookContainer.classList.remove("is-opening", "book-reveal");
+        profileBookShell.classList.remove("is-opening");
+        void profileBookShell.offsetWidth;
+
+        requestAnimationFrame(() => {
+            profileBookContainer.classList.add("is-opening");
+            profileBookShell.classList.add("is-opening");
+        });
+
+        profileBookToggle?.setAttribute("aria-expanded", "true");
+
+        profileBookOpeningTimer = window.setTimeout(() => {
+            profileBookOpeningTimer = null;
+        }, 2050);
+
+        window.setTimeout(() => {
+            profileBookContainer.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        }, 180);
+    } else {
+        profileBookContainer.classList.remove("is-opening", "book-reveal");
+        profileBookShell.classList.remove("is-opening");
+        if (profileBookSheet) {
+            profileBookSheet.className = "profile-book-flip-sheet";
+            profileBookSheet.style.display = "none";
+        }
+        profileBookIsAnimating = false;
+        profileBookContainer.hidden = true;
+        profileBookClosed.hidden = false;
+        profileBookToggle?.setAttribute("aria-expanded", "false");
+    }
+}
+
+profileBookToggle?.addEventListener("click", () => {
+    setProfileBookOpen(true);
+});
+
+profileBookClose?.addEventListener("click", () => {
+    setProfileBookOpen(false);
+    profileBookClosed?.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+});
+
+/* Swipe left/right across the open book to turn pages on touch screens. */
+let profileBookSwipeStartX = null;
+
+profileBookShell?.addEventListener("pointerdown", (event) => {
+    profileBookSwipeStartX = event.clientX;
+}, { passive: true });
+
+profileBookShell?.addEventListener("pointerup", (event) => {
+    if (profileBookSwipeStartX === null || profileBookIsAnimating) return;
+
+    const distance = event.clientX - profileBookSwipeStartX;
+    profileBookSwipeStartX = null;
+
+    if (Math.abs(distance) < 55) return;
+
+    if (distance < 0) {
+        flipProfileBook(1);
+    } else {
+        flipProfileBook(-1);
+    }
+}, { passive: true });
+
+profileBookShell?.addEventListener("pointercancel", () => {
+    profileBookSwipeStartX = null;
+}, { passive: true });
+
+/* Keyboard navigation while the book is open. */
+document.addEventListener("keydown", (event) => {
+    if (!profileBookContainer || profileBookContainer.hidden) return;
+    if (profileBookLightbox?.classList.contains("active")) return;
+    if (event.target?.matches("input, textarea, select, [contenteditable='true']")) return;
+
+    if (event.key === "ArrowRight") {
+        event.preventDefault();
+        flipProfileBook(1);
+    } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        flipProfileBook(-1);
+    }
+});
+
+/* Subtle pointer tilt on the closed book cover; disabled for touch/reduced motion. */
+if (profileBookClosed && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const cover = profileBookClosed.querySelector(".book-closed-cover");
+    if (cover) {
+        profileBookClosed.addEventListener("pointermove", (event) => {
+            if (event.pointerType === "touch") return;
+            const rect = profileBookClosed.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width - 0.5;
+            const y = (event.clientY - rect.top) / rect.height - 0.5;
+            cover.style.setProperty("--cover-tilt-x", `${x * 7}deg`);
+            cover.style.setProperty("--cover-tilt-y", `${-y * 5}deg`);
+        });
+        profileBookClosed.addEventListener("pointerleave", () => {
+            cover.style.setProperty("--cover-tilt-x", "0deg");
+            cover.style.setProperty("--cover-tilt-y", "0deg");
+        });
+    }
+}
+
+
+/* FILL NORMAL BOOK PAGE */
+function fillProfileBookPage(side, photo, pageNumber) {
+
+    const page = document.getElementById(
+        `profileBook${side}Page`
+    );
+
+    const image = document.getElementById(
+        `profileBook${side}Img`
+    );
+
+    const title = document.getElementById(
+        `profileBook${side}Title`
+    );
+
+    const caption = document.getElementById(
+        `profileBook${side}Caption`
+    );
+
+    const number = document.getElementById(
+        `profileBook${side}Number`
+    );
+
+    if (!page || !image || !title || !caption) return;
+
+    page.classList.toggle("is-empty", !photo);
+
+    if (!photo) {
+        image.removeAttribute("src");
+        image.alt = "";
+        title.textContent = "More Memories";
+        caption.textContent = "Our journey continues...";
+        if (number) number.textContent = "";
+        return;
+    }
+
+    image.src = qtSafeImage(photo.src);
+    image.alt = photo.title;
+
+    title.textContent = photo.title;
+    caption.textContent = photo.caption;
+
+    if (number) {
+        number.textContent = String(pageNumber).padStart(2, "0");
+    }
+}
+
+
+/* FILL THE ANIMATED FLIPPING PAGE */
+function fillProfileBookFlipFace(face, photo) {
+
+    const image = document.getElementById(
+        `profileBookFlip${face}Img`
+    );
+
+    const title = document.getElementById(
+        `profileBookFlip${face}Title`
+    );
+
+    const caption = document.getElementById(
+        `profileBookFlip${face}Caption`
+    );
+
+    if (!image || !title || !caption || !photo) return;
+
+    image.src = qtSafeImage(photo.src);
+    image.alt = photo.title;
+
+    title.textContent = photo.title;
+    caption.textContent = photo.caption;
+}
+
+
+/* UPDATE BOTH PAGES AND PROGRESS */
+function updateProfileBook() {
+
+    const leftPhoto =
+        activeProfileBookPhotos[activeProfileBookIndex];
+
+    const rightPhoto =
+        activeProfileBookPhotos[activeProfileBookIndex + 1];
+
+    fillProfileBookPage(
+        "Left",
+        leftPhoto,
+        activeProfileBookIndex + 1
+    );
+
+    fillProfileBookPage(
+        "Right",
+        rightPhoto,
+        activeProfileBookIndex + 2
+    );
+
+    const totalSpreads = Math.ceil(
+        activeProfileBookPhotos.length / 2
+    );
+
+    const currentSpread =
+        Math.floor(activeProfileBookIndex / 2) + 1;
+
+    if (profileBookSpread) {
+        profileBookSpread.textContent =
+            `SPREAD ${String(currentSpread).padStart(2, "0")} / ${String(totalSpreads).padStart(2, "0")}`;
+    }
+
+    if (profileBookProgress) {
+        profileBookProgress.style.width =
+            `${(currentSpread / totalSpreads) * 100}%`;
+    }
+
+    if (profileBookPrev) {
+        profileBookPrev.disabled =
+            activeProfileBookIndex === 0;
+    }
+
+    if (profileBookNext) {
+        profileBookNext.disabled =
+            activeProfileBookIndex + 2 >=
+            activeProfileBookPhotos.length;
+    }
+}
+
+
+/* REALISTIC NEXT / PREVIOUS PAGE TURN */
+function flipProfileBook(direction) {
+
+    if (
+        profileBookIsAnimating ||
+        !activeProfileBookPhotos.length ||
+        !profileBookSheet
+    ) return;
+
+    const targetIndex = Math.max(
+        0,
+        Math.min(
+            activeProfileBookPhotos.length - 1,
+            activeProfileBookIndex + (direction * 2)
+        )
+    );
+
+    if (targetIndex === activeProfileBookIndex) return;
+
+    profileBookIsAnimating = true;
+
+    const frontPhoto = direction === 1
+        ? activeProfileBookPhotos[activeProfileBookIndex + 1]
+            || activeProfileBookPhotos[activeProfileBookIndex]
+        : activeProfileBookPhotos[activeProfileBookIndex];
+
+    const backPhoto = direction === 1
+        ? activeProfileBookPhotos[targetIndex]
+        : activeProfileBookPhotos[targetIndex + 1]
+            || activeProfileBookPhotos[targetIndex];
+
+    fillProfileBookFlipFace("Front", frontPhoto);
+    fillProfileBookFlipFace("Back", backPhoto);
+
+    profileBookSheet.className =
+        "profile-book-flip-sheet";
+
+    profileBookSheet.style.display = "block";
+
+    profileBookSheet.classList.add(
+        direction === 1 ? "flip-next" : "flip-prev"
+    );
+
+    // Allow browser to register the initial position
+    void profileBookSheet.offsetWidth;
+
+    requestAnimationFrame(() => {
+        profileBookSheet.classList.add("is-flipping");
+    });
+
+    // Update the actual spread after the page-turn animation
+    setTimeout(() => {
+
+        activeProfileBookIndex = targetIndex;
+
+        updateProfileBook();
+
+        profileBookSheet.className =
+            "profile-book-flip-sheet";
+
+        profileBookSheet.style.display = "none";
+
+        profileBookIsAnimating = false;
+
+    }, 900);
+}
+
+
+/* OPEN A MEMBER'S BOOK */
+function renderProfileBook(key, data) {
+
+    if (!data) return;
+
+    // Each member's gallery starts with the premium closed cover.
+    setProfileBookOpen(false);
+
+    const memberPhoto = {
+        src: data.photo,
+        title: data.name,
+        caption: data.role
+    };
+
+    // Use the member's editable Memory Book when available, otherwise retain the original shared pages.
+    const memoryPages = Array.isArray(data.memoryBook) && data.memoryBook.length
+        ? data.memoryBook
+        : profileBookSharedPhotos;
+
+    activeProfileBookPhotos = [
+        memberPhoto,
+        ...memoryPages.filter(photo => photo && photo.src && photo.src !== data.photo)
+    ];
+
+    activeProfileBookIndex = 0;
+    profileBookIsAnimating = false;
+
+    if (profileBookMember) {
+        profileBookMember.textContent =
+            `${data.name.toUpperCase()} — PHOTO COLLECTION`;
+    }
+
+    if (profileBookSheet) {
+        profileBookSheet.className =
+            "profile-book-flip-sheet";
+        profileBookSheet.style.display = "none";
+    }
+
+    updateProfileBook();
+}
+
+
+/* BOOK BUTTONS */
+profileBookPrev?.addEventListener("click", () => {
+    flipProfileBook(-1);
+});
+
+profileBookNext?.addEventListener("click", () => {
+    flipProfileBook(1);
+});
+
+
+/* ============================================================
+   PHOTO SHOWCASE (3D COVERFLOW)
+   ============================================================ */
+let showcasePhotos = [];
+let showcaseIndex = 0;
+let showcaseTimer = null;
+let showcaseObserver = null;
+let showcaseRunning = false;
+let showcasePaused = false;
+let showcaseDragged = false;
+const showcaseDelay = 4500;
+const showcaseReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const showcaseStage = document.getElementById("showcaseStage");
+const showcaseTrack = document.getElementById("showcaseTrack");
+const showcaseThumbs = document.getElementById("showcaseThumbs");
+
+function layoutShowcase(intro) {
+    if (!showcaseStage || !showcaseTrack) return;
+
+    const cards = Array.from(showcaseTrack.children);
+    const n = cards.length;
+    const mobile = showcaseStage.clientWidth < 600;
+    const range = mobile ? 1 : 2;
+    const step = mobile ? 52 : 60;
+    const isIn = showcaseStage.classList.contains("is-in");
+
+    cards.forEach((card, i) => {
+        let o = i - showcaseIndex;
+        if (o > n / 2) o -= n;
+        if (o < -n / 2) o += n;
+        const a = Math.abs(o);
+        const side = Math.sign(o);
+
+        card.classList.toggle("is-active", o === 0);
+        card.setAttribute("aria-hidden", o === 0 ? "false" : "true");
+
+        // Before the entrance: stacked and hidden in the center
+        if (!isIn) {
+            card.style.transitionDelay = "0ms";
+            card.style.transform = "translateX(-50%) translateZ(-300px) scale(.5)";
+            card.style.opacity = "0";
+            card.style.zIndex = "0";
+            card.style.pointerEvents = "none";
+            return;
+        }
+
+        card.style.transitionDelay = intro ? (Math.min(i, 8) * 90) + "ms" : "0ms";
+
+        if (a > range) {
+            card.style.opacity = "0";
+            card.style.zIndex = "0";
+            card.style.pointerEvents = "none";
+            card.style.transform =
+                `translateX(-50%) translateX(${side * step * (range + 1)}%) translateZ(-420px) rotateY(${-side * 55}deg) scale(.6)`;
+            return;
+        }
+
+        card.style.pointerEvents = "auto";
+        card.style.opacity = String(1 - a * 0.28);
+        card.style.zIndex = String(10 - a);
+        card.style.transform =
+            `translateX(-50%) translateX(${o * step}%) translateZ(${-a * 140}px) rotateY(${-o * 38}deg) scale(${1 - a * 0.1})`;
+    });
+}
+
+function updateShowcaseInfo() {
+    const photo = showcasePhotos[showcaseIndex];
+    if (!photo) return;
+
+    const text = document.getElementById("showcaseInfoText");
+    document.getElementById("showcaseTitle").textContent = photo.title || "";
+    document.getElementById("showcaseCaption").textContent = photo.caption || "";
+    document.getElementById("showcaseCounter").textContent =
+        `${String(showcaseIndex + 1).padStart(2, "0")} / ${String(showcasePhotos.length).padStart(2, "0")}`;
+
+    if (text && !showcaseReduced) {
+        text.classList.remove("is-pop");
+        void text.offsetWidth;
+        text.classList.add("is-pop");
+    }
+
+    Array.from(showcaseThumbs.children).forEach((thumb, i) => {
+        thumb.classList.toggle("is-active", i === showcaseIndex);
+    });
+}
+
+function restartShowcaseProgress() {
+    const bar = document.getElementById("showcaseProgress");
+    if (!bar) return;
+    bar.style.animation = "none";
+    void bar.offsetWidth;
+    bar.style.animation = "";
+}
+
+function scheduleShowcase() {
+    clearTimeout(showcaseTimer);
+    showcaseTimer = null;
+    if (showcaseReduced || showcasePaused || !showcaseRunning) return;
+
+    restartShowcaseProgress();
+
+    showcaseTimer = setTimeout(() => {
+        const page = document.getElementById("profile-page");
+        if (!page || page.style.display === "none") {
+            showcaseRunning = false;
+            return;
+        }
+        if (document.hidden || profileBookLightbox?.classList.contains("active")) {
+            scheduleShowcase();
+            return;
+        }
+        goShowcase(showcaseIndex + 1);
+    }, showcaseDelay);
+}
+
+function stopShowcaseAuto() {
+    showcaseRunning = false;
+    clearTimeout(showcaseTimer);
+    showcaseTimer = null;
+    const bar = document.getElementById("showcaseProgress");
+    if (bar) bar.style.animation = "none";
+}
+
+function goShowcase(index) {
+    const n = showcasePhotos.length;
+    if (!n) return;
+    showcaseIndex = ((index % n) + n) % n;
+    layoutShowcase(false);
+    updateShowcaseInfo();
+    scheduleShowcase();
+}
+
+function renderProfileShowcase(key, data) {
+    if (!showcaseStage || !showcaseTrack || !showcaseThumbs || !data) return;
+
+    stopShowcaseAuto();
+    if (showcaseObserver) {
+        showcaseObserver.disconnect();
+        showcaseObserver = null;
+    }
+
+    // The member's own photos (optional "gallery" in membersData) come first,
+    // followed by the shared team photos. Duplicates are removed.
+    const own = Array.isArray(data.gallery) ? data.gallery : [];
+    const seen = new Set();
+    showcasePhotos = [
+        { src: data.photo, title: data.name, caption: data.role },
+             ...own,
+        ...(own.length ? [] : profileBookSharedPhotos)
+    ].filter(p => p && p.src && !seen.has(p.src) && seen.add(p.src));
+
+    showcaseIndex = 0;
+    showcasePaused = false;
+    showcaseStage.classList.remove("is-in", "is-paused");
+    showcaseTrack.replaceChildren();
+    showcaseThumbs.replaceChildren();
+
+    showcasePhotos.forEach((photo, i) => {
+        const card = document.createElement("div");
+        card.className = "showcase-card";
+
+        const inner = document.createElement("div");
+        inner.className = "showcase-card-inner";
+
+        const wrap = document.createElement("div");
+        wrap.className = "showcase-photo";
+
+        const img = document.createElement("img");
+        img.src = qtSafeImage(photo.src);
+        img.alt = photo.title || "";
+        img.loading = "lazy";
+        img.draggable = false;
+        wrap.appendChild(img);
+
+        const glare = document.createElement("span");
+        glare.className = "showcase-glare";
+
+        inner.append(wrap, glare);
+        card.appendChild(inner);
+
+        card.addEventListener("click", () => {
+            if (showcaseDragged) return;
+            if (i === showcaseIndex) openProfileBookLightbox(photo);
+            else goShowcase(i);
+        });
+        showcaseTrack.appendChild(card);
+
+        const thumb = document.createElement("button");
+        thumb.type = "button";
+        thumb.className = "showcase-thumb";
+        thumb.setAttribute("aria-label", "Show " + (photo.title || "photo " + (i + 1)));
+        const thumbImg = document.createElement("img");
+        thumbImg.src = qtSafeImage(photo.src);
+        thumbImg.alt = "";
+        thumbImg.loading = "lazy";
+        thumb.appendChild(thumbImg);
+        thumb.addEventListener("click", () => goShowcase(i));
+        showcaseThumbs.appendChild(thumb);
+    });
+
+    layoutShowcase(false);
+    updateShowcaseInfo();
+
+    const reveal = () => {
+        showcaseStage.classList.add("is-in");
+        layoutShowcase(true);
+        showcaseRunning = true;
+        scheduleShowcase();
+    };
+
+    if ("IntersectionObserver" in window) {
+        showcaseObserver = new IntersectionObserver((entries) => {
+            if (entries.some(e => e.isIntersecting)) {
+                showcaseObserver.disconnect();
+                showcaseObserver = null;
+                reveal();
+            }
+        }, { threshold: 0.25 });
+        showcaseObserver.observe(showcaseStage);
+    } else {
+        reveal();
+    }
+}
+
+if (showcaseStage) {
+    document.getElementById("showcasePrev")?.addEventListener("click", () => goShowcase(showcaseIndex - 1));
+    document.getElementById("showcaseNext")?.addEventListener("click", () => goShowcase(showcaseIndex + 1));
+
+    // 3D tilt + glare on the center photo (mouse only)
+    showcaseStage.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse" || showcaseReduced) return;
+        const active = showcaseTrack.querySelector(".showcase-card.is-active .showcase-card-inner");
+        if (!active) return;
+        const r = showcaseStage.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        active.style.setProperty("--ry", (x * 14).toFixed(2) + "deg");
+        active.style.setProperty("--rx", (-y * 10).toFixed(2) + "deg");
+        active.style.setProperty("--gx", (50 + x * 80) + "%");
+        active.style.setProperty("--gy", (40 + y * 80) + "%");
+    });
+
+    function resetShowcaseTilt() {
+        showcaseTrack.querySelectorAll(".showcase-card-inner").forEach(el => {
+            el.style.setProperty("--rx", "0deg");
+            el.style.setProperty("--ry", "0deg");
+        });
+    }
+
+    // Pause autoplay while the mouse is over the carousel
+    showcaseStage.addEventListener("pointerenter", (e) => {
+        if (e.pointerType !== "mouse") return;
+        showcasePaused = true;
+        showcaseStage.classList.add("is-paused");
+        clearTimeout(showcaseTimer);
+    });
+    showcaseStage.addEventListener("pointerleave", (e) => {
+        resetShowcaseTilt();
+        if (e.pointerType !== "mouse") return;
+        showcasePaused = false;
+        showcaseStage.classList.remove("is-paused");
+        scheduleShowcase();
+    });
+
+    // Swipe / drag
+    let showcaseStartX = null;
+    showcaseStage.addEventListener("pointerdown", (e) => {
+        if (e.target.closest(".showcase-nav")) return;
+        showcaseStartX = e.clientX;
+    });
+    showcaseStage.addEventListener("pointerup", (e) => {
+        if (showcaseStartX === null) return;
+        const dx = e.clientX - showcaseStartX;
+        showcaseStartX = null;
+        if (Math.abs(dx) < 50) return;
+        showcaseDragged = true;
+        goShowcase(showcaseIndex + (dx < 0 ? 1 : -1));
+        setTimeout(() => { showcaseDragged = false; }, 80);
+    });
+    showcaseStage.addEventListener("pointercancel", () => { showcaseStartX = null; });
+
+    // Keyboard (when the carousel is focused)
+    showcaseStage.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") { e.preventDefault(); goShowcase(showcaseIndex + 1); }
+        if (e.key === "ArrowLeft")  { e.preventDefault(); goShowcase(showcaseIndex - 1); }
+    });
+
+    let showcaseResizeTimer = null;
+    window.addEventListener("resize", () => {
+        clearTimeout(showcaseResizeTimer);
+        showcaseResizeTimer = setTimeout(() => layoutShowcase(false), 150);
+    }, { passive: true });
+}
+
+
+/* FULLSCREEN PHOTO VIEWER */function openProfileBookLightbox(photo) {
+
+    if (!photo || !profileBookLightbox) return;
+
+    document.getElementById(
+        "profileBookLightboxImg"
+    ).src = qtSafeImage(photo.src);
+
+    document.getElementById(
+        "profileBookLightboxImg"
+    ).alt = photo.title;
+
+    document.getElementById(
+        "profileBookLightboxTitle"
+    ).textContent = photo.title;
+
+    document.getElementById(
+        "profileBookLightboxCaption"
+    ).textContent = photo.caption;
+
+    profileBookLightbox.classList.add("active");
+
+    document.body.style.overflow = "hidden";
+}
+
+
+/* CLICK PHOTO TO ENLARGE */
+document.getElementById("profileBookLeftImg")
+    ?.addEventListener("click", () => {
+
+        openProfileBookLightbox(
+            activeProfileBookPhotos[activeProfileBookIndex]
+        );
+    });
+
+document.getElementById("profileBookRightImg")
+    ?.addEventListener("click", () => {
+
+        openProfileBookLightbox(
+            activeProfileBookPhotos[activeProfileBookIndex + 1]
+        );
+    });
+
+
+/* CLOSE FULLSCREEN VIEWER */
+function closeProfileBookLightbox() {
+
+    if (!profileBookLightbox) return;
+
+    profileBookLightbox.classList.remove("active");
+
+    document.body.style.overflow = "";
+}
+
+document.getElementById("profileBookLightboxClose")
+    ?.addEventListener("click", closeProfileBookLightbox);
+
+profileBookLightbox?.addEventListener("click", (event) => {
+
+    if (event.target === profileBookLightbox) {
+        closeProfileBookLightbox();
+    }
+});
+
+document.addEventListener("keydown", (event) => {
+
+    if (event.key === "Escape") {
+        closeProfileBookLightbox();
+    }
+});
+
+
+
+     /* ============================================================
+   CERTIFICATES & ACHIEVEMENTS RENDERING SYSTEM
+   ============================================================ */
+
+function createProfileCredentialEmpty(
+    container,
+    iconClass,
+    titleText,
+    messageText
+) {
+    const empty = document.createElement('div');
+    empty.className = 'profile-credential-empty';
+
+    const icon = document.createElement('i');
+    icon.className = `fas ${iconClass}`;
+    icon.setAttribute('aria-hidden', 'true');
+
+    const title = document.createElement('strong');
+    title.textContent = titleText;
+
+    const message = document.createElement('span');
+    message.textContent = messageText;
+
+    empty.append(icon, title, message);
+
+    container.appendChild(empty);
+}
+
+
+/* SCROLL REVEAL ANIMATION */
+
+function revealProfileCredentialCards(container) {
+
+    const cards = container.querySelectorAll(
+        '.profile-credential-card'
+    );
+
+    if (!cards.length) return;
+
+    if (
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        !('IntersectionObserver' in window)
+    ) {
+        cards.forEach(card => {
+            card.classList.add('is-visible');
+        });
+
+        return;
+    }
+
+    const observer = new IntersectionObserver(
+        (entries, currentObserver) => {
+
+            entries.forEach(entry => {
+
+                if (!entry.isIntersecting) return;
+
+                entry.target.classList.add('is-visible');
+
+                currentObserver.unobserve(entry.target);
+
+            });
+
+        },
+        {
+            threshold: 0.12,
+            rootMargin: '0px 0px -35px 0px'
+        }
+    );
+
+    cards.forEach(card => observer.observe(card));
+}
+
+
+/* MAIN RENDERING FUNCTION */
+
+function renderProfileCredentials(data) {
+
+    /* ======================================
+       1. CERTIFICATES
+       ====================================== */
+
+    const certificateContainer = document.getElementById(
+        'prof-certificates-container'
+    );
+
+    if (certificateContainer) {
+
+        certificateContainer.replaceChildren();
+
+        const certificates = Array.isArray(data.certificates)
+            ? data.certificates
+            : [];
+
+        if (!certificates.length) {
+
+            createProfileCredentialEmpty(
+                certificateContainer,
+                'fa-certificate',
+                'No Certificates Added Yet',
+                'Add verified certificates to this member in the membersData section.'
+            );
+
+        } else {
+
+            certificates.forEach((certificate, index) => {
+
+                const card = document.createElement('article');
+
+                card.className =
+                    'profile-credential-card profile-certificate-card';
+
+                card.style.setProperty(
+                    '--credential-delay',
+                    `${Math.min(index, 5) * 80}ms`
+                );
+
+                /* CARD HEADER */
+
+                const top = document.createElement('div');
+                top.className = 'profile-credential-top';
+
+                const iconBox = document.createElement('span');
+                iconBox.className = 'profile-credential-icon';
+
+                const icon = document.createElement('i');
+                icon.className = 'fas fa-certificate';
+
+                iconBox.appendChild(icon);
+
+                const badge = document.createElement('span');
+                badge.className = 'profile-credential-badge';
+                badge.textContent = 'CERTIFICATE';
+
+                top.append(iconBox, badge);
+                card.appendChild(top);
+
+                /* CERTIFICATE IMAGE */
+
+                if (certificate.image) {
+
+                    const preview = document.createElement('a');
+
+                    preview.className =
+                        'profile-certificate-preview';
+
+                    preview.href = qtSafeImage(certificate.image);
+                    preview.target = '_blank';
+                    preview.rel = 'noopener noreferrer';
+
+                    const image = document.createElement('img');
+
+                    image.src = qtSafeImage(certificate.image);
+
+                    image.alt =
+                        `${certificate.title || 'Certificate'} preview`;
+
+                    image.loading = 'lazy';
+
+                    preview.appendChild(image);
+
+                    card.appendChild(preview);
+                }
+
+                /* CERTIFICATE TITLE */
+
+                const title = document.createElement('h3');
+
+                title.textContent =
+                    certificate.title || 'Certificate';
+
+                card.appendChild(title);
+
+                /* ISSUER AND DATE */
+
+                const meta = document.createElement('p');
+
+                meta.className = 'profile-credential-meta';
+
+                meta.textContent = [
+                    certificate.issuer,
+                    certificate.date
+                ].filter(Boolean).join(' · ') ||
+                    'Add issuing organization and date.';
+
+                card.appendChild(meta);
+
+                /* DESCRIPTION */
+
+                if (certificate.description) {
+
+                    const description = document.createElement('p');
+
+                    description.className = 'profile-credential-meta';
+
+                    description.style.marginTop = '12px';
+
+                    description.textContent =
+                        certificate.description;
+
+                    card.appendChild(description);
+                }
+
+                /* VIEW CERTIFICATE */
+
+                if (certificate.image) {
+
+                    const link = document.createElement('a');
+
+                    link.className = 'profile-credential-link';
+
+                    link.href = qtSafeImage(certificate.image);
+
+                    link.target = '_blank';
+
+                    link.rel = 'noopener noreferrer';
+
+                    link.append(
+                        'VIEW CERTIFICATE ',
+                        Object.assign(
+                            document.createElement('i'),
+                            {
+                                className:
+                                    'fas fa-arrow-up-right-from-square'
+                            }
+                        )
+                    );
+
+                    card.appendChild(link);
+                }
+
+                certificateContainer.appendChild(card);
+
+            });
+
+        }
+
+        revealProfileCredentialCards(certificateContainer);
+    }
+
+
+    /* ======================================
+       2. ACHIEVEMENTS & AWARDS
+       ====================================== */
+
+    const achievementContainer = document.getElementById(
+        'prof-achievements-container'
+    );
+
+    if (achievementContainer) {
+
+        achievementContainer.replaceChildren();
+
+        // Use achievements if provided.
+        // Otherwise, display the existing awards data.
+
+        const achievements = Array.isArray(data.achievements)
+            ? data.achievements
+            : Array.isArray(data.awards)
+                ? data.awards
+                : [];
+
+        if (!achievements.length) {
+
+            createProfileCredentialEmpty(
+                achievementContainer,
+                'fa-trophy',
+                'No Achievements Added Yet',
+                'Add awards, recognitions, and accomplishments to this member.'
+            );
+
+        } else {
+
+            achievements.forEach((achievement, index) => {
+
+                const card = document.createElement('article');
+
+                card.className =
+                    'profile-credential-card profile-achievement-card';
+
+                card.style.setProperty(
+                    '--credential-delay',
+                    `${Math.min(index, 5) * 80}ms`
+                );
+
+                /* CARD HEADER */
+
+                const top = document.createElement('div');
+
+                top.className = 'profile-credential-top';
+
+                const iconBox = document.createElement('span');
+
+                iconBox.className = 'profile-credential-icon';
+
+                const icon = document.createElement('i');
+
+                icon.className = 'fas fa-trophy';
+
+                iconBox.appendChild(icon);
+
+                const badge = document.createElement('span');
+
+                badge.className = 'profile-credential-badge';
+
+                badge.textContent =
+                    achievement.date || 'RECOGNITION';
+
+                top.append(iconBox, badge);
+
+                card.appendChild(top);
+
+                /* ACHIEVEMENT TITLE */
+
+                const title = document.createElement('h3');
+
+                title.textContent =
+                    achievement.title || 'Achievement';
+
+                card.appendChild(title);
+
+                /* OPTIONAL META */
+
+                if (achievement.issuer) {
+
+                    const meta = document.createElement('p');
+
+                    meta.className = 'profile-credential-meta';
+
+                    meta.textContent = achievement.issuer;
+
+                    card.appendChild(meta);
+                }
+
+                /* ACHIEVEMENT DETAILS */
+
+                const details = Array.isArray(achievement.items)
+                    ? achievement.items
+                    : achievement.description
+                        ? [achievement.description]
+                        : [];
+
+                if (details.length) {
+
+                    const list = document.createElement('ul');
+
+                    list.className = 'profile-achievement-items';
+
+                    details.forEach(detail => {
+
+                        const item = document.createElement('li');
+
+                        item.textContent = detail;
+
+                        list.appendChild(item);
+
+                    });
+
+                    card.appendChild(list);
+
+                }
+
+                achievementContainer.appendChild(card);
+
+            });
+
+        }
+
+        revealProfileCredentialCards(achievementContainer);
+    }
+
+}
+
+
+/* ============================================================
+   PROFILE PAGE LOGIC (NAV STAYS VISIBLE)
+   ============================================================ */
+
+/* ============================================================
+   PDF DOWNLOADS (jsPDF)
+   ============================================================ */
+let currentProfileKey = null;
+
+function pdfCursor(doc) {
+    const W = doc.internal.pageSize.getWidth();
+    const H = doc.internal.pageSize.getHeight();
+    const M = 48;
+    const c = { W, H, M, maxW: W - M * 2, y: M };
+    c.ensure = (h) => {
+        if (c.y + h > H - 50) { doc.addPage(); c.y = M; }
+    };
+    return c;
+}
+
+function pdfHeading(doc, c, text) {
+    c.ensure(50);
+    c.y += 12;
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(11);
+    doc.setTextColor(138, 109, 29);
+    doc.text(text.toUpperCase(), c.M, c.y);
+    c.y += 7;
+    doc.setDrawColor(212, 175, 55);
+    doc.setLineWidth(0.8);
+    doc.line(c.M, c.y, c.M + c.maxW, c.y);
+    c.y += 16;
+}
+
+function pdfText(doc, c, text, opt = {}) {
+    const size = opt.size || 10;
+    const indent = opt.indent || 0;
+    doc.setFont('helvetica', opt.bold ? 'bold' : 'normal');
+    doc.setFontSize(size);
+    doc.setTextColor(...(opt.color || [45, 45, 45]));
+    doc.splitTextToSize(String(text), c.maxW - indent).forEach(line => {
+        c.ensure(size + 6);
+        doc.text(line, c.M + indent, c.y);
+        c.y += size * 1.5;
+    });
+    c.y += (opt.gap === undefined ? 4 : opt.gap);
+}
+
+function renderMemberPdf(doc, data) {
+    const c = pdfCursor(doc);
+
+    // Header band
+    doc.setFillColor(5, 5, 5);
+    doc.rect(0, 0, c.W, 118, 'F');
+    doc.setFillColor(212, 175, 55);
+    doc.rect(0, 118, c.W, 3, 'F');
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(24);
+    doc.setTextColor(245, 215, 110);
+    doc.text(data.name.toUpperCase(), c.M, 62);
+
+    doc.setFontSize(10);
+    doc.setTextColor(255, 255, 255);
+    doc.text(data.role, c.M, 84);
+
+    doc.setFontSize(8);
+    doc.setTextColor(212, 175, 55);
+    doc.text('QUADRA TECH', c.W - c.M, 62, { align: 'right' });
+    doc.setTextColor(170, 170, 170);
+    doc.text('Opol Community College | BSIT', c.W - c.M, 76, { align: 'right' });
+
+    c.y = 152;
+
+    // Profile
+    pdfHeading(doc, c, 'Profile');
+    pdfText(doc, c, data.bio, { bold: true, size: 10.5, gap: 6 });
+    pdfText(doc, c, data.about);
+
+    // Education
+    if (data.education && data.education.length) {
+        pdfHeading(doc, c, 'Education');
+        data.education.forEach(e => {
+            pdfText(doc, c, e.school, { bold: true, gap: 0 });
+            pdfText(doc, c, `${e.level}  |  ${e.period}`, { color: [110, 110, 110], size: 9, gap: 8 });
+        });
+    }
+
+    // Certificates
+    if (data.certificates && data.certificates.length) {
+        pdfHeading(doc, c, 'Certificates');
+        data.certificates.forEach(cert => {
+            pdfText(doc, c, cert.title, { bold: true, gap: 0 });
+            pdfText(doc, c, [cert.issuer, cert.date].filter(Boolean).join('  |  '), { color: [110, 110, 110], size: 9, gap: 2 });
+            if (cert.description) pdfText(doc, c, cert.description, { size: 9.5, gap: 8 });
+        });
+    }
+
+    // Achievements & Awards
+    const awards = data.achievements || data.awards || [];
+    if (awards.length) {
+        pdfHeading(doc, c, 'Achievements & Awards');
+        awards.forEach(a => {
+            pdfText(doc, c, a.title, { bold: true, gap: 2 });
+            (a.items || (a.description ? [a.description] : [])).forEach(item => {
+                pdfText(doc, c, '-  ' + item, { indent: 10, size: 9.5, gap: 1 });
+            });
+            c.y += 6;
+        });
+    }
+
+    // Skills with bars
+    if (data.skills && data.skills.length) {
+        pdfHeading(doc, c, 'Skills');
+        data.skills.forEach(s => {
+            c.ensure(32);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(9.5);
+            doc.setTextColor(45, 45, 45);
+            doc.text(s.name, c.M, c.y);
+            doc.setFont('helvetica', 'bold');
+            doc.setTextColor(138, 109, 29);
+            doc.text(s.percent + '%', c.M + c.maxW, c.y, { align: 'right' });
+            c.y += 7;
+            doc.setFillColor(232, 232, 232);
+            doc.roundedRect(c.M, c.y, c.maxW, 5, 2.5, 2.5, 'F');
+            doc.setFillColor(212, 175, 55);
+            doc.roundedRect(c.M, c.y, Math.max(5, c.maxW * s.percent / 100), 5, 2.5, 2.5, 'F');
+            c.y += 20;
+        });
+    }
+
+    // Tools
+    if (data.tags && data.tags.length) {
+        pdfHeading(doc, c, 'Tools & Technologies');
+        pdfText(doc, c, data.tags.join('   |   '));
+    }
+
+    // Interests
+    if (data.hobbies && data.hobbies.length) {
+        pdfHeading(doc, c, 'Activities & Interests');
+        pdfText(doc, c, data.hobbies.map(h => h.name).join('   |   '));
+    }
+
+    // Contact
+    if (data.contact && data.contact.length) {
+        pdfHeading(doc, c, 'Contact');
+        data.contact.forEach(ct => {
+            pdfText(doc, c, `${ct.title}:  ${ct.val}`, { gap: 2 });
+        });
+    }
+}
+
+function addPdfFooters(doc, firstPage) {
+    const total = doc.getNumberOfPages();
+    const W = doc.internal.pageSize.getWidth();
+    const H = doc.internal.pageSize.getHeight();
+    for (let i = firstPage; i <= total; i++) {
+        doc.setPage(i);
+        doc.setDrawColor(212, 175, 55);
+        doc.setLineWidth(0.5);
+        doc.line(48, H - 36, W - 48, H - 36);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8);
+        doc.setTextColor(130, 130, 130);
+        doc.text('Quadra Tech  |  Opol Community College', 48, H - 22);
+        doc.text(`Page ${i} of ${total}`, W - 48, H - 22, { align: 'right' });
+    }
+}
+
+function getPdfLib() {
+    const lib = window.jspdf && window.jspdf.jsPDF;
+    if (!lib) alert('The PDF tool is still loading or was blocked. Please check your internet connection and try again.');
+    return lib;
+}
+
+function downloadMemberPdf(key) {
+    const data = membersData[key];
+    const JsPDF = getPdfLib();
+    if (!data || !JsPDF) return;
+
+    const doc = new JsPDF({ unit: 'pt', format: 'a4' });
+    renderMemberPdf(doc, data);
+    addPdfFooters(doc, 1);
+    doc.save(data.name.replace(/\s+/g, '_') + '_CV.pdf');
+}
+
+function downloadTeamPdf() {
+    const JsPDF = getPdfLib();
+    if (!JsPDF) return;
+
+    const doc = new JsPDF({ unit: 'pt', format: 'a4' });
+    const W = doc.internal.pageSize.getWidth();
+    const H = doc.internal.pageSize.getHeight();
+
+    // Cover page
+    doc.setFillColor(5, 5, 5);
+    doc.rect(0, 0, W, H, 'F');
+    doc.setDrawColor(212, 175, 55);
+    doc.setLineWidth(1);
+    doc.rect(30, 30, W - 60, H - 60);
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(34);
+    doc.setTextColor(245, 215, 110);
+    doc.text('QUADRA TECH', W / 2, 270, { align: 'center' });
+
+    doc.setFontSize(12);
+    doc.setTextColor(255, 255, 255);
+    doc.text('TEAM PROFILE', W / 2, 300, { align: 'center' });
+
+    doc.setDrawColor(212, 175, 55);
+    doc.line(W / 2 - 60, 318, W / 2 + 60, 318);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10);
+    doc.setTextColor(190, 190, 190);
+    doc.text('Driven by creativity, powered by technology, and united by innovation.', W / 2, 346, { align: 'center' });
+
+    let y = 410;
+    Object.values(membersData).forEach(m => {
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(12);
+        doc.setTextColor(245, 215, 110);
+        doc.text(m.name, W / 2, y, { align: 'center' });
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9);
+        doc.setTextColor(170, 170, 170);
+        doc.text(m.role, W / 2, y + 14, { align: 'center' });
+        y += 44;
+    });
+
+    doc.setFontSize(8);
+    doc.setTextColor(212, 175, 55);
+    doc.text('Bachelor of Science in Information Technology  |  Opol Community College', W / 2, H - 56, { align: 'center' });
+
+    // One section per member
+    Object.values(membersData).forEach(m => {
+        doc.addPage();
+        renderMemberPdf(doc, m);
+    });
+
+    addPdfFooters(doc, 2);
+    doc.save('Quadra_Tech_Team_Profile.pdf');
+}
+
+document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-pdf]');
+    if (!btn) return;
+    e.preventDefault();
+    if (btn.dataset.pdf === 'team') downloadTeamPdf();
+    else if (currentProfileKey) downloadMemberPdf(currentProfileKey);
+});
+
+window.showProfile = function(key) {
+            currentProfileKey = key;            const data = membersData[key];
+            if (!data) return;
+
+            document.getElementById('main-portfolio').style.display = 'none';
+            document.querySelectorAll('#about, #education, #projects, #services, #achievements, #testimonials, #blog, #facebook-follow, #contact, body > footer')
+.forEach(el => { if (el) el.style.display = 'none'; });
+document.querySelectorAll('#gallery, #tech-stack, #process')
+    .forEach(el => { if (el) el.style.display = 'none'; });
+          const profilePage = document.getElementById('profile-page');
+profilePage.style.display = 'block';
+
+// Start futuristic technology effects
+window.startProfileTech();
+
+window.scrollTo(0, 0);
+
+            document.getElementById('prof-img').src = qtSafeImage(data.photo);
+            document.getElementById('prof-name').textContent = data.name;
+            document.getElementById('prof-role').textContent = data.role;
+            document.getElementById('prof-bio').textContent = data.bio;
+            document.getElementById('prof-about-text').textContent = data.about;
+
+            const eduCont = document.getElementById('prof-edu-timeline');
+            eduCont.innerHTML = '';
+            data.education.forEach(edu => {
+                const node = document.createElement('div');
+                node.className = 'edu-node';
+                node.innerHTML = `
+                    <div class="edu-node-icon">
+                        <img src="${qtSafeImage(edu.logo || '[portfolio_image file='occ.jpg']')}" alt="${qtHtmlEscape(edu.school)}">
+                        <div class="edu-node-overlay">
+                            <h4>${qtHtmlEscape(edu.level)}</h4>
+                            <span>${qtHtmlEscape(edu.period)}</span>
+                        </div>
+                    </div>
+<div class="edu-node-label">${qtHtmlEscape(edu.school)}<span>${qtHtmlEscape(edu.level)}</span><em class="edu-node-period"><i class="fas fa-calendar-alt"></i> ${qtHtmlEscape(edu.period)}</em></div>                `;
+                eduCont.appendChild(node);
+            });
+
+
+
+
+
+
+
+
+// Render certificates and achievements for the selected member
+renderProfileCredentials(data);
+
+// Footer details
+const pfName = document.getElementById('prof-footer-name');
+const pfRole = document.getElementById('prof-footer-role');
+if (pfName) pfName.textContent = data.name;
+if (pfRole) pfRole.textContent = data.role;(data);
+
+// Continue existing skills rendering
+const skillsCont = document.getElementById('prof-skills-container');            skillsCont.innerHTML = '';
+            data.skills.forEach(skill => {
+                const item = document.createElement('div');
+                item.className = 'profile-skill-item';
+                item.innerHTML = `
+                    <div class="profile-skill-info">
+                        <span>${qtHtmlEscape(skill.name)}</span>
+                        <span>${Math.max(0, Math.min(100, Number(skill.percent) || 0))}%</span>
+                    </div>
+                    <div class="profile-skill-bar">
+                        <div class="profile-skill-fill" data-target="${Math.max(0, Math.min(100, Number(skill.percent) || 0))}" style="width:0%"></div>
+                    </div>
+                `;
+                skillsCont.appendChild(item);
+            });
+
+            const hobbyCont = document.getElementById('prof-hobbies-container');
+            hobbyCont.innerHTML = '';
+            data.hobbies.forEach(hobby => {
+                const card = document.createElement('div');
+                card.className = 'hobby-card';
+                card.innerHTML = `<i class="fas ${qtSafeIcon(hobby.icon)}"></i><h4>${qtHtmlEscape(hobby.name)}</h4>`;
+                hobbyCont.appendChild(card);
+            });
+
+            const contactCont = document.getElementById('prof-contact-container');
+            if (contactCont) {
+                contactCont.innerHTML = '';
+                (data.contact || []).forEach(contact => {
+                    const item = document.createElement('div');
+item.className = 'profile-contact-item';
+item.style.cursor = 'pointer';
+item.addEventListener('click', () => {
+    if (contact.icon === 'fa-envelope') window.location.href = 'mailto:' + contact.val;
+    else if (contact.icon === 'fa-phone') window.location.href = 'tel:' + contact.val.replace(/\s/g, '');
+});                    item.innerHTML = `
+                        <i class="fas ${qtSafeIcon(contact.icon)}"></i>
+                        <div>
+                            <h4>${qtHtmlEscape(contact.title)}</h4>
+                            <span>${qtHtmlEscape(contact.val)}</span>
+                        </div>
+                    `;
+                    contactCont.appendChild(item);
+                });
+            }
+
+renderProfileBook(key, data);
+renderProfileShowcase(key, data);            setTimeout(() => {
+                document.querySelectorAll('.profile-skill-fill').forEach(bar => {
+                    bar.style.width = bar.dataset.target + '%';
+                });
+              
+            }, 300);
+        };
+
+        window.hideProfile = function(e) {
+            if(e) e.preventDefault();
+document.getElementById('profile-page').style.display = 'none';
+
+// Stop technology background animation
+window.stopProfileTech();            document.getElementById('main-portfolio').style.display = 'block';
+            document.querySelectorAll('#about, #education, #projects, #services, #achievements, #testimonials, #blog, #facebook-follow, #contact, body > footer')
+.forEach(el => { if (el) el.style.display = 'block'; });
+document.querySelectorAll('#gallery, #tech-stack, #process')
+    .forEach(el => { if (el) el.style.display = ''; });            window.scrollTo(0, document.getElementById('about').offsetTop - 100);
+        };
+
+        /* ---------- 3. SKILLS MODAL ---------- */
+        const skillsOverlay = document.getElementById("skillsModal");
+        const skillsCloseBtn = document.getElementById("skillsModalClose");
+        const modalPhoto = document.getElementById("modalPhoto");
+        const modalName = document.getElementById("modalName");
+        const modalRole = document.getElementById("modalRole");
+        const modalSkills = document.getElementById("modalSkills");
+        const modalTags = document.getElementById("modalTags");
+
+        window.openSkillsModal = function(key) {
+            const data = membersData[key];
+            if (!data) return;
+            modalPhoto.src = qtSafeImage(data.photo); modalPhoto.alt = data.name;
+            modalName.textContent = data.name; modalRole.textContent = data.role;
+            modalSkills.innerHTML = ""; modalTags.innerHTML = "";
+
+            data.skills.forEach(skill => {
+                const item = document.createElement("div");
+                item.className = "skill-item";
+                item.innerHTML = `
+                    <div class="skill-info">
+                        <span class="skill-name">${qtHtmlEscape(skill.name)}</span>
+                        <span class="skill-percent">${Math.max(0, Math.min(100, Number(skill.percent) || 0))}%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-bar-fill" data-target="${Math.max(0, Math.min(100, Number(skill.percent) || 0))}" style="width:0%"></div>
+                    </div>
+                `;
+                modalSkills.appendChild(item);
+            });
+
+            data.tags.forEach(tag => {
+                const span = document.createElement("span");
+                span.className = "skill-tag"; span.textContent = tag;
+                modalTags.appendChild(span);
+            });
+
+            skillsOverlay.classList.add("active");
+            document.body.classList.add("modal-open");
+            setTimeout(() => {
+                document.querySelectorAll(".skill-bar-fill").forEach(bar => {
+                    bar.style.width = bar.dataset.target + "%";
+                });
+            }, 150);
+        }
+
+        function closeSkillsModal() {
+            skillsOverlay.classList.remove("active");
+            document.body.classList.remove("modal-open");
+            setTimeout(() => {
+                document.querySelectorAll(".skill-bar-fill").forEach(bar => bar.style.width = "0%");
+            }, 400);
+        }
+
+        skillsCloseBtn.addEventListener("click", closeSkillsModal);
+        skillsOverlay.addEventListener("click", (e) => { if (e.target === skillsOverlay) closeSkillsModal(); });
+
+        /* ---------- 4. PROJECTS MODAL & SLIDER ---------- */
+        const projectsData = {
+            java: {
+                title: "Financial Transaction Processing System",
+                lang: '<i class="fab fa-java"></i> Java',
+                images: ["[portfolio_image file='java.jpg']", "[portfolio_image file='java1.jpg']", "[portfolio_image file='java2.jpg']", "[portfolio_image file='java3.jpg']", "[portfolio_image file='java4.jpg']"],
+                desc: "A robust desktop application developed to manage financial transactions, inventory, suppliers, and sales with real-time data processing.",
+                features: ["Financial transaction management","Inventory record management","Supplier information management","Sales tracking","Real-time data processing"]
+            },
+            python: {
+                title: "Student School Tuition Fee",
+                lang: '<i class="fab fa-python"></i> Python',
+                images: ["[portfolio_image file='python.jpg']", "[portfolio_image file='python1.jpg']", "[portfolio_image file='python2.jpg']", "[portfolio_image file='python3.jpg']", "[portfolio_image file='python4.jpg']"],
+                desc: "A streamlined tuition management system designed to simplify student records, fee assessments, payment tracking, and financial transactions.",
+                features: ["Student record management","Tuition fee assessment","Payment tracking","Financial transaction records"]
+            },
+            web: {
+                title: "RFID Attendance Tracking System",
+                lang: '<i class="fab fa-html5"></i> HTML/CSS/JS',
+                images: ["[portfolio_image file='html.jpg']", "[portfolio_image file='html1.jpg']", "[portfolio_image file='html2.jpg']", "[portfolio_image file='html3.jpg']", "[portfolio_image file='html4.jpg']"],
+                desc: "An automated attendance monitoring system that uses RFID technology to record, track, and manage attendance efficiently and accurately.",
+                features: ["RFID-based attendance recording","Attendance monitoring","Attendance record tracking","Centralized attendance management"]
+            },
+            react: {
+                title: "Catering",
+                lang: '<i class="fab fa-react"></i> React JS',
+                images: ["[portfolio_image file='react.jpg']", "[portfolio_image file='react1.jpg']", "[portfolio_image file='react2.jpg']", "[portfolio_image file='react3.jpg']", "[portfolio_image file='react4.jpg']"],
+                desc: "A comprehensive web and mobile-based platform designed to streamline catering operations, including event bookings, menu management, inventory tracking, staff scheduling, and payment processing.",
+                features: ["Event booking management","Menu management","Inventory tracking","Staff scheduling","Payment processing"]
+            }
+        };
+
+        const projectOverlay = document.getElementById("projectModal");
+        const projectCloseBtn = document.getElementById("projectModalClose");
+        const pmTrack = document.getElementById("pmTrack");
+        const pmDots = document.getElementById("pmDots");
+        const pmPrev = document.getElementById("pmPrev");
+        const pmNext = document.getElementById("pmNext");
+        const pmLang = document.getElementById("pmLang");
+        const pmTitle = document.getElementById("pmTitle");
+        const pmDesc = document.getElementById("pmDesc");
+        const pmFeatures = document.getElementById("pmFeatures");
+
+        let currentSlide = 0;
+        let totalSlides = 5;
+
+        function updateSlider() {
+            pmTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+            const dots = pmDots.querySelectorAll(".slider-dot");
+            dots.forEach((dot, index) => {
+                dot.classList.toggle("active", index === currentSlide);
+            });
+        }
+
+        function openProjectModal(key) {
+            const data = projectsData[key];
+            if (!data) return;
+
+            pmTrack.innerHTML = "";
+            pmDots.innerHTML = "";
+            totalSlides = data.images.length;
+            currentSlide = 0;
+
+            data.images.forEach((imgSrc, index) => {
+                const img = document.createElement("img");
+                img.src = imgSrc;
+                img.alt = `${data.title} Image ${index + 1}`;
+                pmTrack.appendChild(img);
+
+                const dot = document.createElement("div");
+                dot.className = `slider-dot ${index === 0 ? 'active' : ''}`;
+                dot.addEventListener("click", () => {
+                    currentSlide = index;
+                    updateSlider();
+                });
+                pmDots.appendChild(dot);
+            });
+
+            updateSlider();
+
+            pmLang.innerHTML = data.lang;
+            pmTitle.textContent = data.title;
+            pmDesc.textContent = data.desc;
+
+            pmFeatures.innerHTML = "";
+            data.features.forEach(feature => {
+                const li = document.createElement("li");
+                li.innerHTML = `<i class="fas fa-check-circle"></i> ${feature}`;
+                pmFeatures.appendChild(li);
+            });
+
+            projectOverlay.classList.add("active");
+            document.body.classList.add("modal-open");
+        }
+
+        // Allow CMS-rendered project cards to reuse the original modal and slider.
+        window.openProjectModal = openProjectModal;
+
+        function closeProjectModal() {
+            projectOverlay.classList.remove("active");
+            document.body.classList.remove("modal-open");
+        }
+
+        pmPrev.addEventListener("click", () => {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSlider();
+        });
+
+        pmNext.addEventListener("click", () => {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlider();
+        });
+
+        document.querySelectorAll(".project-link[data-project]").forEach(btn => {
+            btn.addEventListener("click", () => openProjectModal(btn.dataset.project));
+        });
+
+        projectCloseBtn.addEventListener("click", closeProjectModal);
+        projectOverlay.addEventListener("click", (e) => { if (e.target === projectOverlay) closeProjectModal(); });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                if (skillsOverlay.classList.contains("active")) closeSkillsModal();
+                if (projectOverlay.classList.contains("active")) closeProjectModal();
+            }
+        });
+
+        /* ---------- 5. NUMBER COUNTERS ---------- */
+        let statsAnimated = false;
+        const statNumbers = document.querySelectorAll(".edu-stat-number, .stat-number");
+
+        function animateNumbers() {
+            if (statsAnimated) return;
+
+            const eduSection = document.querySelector(".education-section");
+            const achSection = document.querySelector(".achievements-section");
+            let trigger = false;
+
+            if (eduSection) {
+                const rect = eduSection.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 200 && rect.bottom > 0) trigger = true;
+            }
+            if (achSection) {
+                const rect = achSection.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 200 && rect.bottom > 0) trigger = true;
+            }
+
+            if (trigger) {
+                statsAnimated = true;
+                statNumbers.forEach(stat => {
+                    const target = parseInt(stat.dataset.count, 10);
+                    const suffix = stat.dataset.suffix || "";
+                    let current = 0;
+                    const step = Math.max(1, Math.ceil(target / 50));
+                    const timer = setInterval(() => {
+                        current += step;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        stat.textContent = current + suffix;
+                    }, 30);
+                });
+            }
+        }
+
+        window.addEventListener("scroll", animateNumbers);
+        window.addEventListener("load", animateNumbers);
+    });
+    </script>
+
+    <script>
+        // Spotlight effect for About Us section
+        function updateSpotlight(e) {
+            const aboutSection = document.getElementById('about');
+            const rect = aboutSection.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            aboutSection.style.setProperty('--mouse-x', `${x}%`);
+            aboutSection.style.setProperty('--mouse-y', `${y}%`);
+        }
+    </script>
 
        <!-- ADVANCED ANIMATIONS & EFFECTS -->
-    
+    <script src="[portfolio_asset file='Js/main.js']"></script>
 
     <!-- ============================================================
          3D AUTO-ADVANCING GALLERY + TILT + GLITCH + MAGNETIC
          ============================================================ -->
-    
+    <script>
+    (function() {
+        let galleryImages = [
+            { src: "[portfolio_image file='grouoPhoto.png']", title: "The Team", role: "Together We Build" },
+            { src: "[portfolio_image file='maria.png']", title: "Maria Blanquera", role: "Project Manager" },
+            { src: "[portfolio_image file='jefferson.png']", title: "Jefferson Ponce", role: "Programmer" },
+            { src: "[portfolio_image file='geo.png']", title: "Geoffrey Bermudez", role: "Analyst" },
+            { src: "[portfolio_image file='adriane.png']", title: "Adriane Manggay", role: "Technical Writer" },
+            { src: "[portfolio_image file='contact1.png']", title: "Behind The Scenes", role: "Creative Process" },
+            { src: "[portfolio_image file='contact2.png']", title: "Workspace", role: "Where Ideas Live" },
+            { src: "[portfolio_image file='contact3.png']", title: "Collaboration", role: "Better Together" },
+            { src: "[portfolio_image file='contact4.png']", title: "Milestones", role: "Celebrating Wins" }
+        ];
+
+        const ring = document.getElementById('galleryRing');
+        const stage = document.getElementById('galleryStage');
+        const progress = document.getElementById('galleryProgress');
+        const prevBtn = document.getElementById('galleryPrev');
+        const nextBtn = document.getElementById('galleryNext');
+
+        if (!ring) return;
+
+        let total = galleryImages.length;
+        let angleStep = total ? 360 / total : 360;
+        let currentAngle = 0;
+        let autoTimer = null;
+        let isHovering = false;
+
+               function renderGalleryCards() {
+            ring.replaceChildren();
+            progress.replaceChildren();
+            galleryImages.forEach((img, i) => {
+            const angle = i * angleStep;
+            const card = document.createElement('div');
+            card.className = 'gallery-3d-card';
+            card.style.transform = `rotateY(${angle}deg) translateZ(520px)`;
+
+            const cardImage = document.createElement('img');
+            cardImage.src = img.src;
+            cardImage.alt = img.title || '';
+            cardImage.loading = 'lazy';
+
+            const info = document.createElement('div');
+            info.className = 'gallery-3d-card-info';
+            const heading = document.createElement('h3');
+            heading.textContent = img.title || 'Quadra Tech';
+            const caption = document.createElement('p');
+            caption.textContent = img.role || '';
+            info.append(heading, caption);
+            card.append(cardImage, info);
+
+            card.addEventListener('click', () => {
+                isHovering = true;
+                openLightbox(img.src, img.title, img.role);
+            });
+            ring.appendChild(card);
+
+            const refl = document.createElement('div');
+            refl.className = 'gallery-3d-card-reflection';
+            refl.style.transform = `rotateY(${angle}deg) translateZ(520px)`;
+            const reflectionImage = document.createElement('img');
+            reflectionImage.src = img.src;
+            reflectionImage.alt = '';
+            refl.appendChild(reflectionImage);
+            ring.appendChild(refl);
+
+            const dot = document.createElement('div');
+            dot.className = 'gallery-3d-dot' + (i === 0 ? ' active' : '');
+            dot.addEventListener('click', () => {
+                currentAngle = -i * angleStep;
+                applyRotation();
+                resetAuto();
+            });
+            progress.appendChild(dot);
+        });
+        }
+
+        renderGalleryCards();
+
+        function applyRotation() {
+            if (!total) return;
+            ring.style.transform = `rotateY(${currentAngle}deg)`;
+            const activeIndex = ((Math.round(-currentAngle / angleStep) % total) + total) % total;
+            progress.querySelectorAll('.gallery-3d-dot').forEach((d, i) => {
+                d.classList.toggle('active', i === activeIndex);
+            });
+        }
+
+        function next() { if (!total) return; currentAngle -= angleStep; applyRotation(); }
+        function prev() { if (!total) return; currentAngle += angleStep; applyRotation(); }
+
+        function resetAuto() {
+            clearInterval(autoTimer);
+            autoTimer = null;
+            if (total > 1) autoTimer = setInterval(() => { if (!isHovering) next(); }, 3500);
+        }
+
+        // Called after the public content API loads. The existing 3D ring and controls are reused.
+        window.QT_REBUILD_GALLERY = function(items) {
+            if (!Array.isArray(items)) return;
+            galleryImages = items.filter(item => item && item.src).map(item => ({
+                src: item.src,
+                title: item.title || 'Quadra Tech',
+                role: item.caption || item.role || ''
+            }));
+            total = galleryImages.length;
+            angleStep = total ? 360 / total : 360;
+            currentAngle = 0;
+            renderGalleryCards();
+            applyRotation();
+            resetAuto();
+        };
+
+        nextBtn.addEventListener('click', () => { next(); resetAuto(); });
+        prevBtn.addEventListener('click', () => { prev(); resetAuto(); });
+        stage.addEventListener('mouseenter', () => { isHovering = true; });
+        stage.addEventListener('mouseleave', () => { isHovering = false; });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') { next(); resetAuto(); }
+            if (e.key === 'ArrowLeft') { prev(); resetAuto(); }
+        });
+
+        resetAuto();
+        applyRotation();
+
+        /* --- NEW: LIGHTBOX LOGIC --- */
+        const lightbox = document.getElementById('galleryLightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxTitle = document.getElementById('lightboxTitle');
+        const lightboxRole = document.getElementById('lightboxRole');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxTilt = document.getElementById('lightboxTilt');
+
+        function openLightbox(src, title, role) {
+            lightboxImg.src = src;
+            lightboxTitle.textContent = title;
+            lightboxRole.textContent = role;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+
+        window.closeLightbox = function() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+            isHovering = false; // Resume auto rotation
+            lightboxTilt.style.transform = 'scale(1) translateY(0) rotateX(0) rotateY(0)'; // Reset tilt
+        }
+
+        lightboxClose.addEventListener('click', window.closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) window.closeLightbox();
+        });
+
+        // 3D Parallax Tilt on the Lightbox Image
+        lightboxTilt.addEventListener('mousemove', (e) => {
+            if(!lightbox.classList.contains('active')) return;
+            const x = (window.innerWidth / 2 - e.clientX) / 20;
+            const y = (window.innerHeight / 2 - e.clientY) / 20;
+            lightboxTilt.style.transform = `scale(1) translateY(0) rotateY(${x}deg) rotateX(${y}deg)`;
+        });
+    })();
+    /* 3D TILT EFFECT */
+    (function() {
+        const cards = document.querySelectorAll('.team-card, .project-card, .service-card, .blog-card, .hobby-card');
+        cards.forEach(card => {
+            card.classList.add('tilt-card');
+            let rafId = null, targetX = 0, targetY = 0, currentX = 0, currentY = 0;
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left, y = e.clientY - rect.top;
+                targetY = ((x - rect.width/2) / (rect.width/2)) * 8;
+                targetX = -((y - rect.height/2) / (rect.height/2)) * 8;
+                if (!rafId) animate();
+            });
+            card.addEventListener('mouseleave', () => {
+                targetX = 0; targetY = 0; if (!rafId) animate();
+            });
+            function animate() {
+                currentX += (targetX - currentX) * 0.15;
+                currentY += (targetY - currentY) * 0.15;
+                card.style.transform = `perspective(1000px) rotateX(${currentX}deg) rotateY(${currentY}deg) scale3d(1.02,1.02,1.02)`;
+                if (Math.abs(targetX - currentX) > 0.1 || Math.abs(targetY - currentY) > 0.1) {
+                    rafId = requestAnimationFrame(animate);
+                } else {
+                    rafId = null;
+                    if (targetX === 0 && targetY === 0) card.style.transform = '';
+                }
+            }
+        });
+    })();
+
+    /* SCROLL REVEAL 3D */
+    (function() {
+        const revealEls = document.querySelectorAll('.team-card, .project-card, .service-card, .blog-card, .stat-item, .testimonial-card');
+        revealEls.forEach(el => el.classList.add('reveal-3d'));
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+        revealEls.forEach(el => observer.observe(el));
+    })();
+
+    /* MAGNETIC BUTTONS */
+    (function() {
+        const btns = document.querySelectorAll('.nav-btn, .btn, .gallery-3d-btn, .send-btn');
+        btns.forEach(btn => {
+            btn.classList.add('magnetic-btn');
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+            });
+            btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+        });
+    })();
+
+    /* GLITCH TEXT */
+    (function() {
+        const titles = document.querySelectorAll('.hero-title .title-large');        titles.forEach(t => {
+            if (!t.dataset.text) {
+                t.dataset.text = t.textContent;
+                t.classList.add('glitch-text');
+            }
+        });
+    })();
+
+    /* PARALLAX ORBS */
+    (function() {
+        const gallery = document.querySelector('.gallery-3d-section');
+        if (!gallery) return;
+        window.addEventListener('scroll', () => {
+            const rect = gallery.getBoundingClientRect();
+            const sp = -rect.top / window.innerHeight;
+            gallery.querySelectorAll('.floating-orb').forEach((orb, i) => {
+                orb.style.transform = `translateY(${sp * 100 * (0.5 + i * 0.3)}px)`;
+            });
+        }, { passive: true });
+    })();
+    </script>
 
 
 
@@ -1541,7 +3941,7 @@
                                     <div class="video-missing-state" id="videoMissingState" hidden>
                                         <div class="video-missing-icon"><i class="fas fa-film"></i></div>
                                         <h3>YOUR PRESENTATION IS READY</h3>
-                                        <p>The presentation is configured to use <code>../assets/images/trailer.mp4</code>. If it does not load, check that the file is in that folder or choose a video from your computer.</p>
+                                        <p>The presentation video could not be loaded automatically. The player will retry the bundled MP4; you can also choose a video from your computer.</p>
                                         <label class="video-upload-button" for="teamPresentationUpload">
                                             <i class="fas fa-upload"></i> CHOOSE VIDEO
                                         </label>
@@ -1587,7 +3987,262 @@
     </div>
     <!-- ========== END CINEMATIC LAPTOP PRESENTATION ========== -->
 
+<script>
+/* ============================================================
+   CINEMATIC LAPTOP + HACKER-STYLE BOOT + VIDEO PRESENTATION
+   Visual simulation only; no system access or network actions.
+   ============================================================ */
+(function () {
+    const launchButton = document.getElementById("hackerLaptopLaunch");
+    const modal = document.getElementById("hackerPresentationModal");
+    const closeButton = document.getElementById("hackerModalClose");
+    const skipButton = document.getElementById("hackerSkipIntro");
+    const terminal = document.getElementById("hackerTerminalOutput");
+    const progress = document.getElementById("hackerBootProgress");
+    const percent = document.getElementById("hackerBootPercent");
+    const status = document.getElementById("hackerBootStatus");
+    const video = document.getElementById("teamPresentationVideo");
+    const videoMissing = document.getElementById("videoMissingState");
+    const videoUpload = document.getElementById("teamPresentationUpload");
+    const videoFileStatus = document.getElementById("videoFileStatus");
+    const manualPlayButton = document.getElementById("presentationVideoPlay");
+    const bundledVideoUrl = (window.Portfolio2k26 && window.Portfolio2k26.videoFallback) || (window.Portfolio2k26 && window.Portfolio2k26.video) || "";
+    let bundledFallbackTried = false;
 
+    function showManualVideoPlay(show) {
+        if (manualPlayButton) manualPlayButton.classList.toggle("is-visible", !!show);
+    }
+
+    function retryBundledVideo() {
+        if (currentObjectUrl || bundledFallbackTried || !bundledVideoUrl) return false;
+        const source = video.querySelector("source");
+        if (!source) return false;
+        const currentUrl = source.src || source.getAttribute("src") || "";
+        let fallbackUrl = bundledVideoUrl;
+        try { fallbackUrl = new URL(bundledVideoUrl, document.baseURI).href; } catch (_) {}
+        if (currentUrl === fallbackUrl) return false;
+        bundledFallbackTried = true;
+        video.pause();
+        source.src = fallbackUrl;
+        source.type = "video/mp4";
+        video.load();
+        videoMissing.hidden = true;
+        showManualVideoPlay(false);
+        if (videoFileStatus) videoFileStatus.textContent = "RETRYING BUNDLED MP4";
+        return true;
+    }
+
+
+    if (!launchButton || !modal || !terminal || !video) return;
+
+    const bootLines = [
+        "[00.01] Initializing visual presentation environment...",
+        "[00.08] Loading creative interface modules... <OK>",
+        "[00.16] Checking local media playback support... <OK>",
+        "[00.25] Establishing secure display session... <OK>",
+        "[00.34] Rendering team identity and project timeline...",
+        "[00.45] Calibrating cinematic display layers... <OK>",
+        "[00.57] Preparing presentation sequence...",
+        "[00.68] Loading media player controls... <OK>",
+        "[00.79] Synchronizing visual experience...",
+        "[00.91] Presentation interface ready. <OK>"
+    ];
+
+    let bootTimer = null;
+    let lineTimer = null;
+    let currentObjectUrl = null;
+    let bootFinished = false;
+
+    function addTerminalLine(text) {
+        const line = document.createElement("span");
+        line.className = "terminal-line";
+        const prefix = document.createElement("span");
+        prefix.className = "terminal-prefix";
+        prefix.textContent = "root@innovatelab:~$ ";
+        line.appendChild(prefix);
+
+        const content = document.createElement("span");
+        content.textContent = text;
+        if (text.includes("<OK>")) content.className = "terminal-ok";
+        line.appendChild(content);
+        terminal.appendChild(line);
+
+        while (terminal.children.length > 8) {
+            terminal.removeChild(terminal.firstChild);
+        }
+    }
+
+    function showVideoStage() {
+        clearInterval(lineTimer);
+        clearInterval(bootTimer);
+        bootFinished = true;
+
+        modal.classList.remove("is-booting");
+        modal.classList.add("is-video");
+
+        const source = video.querySelector("source");
+        video.controls = true;
+        video.preload = "auto";
+        if (source && source.src) video.load();
+        if (videoFileStatus && !currentObjectUrl) videoFileStatus.textContent = "LOADING PRESENTATION VIDEO";
+        const playAttempt = video.play();
+        if (playAttempt && typeof playAttempt.catch === "function") {
+            playAttempt.then(() => showManualVideoPlay(false)).catch(() => {
+                if (videoFileStatus) videoFileStatus.textContent = "READY — PRESS PLAY";
+                showManualVideoPlay(true);
+            });
+        }
+    }
+
+    function startBootSequence() {
+        clearInterval(lineTimer);
+        clearInterval(bootTimer);
+        terminal.innerHTML = "";
+        progress.style.width = "0%";
+        percent.textContent = "0%";
+        status.textContent = "INITIALIZING PRESENTATION";
+        modal.classList.remove("is-video");
+        modal.classList.add("is-booting");
+        bootFinished = false;
+
+        let lineIndex = 0;
+        let value = 0;
+
+        addTerminalLine("launching_innovatelab_presentation.exe");
+        lineTimer = setInterval(() => {
+            if (lineIndex < bootLines.length) {
+                addTerminalLine(bootLines[lineIndex]);
+                lineIndex += 1;
+            } else {
+                clearInterval(lineTimer);
+            }
+        }, 470);
+
+        bootTimer = setInterval(() => {
+            value = Math.min(100, value + 5);
+            progress.style.width = value + "%";
+            percent.textContent = value + "%";
+
+            if (value >= 100) {
+                status.textContent = "PRESENTATION READY";
+                clearInterval(bootTimer);
+                setTimeout(showVideoStage, 650);
+            }
+        }, 230);
+    }
+
+    function openPresentation() {
+        modal.classList.add("active");
+        modal.classList.remove("is-opening", "is-booting", "is-video");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("presentation-screen-open");
+        document.body.style.overflow = "hidden";
+        video.pause();
+
+        /* Let the modal paint before the 3D lid animation starts. */
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                modal.classList.add("is-opening");
+                setTimeout(() => {
+                    if (!modal.classList.contains("active")) return;
+                    startBootSequence();
+                }, 1550);
+            });
+        });
+    }
+
+    function closePresentation() {
+        clearInterval(lineTimer);
+        clearInterval(bootTimer);
+        modal.classList.remove("active", "is-opening", "is-booting", "is-video");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("presentation-screen-open");
+        document.body.style.overflow = "";
+        video.pause();
+        video.currentTime = 0;
+        showManualVideoPlay(false);
+        bootFinished = false;
+    }
+
+    launchButton.addEventListener("click", openPresentation);
+    closeButton.addEventListener("click", closePresentation);
+    skipButton.addEventListener("click", () => {
+        if (!modal.classList.contains("active")) return;
+        modal.classList.add("is-opening");
+        showVideoStage();
+    });
+
+    modal.addEventListener("click", (event) => {
+        if (event.target === modal) closePresentation();
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && modal.classList.contains("active")) {
+            closePresentation();
+        }
+    });
+
+    video.addEventListener("loadedmetadata", () => {
+        if (videoFileStatus) videoFileStatus.textContent = "VIDEO SOURCE READY";
+    });
+
+    video.addEventListener("loadeddata", () => {
+        videoMissing.hidden = true;
+        if (videoFileStatus) videoFileStatus.textContent = "VIDEO LOADED";
+        if (!video.paused) showManualVideoPlay(false);
+    });
+
+    video.addEventListener("canplay", () => {
+        videoMissing.hidden = true;
+        if (video.paused && modal.classList.contains("is-video")) showManualVideoPlay(true);
+    });
+
+    video.addEventListener("error", () => {
+        if (!currentObjectUrl && retryBundledVideo()) return;
+        if (!currentObjectUrl) {
+            videoMissing.hidden = false;
+            showManualVideoPlay(false);
+            if (videoFileStatus) videoFileStatus.textContent = "VIDEO FILE COULD NOT BE LOADED";
+        }
+    });
+
+    manualPlayButton?.addEventListener("click", () => {
+        video.play().then(() => showManualVideoPlay(false)).catch(() => {
+            if (videoFileStatus) videoFileStatus.textContent = "PLEASE USE THE PLAYER CONTROLS";
+        });
+    });
+
+    if (videoUpload) {
+        videoUpload.addEventListener("change", () => {
+            const file = videoUpload.files && videoUpload.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith("video/")) {
+                videoMissing.hidden = false;
+                if (videoFileStatus) videoFileStatus.textContent = "PLEASE SELECT A VIDEO FILE";
+                return;
+            }
+
+            if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+            currentObjectUrl = URL.createObjectURL(file);
+
+            video.pause();
+            video.removeAttribute("src");
+            video.innerHTML = "";
+            video.src = currentObjectUrl;
+            video.load();
+
+            videoMissing.hidden = true;
+            showManualVideoPlay(false);
+            if (videoFileStatus) videoFileStatus.textContent = file.name.toUpperCase();
+            video.play().then(() => showManualVideoPlay(false)).catch(() => showManualVideoPlay(true));
+        });
+    }
+
+    /* Expose a safe close method for debugging or other page controls. */
+    window.closeHackerPresentation = closePresentation;
+})();
+</script>
 
 
 
@@ -1616,3 +4271,54 @@
     <button type="button" class="qt-back-to-top" id="qtBackToTop" aria-label="Back to top" title="Back to top"><i class="fas fa-arrow-up"></i></button>
 
     <!-- QUADRA TECH ADD-ON INTERACTIONS; original scripts above remain unchanged -->
+<!-- Client testimonial submissions and approved reviews are loaded from MySQL by Js/testimonials.js. -->
+
+<script>
+/* ============================================================
+   ABOUT US ENHANCEMENTS: particles, card spotlight, stat counters
+   ============================================================ */
+(function () {
+    const about = document.getElementById('about');
+    if (!about) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* 1. Floating particles */
+    const layer = document.getElementById('aboutParticles');
+    if (layer && !reduced) {
+        const count = window.innerWidth < 700 ? 14 : 28;
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < count; i++) {
+            const dot = document.createElement('i');
+            dot.style.left = (Math.random() * 100) + '%';
+            dot.style.setProperty('--sz', (Math.random() * 3 + 2).toFixed(1) + 'px');
+            dot.style.setProperty('--dur', (Math.random() * 10 + 12).toFixed(1) + 's');
+            dot.style.setProperty('--delay', (-Math.random() * 20).toFixed(1) + 's');
+            dot.style.setProperty('--dx', ((Math.random() - 0.5) * 120).toFixed(0) + 'px');
+            frag.appendChild(dot);
+        }
+        layer.appendChild(frag);
+        const setRise = () => layer.style.setProperty('--rise', (about.offsetHeight + 40) + 'px');
+        setRise();
+        window.addEventListener('resize', setRise, { passive: true });
+    }
+
+    /* 2. Cursor spotlight inside each team card */
+    about.querySelectorAll('.team-card').forEach(card => {
+        const inner = card.querySelector('.card-inner');
+        if (!inner) return;
+        card.addEventListener('pointermove', e => {
+            if (e.pointerType === 'touch') return;
+            const r = inner.getBoundingClientRect();
+            inner.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+            inner.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+        });
+        card.addEventListener('pointerleave', () => {
+            inner.style.setProperty('--mx', '50%');
+            inner.style.setProperty('--my', '50%');
+        });
+    });
+
+})();
+</script>
+
+<script src="[portfolio_asset file='Js/quadra-enhancements.js']"></script><script src="[portfolio_asset file='Js/cms-public.js']"></script>

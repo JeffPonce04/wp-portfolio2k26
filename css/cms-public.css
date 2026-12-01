@@ -1,0 +1,115 @@
+.portfolio-nav .nav-cta{display:flex;align-items:center;gap:10px}.qt-admin-signin{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 15px;border:1px solid rgba(217,177,108,.48);border-radius:999px;background:rgba(217,177,108,.08);color:#e7c88f!important;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;transition:all .25s ease}.qt-admin-signin:hover{background:linear-gradient(110deg,#e7c486,#c18b45);color:#151820!important;border-color:transparent;transform:translateY(-2px);box-shadow:0 8px 25px rgba(193,139,69,.18)}.qt-admin-signin i{font-size:11px}@media(max-width:900px){.portfolio-nav .nav-cta{gap:7px}.qt-admin-signin{padding:9px 11px;font-size:10px}}@media(max-width:600px){.portfolio-nav .nav-cta{margin-left:auto}.qt-admin-signin{padding:8px 10px;font-size:9px}}
+
+/* CMS-managed sections and client-submitted testimonials */
+.qt-node-dynamic:hover,
+.qt-node-dynamic:focus-visible {
+  transform: translate(-50%, calc(-50% - 5px)) scale(1.04) !important;
+}
+.qt-node-dynamic.is-selected { border-color: rgba(255,255,255,.75); }
+.qt-testimonials-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 24px;
+  border: 1px dashed rgba(255,255,255,.2);
+  border-radius: 14px;
+  color: #aaa;
+  text-align: center;
+}
+.qt-client-rating {
+  margin: 0 0 12px;
+  color: #e7c88f;
+  font-size: 1rem;
+  letter-spacing: .16em;
+}
+.qt-tm-cta {
+  display: flex;
+  justify-content: center;
+  margin: 28px auto 0;
+}
+.qt-tm-seemore {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 20px;
+  border: 1px solid rgba(217,177,108,.5);
+  border-radius: 999px;
+  background: rgba(217,177,108,.08);
+  color: #e7c88f;
+  font: 700 .72rem 'Montserrat',sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform .25s ease,background .25s ease,border-color .25s ease;
+}
+.qt-tm-seemore:hover,
+.qt-tm-seemore:focus-visible {
+  transform: translateY(-3px);
+  background: rgba(217,177,108,.16);
+  border-color: #e7c88f;
+  outline: none;
+}
+.qt-tm-honeypot {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+}
+.qt-tm-status {
+  min-height: 1.3em;
+  color: #d9b16c;
+  font-size: .78rem;
+  line-height: 1.5;
+}
+
+.qt-tm-stats { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+
+/* Keep the technology orbit node's original anchor transform when hovered or focused. */
+.qt-tech-node:hover,
+.qt-tech-node:focus-visible {
+  transform: var(--qt-tech-hover-transform, translateY(-5px) scale(1.05)) !important;
+}
+
+
+/* Keep the source About Us View Profile pill styles from about.css intact. */
+#about .team-card .view-skills-label {
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: 'Montserrat', sans-serif;
+  line-height: 1.2;
+}
+
+/* Manual play fallback for browsers that block delayed autoplay. */
+.presentation-video-play {
+  display: none;
+  position: absolute;
+  z-index: 8;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 20px;
+  border: 1px solid rgba(245,215,110,.75);
+  border-radius: 999px;
+  background: rgba(5,5,5,.88);
+  color: #f5d76e;
+  font: 700 11px 'Montserrat', sans-serif;
+  letter-spacing: .12em;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(0,0,0,.5), 0 0 24px rgba(212,175,55,.12);
+  transition: transform .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease;
+}
+.presentation-video-play.is-visible { display: inline-flex; }
+.presentation-video-play:hover,
+.presentation-video-play:focus-visible {
+  background: #f5d76e;
+  color: #050505;
+  transform: translate(-50%, calc(-50% - 3px));
+  outline: none;
+  box-shadow: 0 12px 34px rgba(212,175,55,.2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .presentation-video-play { transition: none; }
+}

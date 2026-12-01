@@ -12,8 +12,8 @@
 
   /* PROJECT FILTERING + SEARCH */
   const projectGrid = $('#qtProjectsGrid');
-  const projectCards = projectGrid ? $$('.project-card[data-qt-category]', projectGrid) : [];
-  const featuredProject = $('.qt-projects-premium .qt-featured-project');
+  let projectCards = projectGrid ? $$('.project-card[data-qt-category]', projectGrid) : [];
+  let featuredProject = $('.qt-projects-premium .qt-featured-project');
   const filterButtons = $$('.qt-filter[data-qt-filter]');
   const searchInput = $('#qtProjectSearch');
   const countOutput = $('#qtProjectCount');
@@ -94,7 +94,7 @@
     react:  { name: 'React', icon: 'fab fa-react', text: 'A component-based UI library for building interactive, scalable interfaces across web and mobile platforms.' }
   };
   const techDetail = $('#qtTechDetail');
-  const techNodes = $$('[data-qt-tech]');
+  let techNodes = $$('[data-qt-tech]');
   let selectedTech = null;
 
   function renderTechDetail(key) {
@@ -127,8 +127,10 @@
     }
   }
 
-  if (techDetail) {
+  function bindTechNodes() {
     techNodes.forEach(node => {
+      if (node.dataset.qtEnhancementBound === '1') return;
+      node.dataset.qtEnhancementBound = '1';
       const key = node.dataset.qtTech;
       node.addEventListener('mouseenter', () => renderTechDetail(key));
       node.addEventListener('focus', () => renderTechDetail(key));
@@ -140,38 +142,53 @@
         renderTechDetail(key);
       });
     });
+  }
 
+  if (techDetail) {
+    bindTechNodes();
     $('#qtTechDetailBtn')?.addEventListener('click', () => {
       setActiveFilter(selectedTech || 'all', { clearSearch: true });
       $('#projects')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
     });
-
     renderTechDetail(null);
   }
 
-  /* PROJECT REVEAL ANIMATION (AOS remains available for the rest of the site) */  const revealCards = $$('.qt-projects-premium .qt-premium-grid .project-card');
-  if (!reducedMotion && 'IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('qt-project-visible');
-        observer.unobserve(entry.target);
+  /* PROJECT REVEAL ANIMATION (rebind after CMS replaces cards) */
+  let projectRevealObserver = null;
+  function bindProjectReveal() {
+    const revealCards = $$('.qt-projects-premium .qt-premium-grid .project-card');
+    if (!reducedMotion && 'IntersectionObserver' in window) {
+      if (!projectRevealObserver) {
+        projectRevealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('qt-project-visible');
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+      }
+      revealCards.forEach(card => {
+        card.classList.add('qt-js-reveal');
+        if (card.dataset.qtRevealBound !== '1') {
+          card.dataset.qtRevealBound = '1';
+          projectRevealObserver.observe(card);
+        }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
-    revealCards.forEach(card => {
-      card.classList.add('qt-js-reveal');
-      revealObserver.observe(card);
-    });
-  } else {
-    revealCards.forEach(card => card.classList.add('qt-project-visible'));
+    } else {
+      revealCards.forEach(card => card.classList.add('qt-project-visible'));
+    }
   }
+  bindProjectReveal();
 
-  /* FEATURED IMAGE SPOTLIGHT */
-  const featuredImage = $('.qt-featured-image');
-  if (featuredImage && !reducedMotion) {
+  /* FEATURED IMAGE SPOTLIGHT (rebind after CMS replacement) */
+  function bindFeaturedSpotlight() {
+    const featuredImage = $('.qt-featured-image');
+    if (!featuredImage || reducedMotion || featuredImage.dataset.qtSpotlightBound === '1') return;
+    featuredImage.dataset.qtSpotlightBound = '1';
     featuredImage.addEventListener('pointermove', event => {
       if (event.pointerType === 'touch') return;
       const rect = featuredImage.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
       const x = ((event.clientX - rect.left) / rect.width) * 100;
       const y = ((event.clientY - rect.top) / rect.height) * 100;
       featuredImage.style.setProperty('--qt-mouse-x', `${x}%`);
@@ -182,6 +199,7 @@
       featuredImage.style.setProperty('--qt-mouse-y', '50%');
     });
   }
+  bindFeaturedSpotlight();
 
   /* VIEW ALL PROJECTS LINK */
   $$('.qt-featured-secondary').forEach(link => {
@@ -220,23 +238,29 @@
   const commandInput = $('#qtCommandInput');
   const commandList = $('#qtCommandList');
   if (commandOverlay && commandList) {
-    // Append project shortcuts without duplicating the static navigation commands.
-    projectCards.forEach((card, index) => {
-      const title = $('.project-title', card)?.textContent.trim() || `Project ${index + 1}`;
-      const category = (card.dataset.qtCategory || 'project').toUpperCase();
-      const item = document.createElement('button');
-      item.type = 'button';
-      item.dataset.qtCommand = 'project';
-      item.dataset.qtProjectIndex = String(index);
-      const icon = document.createElement('i');
-      icon.className = category === 'JAVA' ? 'fab fa-java' : category === 'PYTHON' ? 'fab fa-python' : category === 'REACT' ? 'fab fa-react' : 'fas fa-code';
-      const label = document.createElement('span');
-      label.textContent = title;
-      const hint = document.createElement('small');
-      hint.textContent = `${category} · PROJECT`;
-      item.append(icon, label, hint);
-      commandList.appendChild(item);
-    });
+    // Rebuild project shortcuts whenever the CMS updates the project grid.
+    function rebuildProjectCommands() {
+      commandList.querySelectorAll('button[data-qt-command="project"]').forEach(item => item.remove());
+      const currentCards = projectGrid ? $$('.project-card[data-qt-category]', projectGrid) : [];
+      currentCards.forEach((card, index) => {
+        const title = $('.project-title', card)?.textContent.trim() || `Project ${index + 1}`;
+        const category = (card.dataset.qtCategory || 'project').toUpperCase();
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.dataset.qtCommand = 'project';
+        item.dataset.qtProjectIndex = String(index);
+        const icon = document.createElement('i');
+        icon.className = category === 'JAVA' ? 'fab fa-java' : category === 'PYTHON' ? 'fab fa-python' : category === 'REACT' ? 'fab fa-react' : 'fas fa-code';
+        const label = document.createElement('span');
+        label.textContent = title;
+        const hint = document.createElement('small');
+        hint.textContent = `${category} · PROJECT`;
+        item.append(icon, label, hint);
+        commandList.appendChild(item);
+      });
+    }
+    rebuildProjectCommands();
+    window.addEventListener('qt:cms-ready', rebuildProjectCommands);
 
     let previousFocus = null;
     let activeIndex = 0;
@@ -278,7 +302,8 @@
       const projectIndex = item.dataset.qtProjectIndex;
       closePalette();
       if (projectIndex !== undefined) {
-        const card = projectCards[Number(projectIndex)];
+        const liveCards = projectGrid ? $$('.project-card[data-qt-category]', projectGrid) : [];
+        const card = liveCards[Number(projectIndex)];
         if (!card) return;
         const category = card.dataset.qtCategory || 'all';
         setActiveFilter(category, { clearSearch: true });
@@ -374,27 +399,34 @@
     }
   }
 
-  /* DEVELOPMENT PROCESS: sequential light-up + cursor spotlight */
-  const processSteps = $$('.qt-process-step');
-  const processTrack = $('.qt-process-track');
-  if (processSteps.length) {
-    const lightAll = () => processSteps.forEach(step => step.classList.add('is-lit'));
+  /* DEVELOPMENT PROCESS: sequential light-up + cursor spotlight; rebind CMS-rendered steps. */
+  function bindProcessEffects() {
+    const processTrack = $('.qt-process-track');
+    if (!processTrack) return;
+    const processSteps = $$('.qt-process-step', processTrack);
+    if (!processSteps.length) return;
 
-    if (reducedMotion || !processTrack || !('IntersectionObserver' in window)) {
-      lightAll();
-    } else {
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      processSteps.forEach(step => step.classList.add('is-lit'));
+    } else if (processTrack.dataset.qtProcessObserverBound !== '1') {
+      processTrack.dataset.qtProcessObserverBound = '1';
       const processObserver = new IntersectionObserver((entries, observer) => {
         if (!entries.some(entry => entry.isIntersecting)) return;
-        processSteps.forEach((step, index) => {
+        processTrack.dataset.qtProcessLit = '1';
+        $$('.qt-process-step', processTrack).forEach((step, index) => {
           window.setTimeout(() => step.classList.add('is-lit'), 250 + index * 450);
         });
         observer.disconnect();
       }, { threshold: 0.2 });
       processObserver.observe(processTrack);
+    } else if (processTrack.dataset.qtProcessLit === '1') {
+      processSteps.forEach(step => step.classList.add('is-lit'));
     }
 
     if (!reducedMotion && window.matchMedia('(hover: hover)').matches) {
       processSteps.forEach(step => {
+        if (step.dataset.qtProcessPointerBound === '1') return;
+        step.dataset.qtProcessPointerBound = '1';
         step.addEventListener('pointermove', event => {
           if (event.pointerType === 'touch') return;
           const rect = step.getBoundingClientRect();
@@ -408,6 +440,22 @@
       });
     }
   }
+  bindProcessEffects();
+
+  // CMS rendering replaces cards after the original HTML interactions are initialized.
+  // Re-query dynamic collections and restore the original filter, constellation, reveal,
+  // spotlight, command-palette, and process interactions without duplicating handlers.
+  window.addEventListener('qt:cms-ready', () => {
+    projectCards = projectGrid ? $$('.project-card[data-qt-category]', projectGrid) : [];
+    featuredProject = $('.qt-projects-premium .qt-featured-project');
+    techNodes = $$('[data-qt-tech]');
+    bindTechNodes();
+    bindProjectReveal();
+    bindFeaturedSpotlight();
+    bindProcessEffects();
+    applyProjectFilters();
+    renderTechDetail(selectedTech);
+  });
 
   /* INITIAL FILTER STATE */  
   

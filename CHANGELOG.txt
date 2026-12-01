@@ -1,15 +1,23 @@
-Quadra Tech WordPress Portfolio — 3.1.0
+Version 3.0.3
+- Restore Facebook card reveal, float, glare and independent 3D hover effects.
+- Make every About Us team card respond to pointer tilt, including CMS-rendered cards.
+- Make Technology Constellation controls delegated and reliable after CMS hydration.
+- Restore homepage footer visibility and complete WordPress document footer hooks.
+- Render approved client-submitted testimonials in the homepage preview and full-screen feed.
+- Reduce unnecessary whitespace around the profile footer.
+- Upgrade migration version so the current bundled template is installed with a backup of the prior saved HTML.
 
-- Rebuilt the homepage markup directly from the supplied Porfolio2k26/html/index.html source.
-- Preserved all original homepage sections, inline styles, video markup, background layers, canvas effects, and original script order.
-- Separated the original inline scripts into individual script tags so one runtime error cannot prevent later effects from loading.
-- Restored the exact global footer in footer.php and kept the profile footer in the profile page markup.
-- Fixed WordPress asset URLs for images, the team presentation video, blog links, and the Articles page.
-- Restored the source video poster to grouoPhoto.png and retained native video controls.
-- Bumped content/theme versions so v3.0.0 saved content is backed up and migrated to the corrected source markup.
-- Included every supplied image and JavaScript/CSS source file; kept prior theme-only assets for compatibility.
+Portfolio2k26 WordPress Theme
 
-Known source-package omissions:
-- The HTML links to Design Folder/journey.css, but that file is not included in the supplied ZIP.
-- The HTML references maria-1.jpg and maria-2.jpg in the profile gallery, but neither image is included in the supplied ZIP.
-- The HTML also links to assets/Css/bootstrap.min.css, which is not included; the Bootstrap CDN stylesheet is retained.
+Version 2.1.0 - Video Playback and Page Customizer Update
+- Fixed the laptop presentation poster by replacing the portrait group cutout with a 1280x720 trailer still.
+- Added a visible Play Presentation button when browser autoplay is blocked.
+- Added runtime fallback for the WordPress video URL and dynamic MIME type.
+- Added explicit video error and playback status handling.
+- Remuxed trailer.mp4 with MP4 fast-start metadata.
+- Added the Portfolio Pages Customizer panel with 14 page/section panels.
+- Added per-section headings, subtitles, background image settings, and grouped media controls.
+- Added separate Customizer controls for the presentation MP4 and poster image.
+- Preserved existing saved page HTML and added a safe render-time patch for older presentation markup.
+- Preserved legacy image setting values while migrating to extension-specific image setting keys.
+- Updated the front-end editor so clicking the play overlay opens the video media picker while edit mode is active.

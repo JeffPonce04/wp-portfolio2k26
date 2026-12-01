@@ -180,6 +180,8 @@
     to { width: 140px; }
 }
 
+.about-section .section-title { margin-bottom: 14px; }
+
 .section-subtitle {
     font-family: 'Montserrat', sans-serif;
     font-weight: 400;
@@ -328,8 +330,285 @@
     box-shadow: 0 5px 15px rgba(255,255,255,0.3);
 }
 
+/* ============================================================
+   ABOUT US — ENHANCED EFFECTS & ANIMATION
+   ============================================================ */
+
+/* ---------- Header ---------- */
+.section-title span {
+    background: linear-gradient(90deg, #777 0%, #fff 45%, #777 90%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: titleShimmer 4.5s linear infinite;
+}
+@keyframes titleShimmer {
+    0%   { background-position: 120% 0; }
+    100% { background-position: -120% 0; }
+}
+
+.section-tag::before,
+.section-tag::after {
+    animation: tagLine 2.8s ease-in-out infinite;
+}
+.section-tag::after { animation-delay: .4s; }
+@keyframes tagLine {
+    0%, 100% { width: 12px; opacity: .4; }
+    50%      { width: 28px; opacity: 1; }
+}
+
+/* ---------- Floating particles ---------- */
+.about-particles {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+.about-particles i {
+    position: absolute;
+    bottom: -12px;
+    width: var(--sz, 3px);
+    height: var(--sz, 3px);
+    border-radius: 50%;
+    background: rgba(255,255,255,.6);
+    box-shadow: 0 0 8px rgba(255,255,255,.5);
+    opacity: 0;
+    animation: aboutDotRise var(--dur, 14s) linear var(--delay, 0s) infinite;
+}
+@keyframes aboutDotRise {
+    0%   { opacity: 0;   transform: translate3d(0, 0, 0); }
+    10%  { opacity: .85; }
+    90%  { opacity: .85; }
+    100% { opacity: 0;   transform: translate3d(var(--dx, 30px), calc(-1 * var(--rise, 900px)), 0); }
+}
+
+/* ---------- Team cards ---------- */
+.team-grid { counter-reset: member; }
+.team-card { counter-increment: member; }
+
+/* cursor spotlight inside each card */
+.card-inner {
+    background-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.09), transparent 60%);
+}
+
+
+
+/* light sweep across the whole card */
+.card-inner::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    width: 40%;
+    z-index: 4;
+    transform: skewX(-20deg);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+    pointer-events: none;
+}
+.team-card:hover .card-inner::after { animation: cardSweep .95s ease; }
+@keyframes cardSweep {
+    from { left: -60%; }
+    to   { left: 130%; }
+}
+
+/* corner brackets on the photo */
+.card-image::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(1.1);
+    background:
+        linear-gradient(#fff,#fff) top left / 20px 1px no-repeat,
+        linear-gradient(#fff,#fff) top left / 1px 20px no-repeat,
+        linear-gradient(#fff,#fff) top right / 20px 1px no-repeat,
+        linear-gradient(#fff,#fff) top right / 1px 20px no-repeat,
+        linear-gradient(#fff,#fff) bottom left / 20px 1px no-repeat,
+        linear-gradient(#fff,#fff) bottom left / 1px 20px no-repeat,
+        linear-gradient(#fff,#fff) bottom right / 20px 1px no-repeat,
+        linear-gradient(#fff,#fff) bottom right / 1px 20px no-repeat;
+    transition: opacity .4s ease, transform .6s cubic-bezier(.22,1,.36,1);
+}
+.team-card:hover .card-image::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* scan line over the photo */
+.card-image::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -4px;
+    height: 2px;
+    z-index: 3;
+    opacity: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, #fff, transparent);
+    box-shadow: 0 0 14px rgba(255,255,255,.7);
+}
+.team-card:hover .card-image::after {
+    opacity: .85;
+    animation: imageScan 2.2s linear infinite;
+}
+@keyframes imageScan {
+    from { top: -4px; }
+    to   { top: 100%; }
+}
+
+/* role underline grows on hover */
+.member-role {
+    position: relative;
+    display: inline-block;
+}
+.member-role::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    height: 1px;
+    width: 0;
+    background: #fff;
+    transition: width .55s cubic-bezier(.22,1,.36,1);
+}
+.team-card:hover .member-role::after { width: 100%; }
+
+.team-card:hover .member-desc { color: #d2d2d2; }
+.member-desc { transition: color .4s ease; }
+
+/* social icons pop in one after another */
+.team-card:hover .social-mini a {
+    animation: socialPop .55s cubic-bezier(.22,1,.36,1) backwards;
+}
+.team-card:hover .social-mini a:nth-child(1) { animation-delay: .00s; }
+.team-card:hover .social-mini a:nth-child(2) { animation-delay: .07s; }
+.team-card:hover .social-mini a:nth-child(3) { animation-delay: .14s; }
+.team-card:hover .social-mini a:nth-child(4) { animation-delay: .21s; }
+@keyframes socialPop {
+    from { opacity: 0; transform: translateY(12px) scale(.7); }
+    to   { opacity: 1; transform: none; }
+}
+
+
+/* ---------- VIEW PROFILE button ---------- */
+.about-section .team-card .view-skills-label {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    margin: 4px 0 18px !important;
+    padding: 9px 18px !important;
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: .64rem !important;
+    font-weight: 700 !important;
+    letter-spacing: .14em !important;
+    text-transform: uppercase !important;
+    color: #e8e8e8 !important;
+    border: 1px solid rgba(255,255,255,.35) !important;
+    border-radius: 999px !important;
+    cursor: pointer;
+    user-select: none;
+    overflow: hidden !important;
+    background-color: #1a1a1a !important;
+    background-image: linear-gradient(#fff, #fff) !important;
+    background-repeat: no-repeat !important;
+    background-position: left center !important;
+    background-size: 0% 100% !important;
+    box-shadow: 0 6px 18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05) !important;
+    transition: background-size .5s cubic-bezier(.22,1,.36,1),
+                color .35s ease,
+                border-color .35s ease,
+                transform .35s cubic-bezier(.22,1,.36,1),
+                box-shadow .35s ease !important;
+}
+
+.about-section .team-card .view-skills-label::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -40%;
+    width: 30%;
+    transform: skewX(-20deg);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+    opacity: 0;
+    pointer-events: none;
+}
+.about-section .team-card .view-skills-label::after { content: none !important; }
+
+.about-section .team-card .view-skills-label i {
+    font-size: .75rem;
+    color: #bdbdbd !important;
+    transition: color .35s ease, transform .4s cubic-bezier(.22,1,.36,1);
+}
+
+.about-section .team-card .view-skills-label:hover,
+.about-section .team-card .view-skills-label:focus-visible {
+    color: #050505 !important;
+    border-color: #fff !important;
+    background-color: #1a1a1a !important;
+    background-size: 100% 100% !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 14px 30px rgba(255,255,255,.18), 0 0 0 4px rgba(255,255,255,.07) !important;
+    outline: none;
+}
+.about-section .team-card .view-skills-label:hover::before {
+    opacity: 1;
+    animation: profileBtnShine .8s ease .15s;
+}
+@keyframes profileBtnShine {
+    from { left: -40%; }
+    to   { left: 130%; }
+}
+.about-section .team-card .view-skills-label:hover i {
+    color: #050505 !important;
+    transform: scale(1.15) rotate(-6deg);
+}
+.about-section .team-card .view-skills-label:active {
+    transform: translateY(-1px) scale(.97) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-section .team-card .view-skills-label,
+    .about-section .team-card .view-skills-label i { transition: none !important; }
+    .about-section .team-card .view-skills-label:hover::before { animation: none; opacity: 0; }
+}
+
+
+
+
+/* ---------- Footer quote ---------- */.footer-quote::before,
+.footer-quote::after {
+    animation: quotePulse 3s ease-in-out infinite;
+}
+.footer-quote::after { animation-delay: 1.5s; }
+@keyframes quotePulse {
+    0%, 100% { color: #333; transform: scale(1); }
+    50%      { color: #aaa; transform: scale(1.25); }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .about-particles { display: none; }
+    .section-title span,
+    .section-tag::before, .section-tag::after,
+    .footer-quote::before, .footer-quote::after,
+    .team-card:hover .card-inner::after,
+    .team-card:hover .card-image::after,
+    .team-card:hover .social-mini a { animation: none !important; }
+    .about-stat, .about-stat::before { transition: none !important; }
+}
+
 .about-footer {
-    text-align: center;
+        text-align: center;
     margin-top: 20px;
 }
 

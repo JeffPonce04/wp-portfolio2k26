@@ -1,0 +1,170 @@
+/* Quadra Tech v3.0.3 visual and interaction repairs.
+   Loaded last so the supplied source design remains the base design. */
+
+/* Main WordPress homepage footer: keep it in normal document flow and visible. */
+#portfolio2k26-editable-root > footer.footer {
+  display: block !important;
+  position: relative !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: none !important;
+  clear: both;
+  width: 100%;
+  min-height: 0;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 38px 20px !important;
+  overflow: visible !important;
+  z-index: 5 !important;
+  background: #080808 !important;
+  color: #bdbdbd !important;
+  border-top: 1px solid rgba(255,255,255,.12) !important;
+  text-align: center;
+}
+#portfolio2k26-editable-root > footer.footer .footer-content {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+#portfolio2k26-editable-root > footer.footer .footer-title {
+  color: #f3f3f3 !important;
+  font: 500 1.35rem 'Oswald', sans-serif;
+  letter-spacing: .16em;
+}
+#portfolio2k26-editable-root > footer.footer p {
+  margin: 0;
+  color: #888 !important;
+  font: 500 .72rem/1.8 'Montserrat', sans-serif;
+  letter-spacing: .08em;
+}
+#portfolio2k26-editable-root > footer.footer a {
+  color: #ddd !important;
+}
+
+/* Facebook cards: restore the staggered reveal, float, hover and per-card tilt. */
+#facebook-follow .insta-imgs {
+  perspective: 1200px;
+}
+#facebook-follow .qt-fb-card {
+  --qt-repair-fb-rx: 0deg;
+  --qt-repair-fb-ry: 0deg;
+  --qt-repair-fb-gx: 50%;
+  --qt-repair-fb-gy: 50%;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(var(--qt-repair-fb-rx)) rotateY(var(--qt-repair-fb-ry));
+  transform-origin: center;
+  will-change: transform, opacity;
+  transition: transform .28s cubic-bezier(.2,.75,.25,1), box-shadow .35s ease, border-color .35s ease;
+  border: 1px solid rgba(255,255,255,.14);
+}
+#facebook-follow .qt-fb-card.qt-repair-fb-revealed {
+  animation:
+    qtRepairFbReveal .85s cubic-bezier(.2,.75,.25,1) var(--qt-repair-fb-delay, 0ms) both,
+    qtRepairFbFloat 6s ease-in-out calc(1s + var(--qt-repair-fb-delay, 0ms)) infinite;
+}
+#facebook-follow .qt-fb-card:hover {
+  border-color: rgba(255,255,255,.55);
+  box-shadow: 0 24px 55px rgba(0,0,0,.48), 0 0 28px rgba(255,255,255,.08);
+}
+#facebook-follow .qt-fb-card img {
+  transition: transform .65s cubic-bezier(.2,.75,.25,1), filter .5s ease;
+}
+#facebook-follow .qt-fb-card:hover img {
+  transform: scale(1.055);
+  filter: saturate(1.08) contrast(1.04);
+}
+#facebook-follow .qt-fb-card::after {
+  background: radial-gradient(circle at var(--qt-repair-fb-gx) var(--qt-repair-fb-gy), rgba(255,255,255,.28), transparent 54%);
+}
+@keyframes qtRepairFbReveal {
+  from { opacity: 0; scale: .92; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes qtRepairFbFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+
+/* Technology constellation: ensure nodes remain clickable and hover transforms preserve their anchors. */
+#tech-stack .qt-tech-orbit,
+#tech-stack .qt-tech-node {
+  pointer-events: auto;
+}
+#tech-stack .qt-orbit-ring,
+#tech-stack .qt-orbit-core {
+  pointer-events: none;
+}
+#tech-stack .qt-tech-node {
+  z-index: 8;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#tech-stack .qt-node-dynamic:hover,
+#tech-stack .qt-node-dynamic:focus-visible {
+  transform: var(--qt-node-hover-transform, translate(-50%, calc(-50% - 5px))) scale(1.04) !important;
+  border-color: rgba(255,255,255,.82) !important;
+  box-shadow: 0 0 28px rgba(255,255,255,.16) !important;
+}
+#tech-stack .qt-tech-node.is-selected {
+  border-color: rgba(255,255,255,.82);
+  box-shadow: 0 0 28px rgba(255,255,255,.14);
+}
+
+/* Team cards: all four profile cards receive the same independent 3D hover response. */
+#about .team-card {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+#about .team-card .card-inner {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform .38s cubic-bezier(.2,.75,.25,1), box-shadow .38s ease, border-color .38s ease;
+}
+#about .team-card.qt-repair-team-active .card-inner {
+  border-color: rgba(255,255,255,.48);
+  box-shadow: 0 24px 50px rgba(0,0,0,.68), 0 0 30px rgba(255,255,255,.07);
+}
+#about .team-card.qt-repair-team-active .card-image img {
+  filter: grayscale(0%) contrast(1.08);
+  transform: scale(1.055);
+}
+
+/* Profile footer: remove the oversized bottom gap while keeping the original gold styling. */
+#profile-page {
+  padding-bottom: 0 !important;
+  min-height: 0 !important;
+}
+#profile-page .profile-content-wrapper {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+#profile-page .profile-book-section {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+#profile-page > .profile-footer {
+  margin-top: 18px !important;
+  padding: 28px 5% 14px !important;
+}
+#profile-page > .profile-footer .profile-footer-inner {
+  gap: 18px !important;
+}
+#profile-page > .profile-footer .profile-footer-bottom {
+  margin-top: 18px !important;
+  padding-top: 12px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #facebook-follow .qt-fb-card.qt-repair-fb-revealed {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  #facebook-follow .qt-fb-card,
+  #about .team-card .card-inner {
+    transition-duration: .01ms !important;
+  }
+}

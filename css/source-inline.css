@@ -1,3 +1,5 @@
+/* All inline style blocks extracted from the latest supplied index.html. Loaded after the linked CSS. */
+
         /* ============================================================
            PREMIUM INTRO LOADER
            ============================================================ */
@@ -4183,6 +4185,12 @@ body.presentation-screen-open > *:not(.hacker-presentation-modal) {
     }
 }
 
+
+
+/* ===== SOURCE INLINE STYLE BLOCK ===== */
+
+
+
 /* =====================================================
    PREMIUM CERTIFICATES & ACHIEVEMENTS
    QUADRA TECH PROFILE PAGE
@@ -4605,6 +4613,11 @@ body.light-mode .profile-credential-link {
     }
 }
 
+
+
+/* ===== SOURCE INLINE STYLE BLOCK ===== */
+
+
 /* ============================================================
    PROFILE PAGE REDESIGN — CLEAN BLACK & GOLD
    ============================================================ */
@@ -4914,6 +4927,10 @@ body.light-mode .profile-credential-link {
     #prof-skills-container { grid-template-columns: 1fr; }
 }
 
+
+/* ===== SOURCE INLINE STYLE BLOCK ===== */
+
+
 /* ---------- REMOVE ALL WHITE LINE EFFECTS IN PROFILE ---------- */
 #profile-page .profile-sec-title,
 #profile-page .profile-credentials-heading .profile-sec-title,
@@ -4954,6 +4971,10 @@ body.light-mode .profile-credential-link {
 }
 #profile-page .book-closed-card { margin-bottom: 0; }
 .profile-footer { margin-top: 40px !important; }
+
+
+/* ===== SOURCE INLINE STYLE BLOCK ===== */
+
 
 /* ---------- PDF DOWNLOAD BUTTONS ---------- */
 .profile-actions {
@@ -5024,6 +5045,10 @@ body.light-mode .about-footer .profile-dl-btn:hover {
     .profile-actions { justify-content: center; }
     .profile-dl-btn { width: 100%; }
 }
+
+
+/* ===== SOURCE INLINE STYLE BLOCK ===== */
+
 
 /* ============================================================
    PROFILE PHOTO SHOWCASE — 3D COVERFLOW (BLACK & GOLD)
@@ -5185,6 +5210,10 @@ body.light-mode .about-footer .profile-dl-btn:hover {
     .showcase-progress { display: none; }
 }
 
+
+/* ===== SOURCE INLINE STYLE BLOCK ===== */
+
+
 /* ---------- HOME MARQUEE: PROGRAMMING LANGUAGES ---------- */
 .marquee-container .marquee-content {
     font-family: 'Oswald', sans-serif;
@@ -5239,6 +5268,10 @@ body.light-mode .about-footer .profile-dl-btn:hover {
 @media (prefers-reduced-motion: reduce) {
     .marquee-container .marquee-content { animation: none; }
 }
+
+
+/* ===== SOURCE INLINE STYLE BLOCK ===== */
+
 
 /* ============================================================
    CLIENT TESTIMONIALS — CARD ACTIONS + FULL-SCREEN HUB
@@ -5360,6 +5393,10 @@ body.light-mode .about-footer .profile-dl-btn:hover {
     .qt-tm-hub.active, .qt-post { animation:none; }
     .qt-act, .qt-react, .qt-tm-seemore, .qt-tm-toast { transition:none; }
 }
+
+
+/* ===== SOURCE INLINE STYLE BLOCK ===== */
+
 
 /* ============================================================
    ADMIN LOGIN MODAL (opens from the header logo)
