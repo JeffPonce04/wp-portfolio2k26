@@ -257,24 +257,38 @@ async function renderView(view) {
   }
 
   const profileArrays = {
-    education: {label:'Education', fields:[['school','School / Institution'],['level','Level / Qualification'],['period','Year / Period'],['logo','Logo image path or URL']]},
-    certificates: {label:'Certificates', fields:[['title','Certificate title'],['issuer','Issuing organization'],['date','Date'],['description','Description'],['image','Certificate image path or URL']]},
-    awards: {label:'Achievements & Awards', fields:[['title','Award / achievement'],['items','Details (separate with commas)'],['img','Image path or URL']]},
+       education: {label:'Education', fields:[['school','School / Institution'],['level','Level / Qualification'],['period','Year / Period'],['logo','School logo']]},
+    certificates: {label:'Certificates', fields:[['title','Certificate title'],['issuer','Issuing organization'],['date','Date'],['description','Description'],['image','Certificate image']]},
+    awards: {label:'Achievements & Awards', fields:[['title','Award / achievement'],['items','Details (separate with commas)'],['img','Award image']]},
     skills: {label:'Skills', fields:[['name','Skill'],['percent','Proficiency (0–100)']]},
     hobbies: {label:'Activities & Interests', fields:[['name','Activity / interest'],['icon','Font Awesome icon class (optional)']]},
     contact: {label:'Contact Information', fields:[['title','Contact type'],['val','Contact detail'],['icon','Icon class (optional)']]},
-    gallery: {label:'Photo Showcase', fields:[['src','Image path or URL'],['title','Photo title'],['caption','Caption']]},
-    memoryBook: {label:'Memory Book', fields:[['src','Image path or URL'],['title','Photo title'],['caption','Memory / caption']]}
+     gallery: {label:'Photo Showcase', fields:[['src','Photo'],['title','Photo title'],['caption','Caption']]},
+    memoryBook: {label:'Memory Book', fields:[['src','Photo'],['title','Photo title'],['caption','Memory / caption']]}
   };
-
+  const imageFieldKeys = ['logo','image','img','src'];
   function arrayEditor(key, items = []) {
     const def = profileArrays[key];
     const rows = (Array.isArray(items) ? items : []).map(item => arrayRow(def.fields, item)).join('');
     return `<section class="profile-array-section"><div class="form-section-title">${esc(def.label)}</div><div class="array-editor" data-array-editor="${key}">${rows}</div><button class="array-add" type="button" data-array-add="${key}"><i class="fa-solid fa-plus"></i> Add ${esc(def.label.replace(/s$/,''))}</button></section>`;
   }
 
+  function dropzoneField(key, label, value) {
+    const has = Boolean(value);
+    return `<div class="array-field img-field"><label>${esc(label)}</label>
+      <div class="dropzone ${has ? 'has-image' : ''}" data-dropzone tabindex="0" role="button" aria-label="Upload ${esc(label)}">
+        <input type="hidden" data-field="${key}" value="${esc(value || '')}">
+        <input type="file" class="dz-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+        <div class="dz-preview">${has ? `<img src="${esc(value)}" alt="">` : '<i class="fa-regular fa-image"></i>'}</div>
+        <div class="dz-text"><strong>Drag &amp; drop</strong><span>or click to upload</span></div>
+        <button type="button" class="dz-clear" title="Remove image"><i class="fa-solid fa-xmark"></i></button>
+        <div class="dz-progress"><i class="fa-solid fa-spinner fa-spin"></i> Uploading…</div>
+      </div></div>`;
+  }
+
   function arrayRow(fields, item = {}) {
     return `<div class="array-row">${fields.map(([key,label]) => {
+      if (imageFieldKeys.includes(key)) return dropzoneField(key, label, item[key]);
       const isLong = ['description','items'].includes(key);
       return `<div class="array-field"><label>${esc(label)}</label>${isLong ? `<textarea data-field="${key}" placeholder="${esc(label)}">${esc(Array.isArray(item[key]) ? item[key].join(', ') : (item[key] || ''))}</textarea>` : `<input data-field="${key}" value="${esc(item[key] ?? '')}" placeholder="${esc(label)}">`}</div>`;
     }).join('')}<button class="array-remove" type="button" title="Remove item"><i class="fa-solid fa-xmark"></i></button></div>`;
@@ -295,7 +309,7 @@ async function renderView(view) {
           <div class="field full"><label>Technology / skill tags (comma-separated)</label><input name="tags" value="${esc((profile.tags || []).join(', '))}" placeholder="HTML, CSS, JavaScript…"></div>
         </div>
         ${Object.keys(profileArrays).map(key => arrayEditor(key, profile[key] || [])).join('')}
-        <div class="notice" style="margin-top:18px">For photo fields, use an uploaded image path from Our Gallery or a full image URL. Upload new images in the Gallery or replace the member's main photo under About Us.</div>
+        <div class="notice" style="margin-top:18px">For photo fields, drag an image onto the box or click it to upload (JPG, PNG, WEBP or GIF, max 8 MB). Click Save changes when you're done.</div>
       </form>`;
     modalLayer.querySelector('.editor-modal').classList.add('wide');
     $$('[data-array-add]', modalBody).forEach(button => button.addEventListener('click', () => {
@@ -326,8 +340,64 @@ async function renderView(view) {
     });
   }
 
-  function bindArrayRemove(container) {
-    $$('.array-remove', container).forEach(button => {
+  async function uploadProfileImage(zone, file) {
+    if (!file) return;
+    if (!/^image\/(png|jpeg|webp|gif)$/.test(file.type)) { toast('Use a JPG, PNG, WEBP, or GIF image.', true); return; }
+    if (file.size > 8 * 1024 * 1024) { toast('Images must be 8 MB or smaller.', true); return; }
+    zone.classList.add('is-uploading');
+    try {
+      const data = await apiPost('profiles', 'upload-image', {}, 0, file);
+      zone.querySelector('[data-field]').value = data.path;
+      zone.querySelector('.dz-preview').innerHTML = `<img src="${esc(data.path)}" alt="">`;
+      zone.classList.add('has-image');
+      toast('Image uploaded. Remember to save changes.');
+    } catch (error) {
+      toast(error.message, true);
+    } finally {
+      zone.classList.remove('is-uploading');
+    }
+  }
+
+  modalBody.addEventListener('click', event => {
+    const zone = event.target.closest('[data-dropzone]');
+    if (!zone) return;
+    if (event.target.closest('.dz-clear')) {
+      event.stopPropagation();
+      zone.querySelector('[data-field]').value = '';
+      zone.querySelector('.dz-preview').innerHTML = '<i class="fa-regular fa-image"></i>';
+      zone.classList.remove('has-image');
+      return;
+    }
+    if (!zone.classList.contains('is-uploading') && !event.target.matches('.dz-file')) zone.querySelector('.dz-file').click();
+  });
+  modalBody.addEventListener('change', event => {
+    if (!event.target.matches('.dz-file')) return;
+    const zone = event.target.closest('[data-dropzone]');
+    uploadProfileImage(zone, event.target.files[0]);
+    event.target.value = '';
+  });
+  modalBody.addEventListener('keydown', event => {
+    const zone = event.target.closest?.('[data-dropzone]');
+    if (zone && event.target === zone && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      zone.querySelector('.dz-file').click();
+    }
+  });
+  ['dragenter','dragover'].forEach(name => modalBody.addEventListener(name, event => {
+    const zone = event.target.closest?.('[data-dropzone]');
+    if (!zone) return;
+    event.preventDefault();
+    zone.classList.add('is-drag');
+  }));
+  ['dragleave','drop'].forEach(name => modalBody.addEventListener(name, event => {
+    const zone = event.target.closest?.('[data-dropzone]');
+    if (!zone) return;
+    event.preventDefault();
+    zone.classList.remove('is-drag');
+    if (name === 'drop') uploadProfileImage(zone, event.dataTransfer.files[0]);
+  }));
+
+  function bindArrayRemove(container) {    $$('.array-remove', container).forEach(button => {
       if (button.dataset.bound) return;
       button.dataset.bound = '1';
       button.addEventListener('click', () => button.closest('.array-row').remove());

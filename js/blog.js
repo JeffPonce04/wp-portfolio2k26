@@ -7,7 +7,7 @@
 
   /* Edit or add articles here. Body blocks: ['h', heading] ['p', paragraph] ['q', pull quote] ['l', [list items]] */
   const POSTS = [
-    { id: 'capstone-defense', cat: 'Capstone', date: 'November 26, 2026', read: '3 min read', img: Portfolio2k26.image('blog-capstone.jpg'),
+    { id: 'capstone-defense', cat: 'Capstone', date: 'November 26, 2026', read: '3 min read', img: '../assets/images/blog-capstone.jpg',
       title: 'Capstone Final Defense',
       excerpt: 'Our group presented the Dear Bab\u2019s Catering Management System to the panel of examiners and passed the Final Capstone Defense.',
       body: [
@@ -25,7 +25,7 @@
         ['l', ['Jefferson Ponce \u2013 Programmer', 'Maria Theresa Blanquera \u2013 Project Manager', 'Geoffrey Bermudez \u2013 System Analyst', 'Adriane Manggay \u2013 Technical Writer']]
       ] },
 
-    { id: 'technopreneurship-showcase', cat: 'Technopreneurship', date: 'October 14, 2026', read: '2 min read', img: Portfolio2k26.image('blog2.0.jpeg'),
+    { id: 'technopreneurship-showcase', cat: 'Technopreneurship', date: 'October 14, 2026', read: '2 min read', img: '../assets/images/blog2.0.jpeg',
       title: 'OCC IT Students Showcase Innovative Tech Solutions in Technopreneurship Capstone Event',
       excerpt: 'Fourth-year IT students of Opol Community College presented four innovative systems addressing community needs during the Technopreneurship Capstone Showcase.',
       body: [
@@ -41,7 +41,7 @@
         ['p', 'The showcase highlighted OCC\u2019s commitment to fostering innovation, technopreneurship, and technological excellence.']
       ] },
 
-    { id: 'cyber-security-workshop', cat: 'Cyber Security', date: 'May 20, 2026', read: '4 min read', img: Portfolio2k26.image('blog-cyber-workshop.jpg'),
+    { id: 'cyber-security-workshop', cat: 'Cyber Security', date: 'May 20, 2026', read: '4 min read', img: '../assets/images/blog-cyber-workshop.jpg',
       title: 'OCC Conducts 3rd Advanced Cyber Security Workshop to Strengthen Data Protection and Digital Innovation in Support of SDG 9',
       excerpt: 'Opol Community College held its Advanced Cyber Security Essentials Workshop and Seminar, featuring a ransomware demonstration and ethical hacking exercises.',
       body: [
@@ -61,7 +61,7 @@
         ['p', 'Through activities like the Advanced Cyber Security Essentials Workshop, Opol Community College continues to empower its academic community with essential technological knowledge and practical skills necessary for building a safer and more innovative digital future.']
       ] },
 
-    { id: 'cyber-security-seminar', cat: 'Cyber Security', date: 'February 24, 2026', read: '4 min read', img: Portfolio2k26.image('blog-cyber-seminar.jpg'),
+    { id: 'cyber-security-seminar', cat: 'Cyber Security', date: 'February 24, 2026', read: '4 min read', img: '../assets/images/blog-cyber-seminar.jpg',
       title: 'OCC Hosts Successful Cyber Security Seminar, Supporting SDG 9: Industry, Innovation, and Infrastructure',
       excerpt: 'Students and faculty of the College of Information Technology gained practical skills to address growing digital threats.',
       body: [

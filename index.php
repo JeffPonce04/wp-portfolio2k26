@@ -1,7 +1,4 @@
-<?php get_header(); ?>
-<div id="portfolio2k26-editable-root">
-<main class="portfolio2k26-fallback">
-<?php if (have_posts()) : while (have_posts()) : the_post(); the_content(); endwhile; endif; ?>
-</main>
-</div>
-<?php get_footer(); ?>
+<?php
+declare(strict_types=1);
+header('Location: html/index.html');
+exit;

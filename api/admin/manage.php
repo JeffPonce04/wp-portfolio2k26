@@ -8,8 +8,6 @@ $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 try {
     $pdo = qt_db();
-    qt_ensure_schema($pdo);
-    qt_ensure_seed_data($pdo);
 
     if ($method === 'GET') {
         $module = (string)($_GET['module'] ?? 'overview');
@@ -37,6 +35,14 @@ try {
                 'ok' => true,
                 'items' => $rows
             ]);
+        }
+
+
+        if ($module === 'testimonials') {
+            qt_ensure_client_testimonials_table($pdo);
+            $rows = $pdo->query("SELECT id, client_name, client_role, rating, message, status, created_at, updated_at
+                                 FROM client_testimonials ORDER BY created_at DESC, id DESC")->fetchAll();
+            qt_json(['ok' => true, 'items' => $rows]);
         }
 
         if ($module === 'overview') {
@@ -108,18 +114,18 @@ try {
     if ($module === 'account' && $action === 'change-password') {
         $current = (string)($payload['current_password'] ?? '');
         $new = (string)($payload['new_password'] ?? '');
-        if (strlen($new) < 10) qt_json(['ok' => false, 'message' => 'Use a new password with at least 10 characters.'], 422);
-        if (!function_exists('wp_get_current_user') || !function_exists('wp_check_password')) {
-            qt_json(['ok' => false, 'message' => 'WordPress authentication is unavailable.'], 503);
+        if (strlen($new) < 10) {
+            qt_json(['ok' => false, 'message' => 'Use a new password with at least 10 characters.'], 422);
         }
-        $user = wp_get_current_user();
-        if (!$user || !$user->ID || !wp_check_password($current, $user->user_pass, $user->ID)) {
-            qt_json(['ok' => false, 'message' => 'Your current WordPress password is incorrect.'], 422);
+        $stmt = $pdo->prepare('SELECT password_hash FROM admin_users WHERE id = ?');
+        $stmt->execute([$admin['id']]);
+        $hash = (string)$stmt->fetchColumn();
+        if (!$hash || !password_verify($current, $hash)) {
+            qt_json(['ok' => false, 'message' => 'Your current password is incorrect.'], 422);
         }
-        wp_set_password($new, $user->ID);
-        wp_set_auth_cookie($user->ID, true, is_ssl());
-        $_SESSION['qt_csrf'] = bin2hex(random_bytes(32));
-        qt_json(['ok' => true, 'message' => 'Your WordPress administrator password has been updated.']);
+        $pdo->prepare('UPDATE admin_users SET password_hash = ? WHERE id = ?')
+            ->execute([password_hash($new, PASSWORD_DEFAULT), $admin['id']]);
+        qt_json(['ok' => true, 'message' => 'Your password has been updated.']);
     }
 
     if ($module === 'settings' && $action === 'save') {
@@ -190,6 +196,12 @@ try {
             $stmt->execute([$name, $role, $description, json_encode($social), $id]);
         }
         qt_json(['ok' => true, 'message' => 'Team member updated.']);
+    }
+
+    if ($module === 'profiles' && $action === 'upload-image') {
+        $image = qt_upload_image('image', 'profiles');
+        if (!$image) qt_json(['ok' => false, 'message' => 'Choose an image to upload.'], 422);
+        qt_json(['ok' => true, 'path' => $image]);
     }
 
     if ($module === 'profiles' && $action === 'update') {

@@ -21,7 +21,7 @@ $admin = qt_require_admin_page();
 <body class="dashboard-page">
     <div class="dashboard-layout">
         <aside class="sidebar" id="sidebar">
-            <a class="sidebar-brand" href="<?= esc_url(home_url('/')) ?>">
+            <a class="sidebar-brand" href="../html/index.html">
                 <img src="../assets/images/logo.png" alt="Quadra Tech">
                 <span><strong>QUADRA TECH</strong><small>ADMIN CONSOLE</small></span>
             </a>
@@ -42,7 +42,7 @@ $admin = qt_require_admin_page();
                 <div class="help-icon"><i class="fa-regular fa-circle-question"></i></div>
                 <strong>Need a hand?</strong>
                 <p>Use the content editor to keep your website up to date.</p>
-                <a href="<?= esc_url(portfolio2k26_asset_url('README-MYSQL-SETUP.md')) ?>" target="_blank">Setup guide <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                <a href="../README-MYSQL-SETUP.md" target="_blank">Setup guide <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
             </div>
             <div class="sidebar-user">
                 <div class="user-avatar"><i class="fa-solid fa-user-shield"></i></div>
@@ -59,7 +59,7 @@ $admin = qt_require_admin_page();
                 </div>
                 <div class="topbar-actions">
                     <span class="live-status"><i></i> System online</span>
-                    <a class="view-site" href="<?= esc_url(home_url('/')) ?>" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> View website</a>
+                    <a class="view-site" href="../html/index.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> View website</a>
                 </div>
             </header>
             <section class="workspace" id="workspace" aria-live="polite">
@@ -82,8 +82,8 @@ $admin = qt_require_admin_page();
     <div class="toast-region" id="toastRegion" aria-live="polite"></div>
     <script>
         window.QT_ADMIN_CONFIG = {
-            api: <?= json_encode(portfolio2k26_asset_url('api/admin/manage.php')) ?>,
-            auth: <?= json_encode(portfolio2k26_asset_url('api/auth')) ?>,
+            api: '../api/admin/manage.php',
+            auth: '../api/auth',
             csrf: <?= json_encode($_SESSION['qt_csrf'] ?? '') ?>,
             admin: <?= json_encode($admin, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?>
         };

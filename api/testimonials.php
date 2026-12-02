@@ -4,7 +4,6 @@ require_once __DIR__ . '/bootstrap.php';
 
 try {
     $pdo = qt_db();
-    qt_ensure_schema($pdo);
     qt_ensure_client_testimonials_table($pdo);
     $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 

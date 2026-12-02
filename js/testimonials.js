@@ -2,11 +2,10 @@
 (() => {
   'use strict';
 
-  const API = (window.QT_CMS_CONFIG && window.QT_CMS_CONFIG.testimonialsUrl) || '../api/testimonials.php';
+  const API = '../api/testimonials.php';
   const $ = id => document.getElementById(id);
   const hub = $('qtTmHub');
   const section = $('testimonials');
-  const previewGrid = section ? section.querySelector('.testimonials-grid') : null;
   const openButton = $('qtTmOpen');
   const closeButton = $('qtTmClose');
   const feed = $('qtTmFeed');
@@ -93,49 +92,6 @@
     updateStats();
   }
 
-  function renderPreview() {
-    if (!previewGrid) return;
-    previewGrid.replaceChildren();
-
-    const visible = sortedItems().slice(0, 3);
-    if (!visible.length) {
-      const empty = make('p', 'qt-testimonials-empty',
-        'No approved client testimonials yet. Select “Share your experience” to submit feedback.');
-      previewGrid.append(empty);
-      return;
-    }
-
-    visible.forEach((item, index) => {
-      const card = make('article', 'testimonial-card');
-      card.setAttribute('data-aos', 'fade-up');
-      card.setAttribute('data-aos-delay', String(index * 100));
-
-      const quote = make('div', 'quote-icon');
-      quote.append(make('i', 'fas fa-quote-left'));
-
-      const ratingLine = make('div', 'qt-client-rating');
-      const stars = Math.max(0, Math.min(5, Number(item.rating) || 0));
-      ratingLine.textContent = `${'★'.repeat(stars)}${'☆'.repeat(5 - stars)}`;
-      ratingLine.setAttribute('aria-label', `${stars} out of 5 stars`);
-
-      const message = make('p', 'testimonial-text', `“${safeText(item.message)}”`);
-      const author = make('div', 'testimonial-author');
-      const avatar = make('div', 'author-avatar');
-      avatar.append(make('i', 'fas fa-user'));
-      const identity = document.createElement('div');
-      identity.append(make('h4', 'author-name', item.name || 'Client'));
-      identity.append(make('p', 'author-role', item.role || 'Client'));
-      author.append(avatar, identity);
-
-      card.append(quote, ratingLine, message, author);
-      previewGrid.append(card);
-    });
-
-    if (window.AOS && typeof window.AOS.refreshHard === 'function') {
-      requestAnimationFrame(() => window.AOS.refreshHard());
-    }
-  }
-
   function updateStats() {
     if (postsStat) postsStat.textContent = String(items.length);
     const rated = items.filter(item => Number(item.rating) > 0);
@@ -154,7 +110,6 @@
       const data = await request('GET');
       items = Array.isArray(data.items) ? data.items : [];
       renderFeed();
-      renderPreview();
     } catch (error) {
       feed.replaceChildren(make('div','qt-tm-empty',error.message));
       updateStats();
